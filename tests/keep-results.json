@@ -1,0 +1,254 @@
+[
+ {
+  "name": "Druid 5 (2014)",
+  "ok": false,
+  "problems": [
+   "Druid: 1 cantrips, expected 3"
+  ],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 12,
+   "prof": 3,
+   "classes": "Druid 5",
+   "subclasses": "Circle of the Land",
+   "species": "Aasimar (Protector)",
+   "background": "Boros Legionnaire",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 43,
+   "spells": 17,
+   "slots": "4/3/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 38,
+   "druidSpells": "1c 9s 9p / 9 max L3"
+  },
+  "t": {
+   "open": 2.1,
+   "filled": 6,
+   "rounds": 2,
+   "applied": 11.8,
+   "checked": 14.5
+  }
+ },
+ {
+  "name": "Druid 11 (2014)",
+  "ok": false,
+  "problems": [
+   "Circle of the Land L2: missing Bonus Cantrip",
+   "Circle of the Land L2: missing Natural Recovery",
+   "Circle of the Land L3: missing Circle Spells",
+   "Circle of the Land L6: missing Land's Stride",
+   "Circle of the Land L10: missing Nature's Ward"
+  ],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 80,
+   "ac": 14,
+   "prof": 4,
+   "classes": "Druid 11",
+   "subclasses": "Circle of the Land",
+   "species": "Aasimar (Scourge)",
+   "background": "Celebrity Adventurer's Scion",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 20,
+    "cha": 10
+   },
+   "items": 52,
+   "spells": 21,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 80,
+   "druidSpells": "4c 16s 16p / 16 max L6"
+  },
+  "t": {
+   "open": 2.6,
+   "filled": 7.3,
+   "rounds": 2,
+   "applied": 12.9,
+   "checked": 15
+  }
+ },
+ {
+  "name": "Cleric 5 (2024)",
+  "ok": false,
+  "problems": [
+   "Cleric: 8 spells, expected 9"
+  ],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 16,
+   "prof": 3,
+   "classes": "Cleric 5",
+   "subclasses": "Knowledge Domain",
+   "species": "Draenei (Draenei)",
+   "background": "Artisan",
+   "feats": "Crafter",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 40,
+   "spells": 22,
+   "slots": "4/3/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 38,
+   "clericSpells": "4c 8s 8p / 9 max L3"
+  },
+  "t": {
+   "open": 2.8,
+   "filled": 9.3,
+   "rounds": 2,
+   "applied": 16.6,
+   "checked": 19
+  }
+ },
+ {
+  "name": "Barbarian 12 (2014)",
+  "ok": false,
+  "problems": [
+   "Path of the Berserker L3: missing Frenzy",
+   "Path of the Berserker L6: missing Mindless Rage",
+   "Path of the Berserker L10: missing Intimidating Presence",
+   "Barbarian: 2 of 3 ability score improvements applied"
+  ],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 113,
+   "ac": 13,
+   "prof": 4,
+   "classes": "Barbarian 12",
+   "subclasses": "Path of the Berserker",
+   "species": "Aasimar (Fallen)",
+   "background": "Azorius Functionary",
+   "feats": "",
+   "abilities": {
+    "str": 20,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 35,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 113
+  },
+  "t": {
+   "open": 3.1,
+   "filled": 6.1,
+   "rounds": 1,
+   "applied": 13.2,
+   "checked": 15
+  }
+ },
+ {
+  "name": "Fighter 11 (2024)",
+  "ok": false,
+  "problems": [
+   "Fighter: 2 of 3 ability score improvements applied"
+  ],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 81,
+   "ac": 14,
+   "prof": 4,
+   "classes": "Fighter 11",
+   "subclasses": "Psi Warrior",
+   "species": "Aasimar",
+   "background": "Charlatan",
+   "feats": "Skilled, Interception",
+   "abilities": {
+    "str": 20,
+    "dex": 15,
+    "con": 13,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 36,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 81
+  },
+  "t": {
+   "open": 3.8,
+   "filled": 7.2,
+   "rounds": 1,
+   "applied": 14.8,
+   "checked": 17
+  }
+ },
+ {
+  "name": "Ranger 11 (2014)",
+  "ok": false,
+  "problems": [
+   "not ready: Favored Enemy and Natural Explorer improvements: Favored Enemy and Natural Explorer improvements (level 6)",
+   "open choices not written: Favored Enemy and Natural Explorer improvements"
+  ],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 92,
+   "ac": 16,
+   "prof": 4,
+   "classes": "Ranger 11",
+   "subclasses": "Trapper",
+   "species": "Aasimar",
+   "background": "Cloistered Scholar",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 14,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 58,
+   "spells": 11,
+   "slots": "4/3/3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 92,
+   "rangerSpells": "0c 7s 7p / 7 max L3"
+  },
+  "t": {
+   "open": 3.3,
+   "filled": 64,
+   "rounds": 15,
+   "applied": 70.9,
+   "checked": 71.8
+  }
+ }
+]

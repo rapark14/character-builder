@@ -1,0 +1,4669 @@
+[
+ {
+  "name": "Barbarian 1 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 14,
+   "ac": 13,
+   "prof": 2,
+   "classes": "Barbarian 1",
+   "subclasses": "",
+   "species": "Aasimar",
+   "background": "Aberrant Heir",
+   "feats": "Aberrant Dragonmark",
+   "abilities": {
+    "str": 17,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 22,
+   "spells": 3,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 14
+  },
+  "t": {
+   "open": 3.1,
+   "filled": 4.3,
+   "rounds": 1,
+   "applied": 6.8,
+   "checked": 8.1
+  }
+ },
+ {
+  "name": "Barbarian 3 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 32,
+   "ac": 13,
+   "prof": 2,
+   "classes": "Barbarian 3",
+   "subclasses": "Path of the Elements",
+   "species": "Changeling",
+   "background": "Acolyte",
+   "feats": "Magic Initiate",
+   "abilities": {
+    "str": 17,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 25,
+   "spells": 3,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 32
+  },
+  "t": {
+   "open": 1.6,
+   "filled": 4.1,
+   "rounds": 2,
+   "applied": 6.6,
+   "checked": 7.5
+  }
+ },
+ {
+  "name": "Barbarian 5 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 50,
+   "ac": 13,
+   "prof": 3,
+   "classes": "Barbarian 5",
+   "subclasses": "Path of the Glacier",
+   "species": "Dhampir",
+   "background": "Agent of the Ninth Quill",
+   "feats": "Arcane Infiltrator",
+   "abilities": {
+    "str": 19,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 30,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 50
+  },
+  "t": {
+   "open": 1.6,
+   "filled": 3.5,
+   "rounds": 2,
+   "applied": 5.9,
+   "checked": 6.8
+  }
+ },
+ {
+  "name": "Barbarian 11 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 115,
+   "ac": 14,
+   "prof": 4,
+   "classes": "Barbarian 11",
+   "subclasses": "Path of the Muscle Wizard",
+   "species": "Dracthyr",
+   "background": "Archaeologist",
+   "feats": "Skilled",
+   "abilities": {
+    "str": 19,
+    "dex": 13,
+    "con": 17,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 37,
+   "spells": 0,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 115
+  },
+  "t": {
+   "open": 2,
+   "filled": 5,
+   "rounds": 3,
+   "applied": 7.5,
+   "checked": 9.3
+  }
+ },
+ {
+  "name": "Barbarian 12 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 137,
+   "ac": 15,
+   "prof": 4,
+   "classes": "Barbarian 12",
+   "subclasses": "Path of the Spiritual Guardian",
+   "species": "Draenei (Draenei)",
+   "background": "Artisan",
+   "feats": "Crafter",
+   "abilities": {
+    "str": 19,
+    "dex": 13,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 29,
+   "spells": 3,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 137
+  },
+  "t": {
+   "open": 1.5,
+   "filled": 7.5,
+   "rounds": 4,
+   "applied": 11,
+   "checked": 11.9
+  }
+ },
+ {
+  "name": "Bard 1 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 10,
+   "ac": 12,
+   "prof": 2,
+   "classes": "Bard 1",
+   "subclasses": "",
+   "species": "Changeling",
+   "background": "Acolyte",
+   "feats": "Magic Initiate",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 17
+   },
+   "items": 24,
+   "spells": 9,
+   "slots": "2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 10,
+   "bardSpells": "2c 4s 4p / 4 max L1"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 1.8,
+   "rounds": 1,
+   "applied": 5.4,
+   "checked": 6.2
+  }
+ },
+ {
+  "name": "Bard 3 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 24,
+   "ac": 12,
+   "prof": 2,
+   "classes": "Bard 3",
+   "subclasses": "College of Glamour",
+   "species": "Dhampir",
+   "background": "Agent of the Ninth Quill",
+   "feats": "Arcane Infiltrator",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 17
+   },
+   "items": 35,
+   "spells": 11,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 24,
+   "bardSpells": "2c 6s 6p / 6 max L2"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 2.7,
+   "rounds": 2,
+   "applied": 4.6,
+   "checked": 5.8
+  }
+ },
+ {
+  "name": "Bard 5 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 12,
+   "prof": 3,
+   "classes": "Bard 5",
+   "subclasses": "College of Lore",
+   "species": "Dracthyr",
+   "background": "Archaeologist",
+   "feats": "Skilled",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 39,
+   "spells": 12,
+   "slots": "4/3/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 38,
+   "bardSpells": "3c 9s 9p / 9 max L3"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 3.3,
+   "rounds": 2,
+   "applied": 5.3,
+   "checked": 6.5
+  }
+ },
+ {
+  "name": "Bard 11 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 91,
+   "ac": 12,
+   "prof": 4,
+   "classes": "Bard 11",
+   "subclasses": "College of Spirits",
+   "species": "Draenei (Draenei)",
+   "background": "Artisan",
+   "feats": "Crafter",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 17,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 43,
+   "spells": 22,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 91,
+   "bardSpells": "4c 16s 16p / 16 max L6"
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 5.7,
+   "rounds": 3,
+   "applied": 9.4,
+   "checked": 10.3
+  }
+ },
+ {
+  "name": "Bard 12 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 111,
+   "ac": 12,
+   "prof": 4,
+   "classes": "Bard 12",
+   "subclasses": "College of the Moon",
+   "species": "Draenei (Krokul)",
+   "background": "Bejeweled Conclave Spy",
+   "feats": "Arcane Eloquence",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 46,
+   "spells": 24,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 111,
+   "bardSpells": "4c 16s 16p / 16 max L6"
+  },
+  "t": {
+   "open": 1.6,
+   "filled": 8,
+   "rounds": 4,
+   "applied": 12.2,
+   "checked": 13.1
+  }
+ },
+ {
+  "name": "Cleric 1 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Cleric: 4 cantrips (3 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 1,
+   "hp": 10,
+   "ac": 16,
+   "prof": 2,
+   "classes": "Cleric 1",
+   "subclasses": "",
+   "species": "Dhampir",
+   "background": "Agent of the Ninth Quill",
+   "feats": "Arcane Infiltrator",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 17,
+    "cha": 10
+   },
+   "items": 29,
+   "spells": 9,
+   "slots": "2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 10,
+   "clericSpells": "4c 4s 4p / 4 max L1"
+  },
+  "t": {
+   "open": 1,
+   "filled": 2.3,
+   "rounds": 2,
+   "applied": 5.9,
+   "checked": 6.8
+  }
+ },
+ {
+  "name": "Cleric 3 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Cleric: 4 cantrips (3 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 3,
+   "hp": 24,
+   "ac": 16,
+   "prof": 2,
+   "classes": "Cleric 3",
+   "subclasses": "Grave Domain",
+   "species": "Dracthyr",
+   "background": "Archaeologist",
+   "feats": "Skilled",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 17,
+    "cha": 10
+   },
+   "items": 42,
+   "spells": 15,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 24,
+   "clericSpells": "4c 6s 6p / 6 max L2"
+  },
+  "t": {
+   "open": 1,
+   "filled": 2.7,
+   "rounds": 2,
+   "applied": 5.8,
+   "checked": 6.7
+  }
+ },
+ {
+  "name": "Cleric 5 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Cleric: 5 cantrips (4 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 16,
+   "prof": 3,
+   "classes": "Cleric 5",
+   "subclasses": "Knowledge Domain",
+   "species": "Draenei (Draenei)",
+   "background": "Artisan",
+   "feats": "Crafter",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 42,
+   "spells": 24,
+   "slots": "4/3/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 38,
+   "clericSpells": "5c 9s 9p / 9 max L3"
+  },
+  "t": {
+   "open": 1.8,
+   "filled": 4,
+   "rounds": 2,
+   "applied": 6.5,
+   "checked": 7.4
+  }
+ },
+ {
+  "name": "Cleric 11 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Cleric: 6 cantrips (5 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 11,
+   "hp": 91,
+   "ac": 16,
+   "prof": 4,
+   "classes": "Cleric 11",
+   "subclasses": "Life Domain",
+   "species": "Draenei (Krokul)",
+   "background": "Bejeweled Conclave Spy",
+   "feats": "Arcane Eloquence",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 17,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 56,
+   "spells": 34,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 91,
+   "clericSpells": "6c 16s 16p / 16 max L6"
+  },
+  "t": {
+   "open": 1.7,
+   "filled": 6.8,
+   "rounds": 3,
+   "applied": 13.1,
+   "checked": 14
+  }
+ },
+ {
+  "name": "Cleric 12 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Cleric: 6 cantrips (5 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 12,
+   "hp": 111,
+   "ac": 16,
+   "prof": 4,
+   "classes": "Cleric 12",
+   "subclasses": "Light Domain",
+   "species": "Draenei (Lightforged)",
+   "background": "Carouser",
+   "feats": "Tireless Reveler",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 60,
+   "spells": 33,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 111,
+   "clericSpells": "6c 16s 16p / 16 max L6"
+  },
+  "t": {
+   "open": 1.3,
+   "filled": 9.9,
+   "rounds": 4,
+   "applied": 13.3,
+   "checked": 14.2
+  }
+ },
+ {
+  "name": "Druid 1 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Druid: 3 cantrips (2 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 1,
+   "hp": 10,
+   "ac": 14,
+   "prof": 2,
+   "classes": "Druid 1",
+   "subclasses": "",
+   "species": "Dracthyr",
+   "background": "Archaeologist",
+   "feats": "Skilled",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 17,
+    "cha": 10
+   },
+   "items": 31,
+   "spells": 7,
+   "slots": "2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 10,
+   "druidSpells": "3c 4s 4p / 4 max L1"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 2.5,
+   "rounds": 2,
+   "applied": 6.5,
+   "checked": 7.4
+  }
+ },
+ {
+  "name": "Druid 3 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Druid: 3 cantrips (2 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 3,
+   "hp": 24,
+   "ac": 14,
+   "prof": 2,
+   "classes": "Druid 3",
+   "subclasses": "Circle of the Sea",
+   "species": "Draenei (Draenei)",
+   "background": "Artisan",
+   "feats": "Crafter",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 17,
+    "cha": 10
+   },
+   "items": 34,
+   "spells": 15,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 24,
+   "druidSpells": "3c 6s 6p / 6 max L2"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 3,
+   "rounds": 2,
+   "applied": 4.9,
+   "checked": 5.8
+  }
+ },
+ {
+  "name": "Druid 5 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Druid: 4 cantrips (3 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 14,
+   "prof": 3,
+   "classes": "Druid 5",
+   "subclasses": "Circle of the Stars",
+   "species": "Draenei (Krokul)",
+   "background": "Bejeweled Conclave Spy",
+   "feats": "Arcane Eloquence",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 38,
+   "spells": 17,
+   "slots": "4/3/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 38,
+   "druidSpells": "4c 9s 9p / 9 max L3"
+  },
+  "t": {
+   "open": 2.1,
+   "filled": 6.7,
+   "rounds": 2,
+   "applied": 9.6,
+   "checked": 10.5
+  }
+ },
+ {
+  "name": "Druid 11 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Druid: 5 cantrips (4 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 11,
+   "hp": 91,
+   "ac": 14,
+   "prof": 4,
+   "classes": "Druid 11",
+   "subclasses": "Circle of the Stars",
+   "species": "Draenei (Lightforged)",
+   "background": "Carouser",
+   "feats": "Tireless Reveler",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 17,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 53,
+   "spells": 24,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 91,
+   "druidSpells": "5c 16s 16p / 16 max L6"
+  },
+  "t": {
+   "open": 2,
+   "filled": 5.5,
+   "rounds": 3,
+   "applied": 8.3,
+   "checked": 9.7
+  }
+ },
+ {
+  "name": "Druid 12 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Druid: 5 cantrips (4 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 12,
+   "hp": 111,
+   "ac": 14,
+   "prof": 4,
+   "classes": "Druid 12",
+   "subclasses": "The Unbroken Circle",
+   "species": "Aasimar",
+   "background": "Charlatan",
+   "feats": "Skilled",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 59,
+   "spells": 29,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 111,
+   "druidSpells": "5c 16s 16p / 16 max L6"
+  },
+  "t": {
+   "open": 1.7,
+   "filled": 8.4,
+   "rounds": 4,
+   "applied": 12.2,
+   "checked": 13.1
+  }
+ },
+ {
+  "name": "Fighter 1 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 11,
+   "ac": 16,
+   "prof": 2,
+   "classes": "Fighter 1",
+   "subclasses": "",
+   "species": "Draenei (Draenei)",
+   "background": "Artisan",
+   "feats": "Crafter, Druidic Warrior",
+   "abilities": {
+    "str": 17,
+    "dex": 15,
+    "con": 13,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 18,
+   "spells": 3,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 11
+  },
+  "t": {
+   "open": 1.6,
+   "filled": 3.2,
+   "rounds": 2,
+   "applied": 7,
+   "checked": 7.9
+  }
+ },
+ {
+  "name": "Fighter 3 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 25,
+   "ac": 14,
+   "prof": 2,
+   "classes": "Fighter 3",
+   "subclasses": "Dungeoneer",
+   "species": "Draenei (Krokul)",
+   "background": "Bejeweled Conclave Spy",
+   "feats": "Arcane Eloquence, Dueling",
+   "abilities": {
+    "str": 17,
+    "dex": 15,
+    "con": 13,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 25,
+   "spells": 2,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 25
+  },
+  "t": {
+   "open": 1.2,
+   "filled": 2.1,
+   "rounds": 1,
+   "applied": 5.6,
+   "checked": 6.7
+  }
+ },
+ {
+  "name": "Fighter 5 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 39,
+   "ac": 16,
+   "prof": 3,
+   "classes": "Fighter 5",
+   "subclasses": "Eldritch Knight",
+   "species": "Draenei (Lightforged)",
+   "background": "Carouser",
+   "feats": "Tireless Reveler, Great Weapon Fighting",
+   "abilities": {
+    "str": 19,
+    "dex": 15,
+    "con": 13,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 35,
+   "spells": 7,
+   "slots": "3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 39,
+   "fighterSpells": "2c 4s 4p / 4 max L1"
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 3.4,
+   "rounds": 2,
+   "applied": 5.6,
+   "checked": 6.4
+  }
+ },
+ {
+  "name": "Fighter 11 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 81,
+   "ac": 16,
+   "prof": 4,
+   "classes": "Fighter 11",
+   "subclasses": "Psi Warrior",
+   "species": "Aasimar",
+   "background": "Charlatan",
+   "feats": "Skilled, Interception",
+   "abilities": {
+    "str": 19,
+    "dex": 19,
+    "con": 13,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 36,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 81
+  },
+  "t": {
+   "open": 1.8,
+   "filled": 6.9,
+   "rounds": 4,
+   "applied": 11.3,
+   "checked": 12.2
+  }
+ },
+ {
+  "name": "Fighter 12 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 100,
+   "ac": 16,
+   "prof": 4,
+   "classes": "Fighter 12",
+   "subclasses": "Arcane Archer",
+   "species": "Changeling",
+   "background": "Chondathan Freebooter",
+   "feats": "Skilled, Protection",
+   "abilities": {
+    "str": 19,
+    "dex": 19,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 45,
+   "spells": 2,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 100
+  },
+  "t": {
+   "open": 2.2,
+   "filled": 10.3,
+   "rounds": 5,
+   "applied": 13.6,
+   "checked": 14.5
+  }
+ },
+ {
+  "name": "Monk 1 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 9,
+   "ac": 15,
+   "prof": 2,
+   "classes": "Monk 1",
+   "subclasses": "",
+   "species": "Draenei (Krokul)",
+   "background": "Bejeweled Conclave Spy",
+   "feats": "Arcane Eloquence",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 13,
+    "int": 8,
+    "wis": 15,
+    "cha": 10
+   },
+   "items": 14,
+   "spells": 2,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 9
+  },
+  "t": {
+   "open": 1,
+   "filled": 1.7,
+   "rounds": 1,
+   "applied": 3.8,
+   "checked": 5.3
+  }
+ },
+ {
+  "name": "Monk 3 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 21,
+   "ac": 15,
+   "prof": 2,
+   "classes": "Monk 3",
+   "subclasses": "Warrior of the Mystic Arts",
+   "species": "Draenei (Lightforged)",
+   "background": "Carouser",
+   "feats": "Tireless Reveler",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 13,
+    "int": 8,
+    "wis": 15,
+    "cha": 10
+   },
+   "items": 29,
+   "spells": 6,
+   "slots": "2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 21,
+   "monkSpells": "2c 3s 3p / 3 max L1"
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 2.9,
+   "rounds": 2,
+   "applied": 4.6,
+   "checked": 5.5
+  }
+ },
+ {
+  "name": "Monk 5 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 33,
+   "ac": 16,
+   "prof": 3,
+   "classes": "Monk 5",
+   "subclasses": "Warrior of the Open Hand",
+   "species": "Aasimar",
+   "background": "Charlatan",
+   "feats": "Skilled",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 13,
+    "int": 8,
+    "wis": 15,
+    "cha": 10
+   },
+   "items": 27,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 33
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 3.2,
+   "rounds": 2,
+   "applied": 5,
+   "checked": 5.9
+  }
+ },
+ {
+  "name": "Monk 11 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 69,
+   "ac": 17,
+   "prof": 4,
+   "classes": "Monk 11",
+   "subclasses": "Warrior of the Open Hand",
+   "species": "Changeling",
+   "background": "Chondathan Freebooter",
+   "feats": "Skilled",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 13,
+    "int": 8,
+    "wis": 17,
+    "cha": 10
+   },
+   "items": 38,
+   "spells": 0,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 69
+  },
+  "t": {
+   "open": 1.5,
+   "filled": 5.5,
+   "rounds": 3,
+   "applied": 12,
+   "checked": 13.2
+  }
+ },
+ {
+  "name": "Monk 12 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 75,
+   "ac": 18,
+   "prof": 4,
+   "classes": "Monk 12",
+   "subclasses": "Warrior of the Open Hand",
+   "species": "Dhampir",
+   "background": "Cosmic Dawn Experiment",
+   "feats": "Transmuted Anatomy",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 13,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 32,
+   "spells": 0,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 75
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 6.3,
+   "rounds": 4,
+   "applied": 8.6,
+   "checked": 9.5
+  }
+ },
+ {
+  "name": "Paladin 1 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 11,
+   "ac": 18,
+   "prof": 2,
+   "classes": "Paladin 1",
+   "subclasses": "",
+   "species": "Draenei (Lightforged)",
+   "background": "Carouser",
+   "feats": "Tireless Reveler",
+   "abilities": {
+    "str": 17,
+    "dex": 12,
+    "con": 13,
+    "int": 8,
+    "wis": 10,
+    "cha": 15
+   },
+   "items": 23,
+   "spells": 3,
+   "slots": "2",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 11,
+   "paladinSpells": "0c 2s 2p / 2 max L1"
+  },
+  "t": {
+   "open": 1.2,
+   "filled": 1.9,
+   "rounds": 1,
+   "applied": 3.5,
+   "checked": 4.4
+  }
+ },
+ {
+  "name": "Paladin 3 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 25,
+   "ac": 18,
+   "prof": 2,
+   "classes": "Paladin 3",
+   "subclasses": "Oath of the Noble Genies",
+   "species": "Aasimar",
+   "background": "Charlatan",
+   "feats": "Skilled, Protection",
+   "abilities": {
+    "str": 17,
+    "dex": 12,
+    "con": 13,
+    "int": 8,
+    "wis": 10,
+    "cha": 15
+   },
+   "items": 36,
+   "spells": 8,
+   "slots": "3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 25,
+   "paladinSpells": "0c 4s 4p / 4 max L1"
+  },
+  "t": {
+   "open": 1.2,
+   "filled": 3.4,
+   "rounds": 2,
+   "applied": 5.5,
+   "checked": 6.4
+  }
+ },
+ {
+  "name": "Paladin 5 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 39,
+   "ac": 18,
+   "prof": 3,
+   "classes": "Paladin 5",
+   "subclasses": "Oath of Vengeance",
+   "species": "Changeling",
+   "background": "Chondathan Freebooter",
+   "feats": "Skilled, Thrown Weapon Fighting",
+   "abilities": {
+    "str": 19,
+    "dex": 12,
+    "con": 13,
+    "int": 8,
+    "wis": 10,
+    "cha": 15
+   },
+   "items": 44,
+   "spells": 10,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 39,
+   "paladinSpells": "0c 6s 6p / 6 max L2"
+  },
+  "t": {
+   "open": 1.3,
+   "filled": 3.4,
+   "rounds": 2,
+   "applied": 9.8,
+   "checked": 10.7
+  }
+ },
+ {
+  "name": "Paladin 11 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 81,
+   "ac": 18,
+   "prof": 4,
+   "classes": "Paladin 11",
+   "subclasses": "Oath of Vengeance",
+   "species": "Dhampir",
+   "background": "Cosmic Dawn Experiment",
+   "feats": "Transmuted Anatomy, Two-Weapon Fighting",
+   "abilities": {
+    "str": 19,
+    "dex": 12,
+    "con": 13,
+    "int": 8,
+    "wis": 10,
+    "cha": 17
+   },
+   "items": 49,
+   "spells": 16,
+   "slots": "4/3/3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 81,
+   "paladinSpells": "0c 10s 10p / 10 max L3"
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 5,
+   "rounds": 3,
+   "applied": 7.8,
+   "checked": 8.7
+  }
+ },
+ {
+  "name": "Paladin 12 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 88,
+   "ac": 18,
+   "prof": 4,
+   "classes": "Paladin 12",
+   "subclasses": "Oath of Devotion",
+   "species": "Dracthyr",
+   "background": "Covenant of the Grave Recruit",
+   "feats": "Arcane Undertaker, Unarmed Fighting",
+   "abilities": {
+    "str": 19,
+    "dex": 12,
+    "con": 13,
+    "int": 8,
+    "wis": 10,
+    "cha": 19
+   },
+   "items": 52,
+   "spells": 17,
+   "slots": "4/3/3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 88,
+   "paladinSpells": "0c 10s 10p / 10 max L3"
+  },
+  "t": {
+   "open": 1.3,
+   "filled": 7.6,
+   "rounds": 4,
+   "applied": 11.8,
+   "checked": 12.7
+  }
+ },
+ {
+  "name": "Ranger 1 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 11,
+   "ac": 15,
+   "prof": 2,
+   "classes": "Ranger 1",
+   "subclasses": "",
+   "species": "Aasimar",
+   "background": "Charlatan",
+   "feats": "Skilled",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 13,
+    "int": 8,
+    "wis": 15,
+    "cha": 10
+   },
+   "items": 26,
+   "spells": 3,
+   "slots": "2",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 11,
+   "rangerSpells": "0c 2s 2p / 2 max L1"
+  },
+  "t": {
+   "open": 1.2,
+   "filled": 1.9,
+   "rounds": 1,
+   "applied": 3.6,
+   "checked": 4.5
+  }
+ },
+ {
+  "name": "Ranger 3 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 25,
+   "ac": 15,
+   "prof": 2,
+   "classes": "Ranger 3",
+   "subclasses": "Fey Wanderer",
+   "species": "Changeling",
+   "background": "Chondathan Freebooter",
+   "feats": "Skilled, Thrown Weapon Fighting",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 13,
+    "int": 8,
+    "wis": 15,
+    "cha": 10
+   },
+   "items": 40,
+   "spells": 5,
+   "slots": "3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 25,
+   "rangerSpells": "0c 4s 4p / 4 max L1"
+  },
+  "t": {
+   "open": 8.8,
+   "filled": 11.1,
+   "rounds": 2,
+   "applied": 13.2,
+   "checked": 14.1
+  }
+ },
+ {
+  "name": "Ranger 5 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 39,
+   "ac": 16,
+   "prof": 3,
+   "classes": "Ranger 5",
+   "subclasses": "Gloom Stalker",
+   "species": "Dhampir",
+   "background": "Cosmic Dawn Experiment",
+   "feats": "Transmuted Anatomy, Two-Weapon Fighting",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 13,
+    "int": 8,
+    "wis": 15,
+    "cha": 10
+   },
+   "items": 38,
+   "spells": 8,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 39,
+   "rangerSpells": "0c 6s 6p / 6 max L2"
+  },
+  "t": {
+   "open": 1.2,
+   "filled": 5.6,
+   "rounds": 2,
+   "applied": 7.7,
+   "checked": 8.6
+  }
+ },
+ {
+  "name": "Ranger 11 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 81,
+   "ac": 16,
+   "prof": 4,
+   "classes": "Ranger 11",
+   "subclasses": "Hollow Warden",
+   "species": "Dracthyr",
+   "background": "Covenant of the Grave Recruit",
+   "feats": "Arcane Undertaker, Unarmed Fighting",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 13,
+    "int": 8,
+    "wis": 17,
+    "cha": 10
+   },
+   "items": 51,
+   "spells": 14,
+   "slots": "4/3/3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 81,
+   "rangerSpells": "0c 10s 10p / 10 max L3"
+  },
+  "t": {
+   "open": 1.5,
+   "filled": 7.5,
+   "rounds": 3,
+   "applied": 10.6,
+   "checked": 11.5
+  }
+ },
+ {
+  "name": "Ranger 12 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 88,
+   "ac": 16,
+   "prof": 4,
+   "classes": "Ranger 12",
+   "subclasses": "Hunter",
+   "species": "Draenei (Draenei)",
+   "background": "Criminal",
+   "feats": "Alert, Void Warrior",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 13,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 46,
+   "spells": 13,
+   "slots": "4/3/3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 88,
+   "rangerSpells": "0c 10s 10p / 10 max L3"
+  },
+  "t": {
+   "open": 1.5,
+   "filled": 8.5,
+   "rounds": 4,
+   "applied": 11.6,
+   "checked": 12.5
+  }
+ },
+ {
+  "name": "Rogue 1 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 10,
+   "ac": 14,
+   "prof": 2,
+   "classes": "Rogue 1",
+   "subclasses": "",
+   "species": "Changeling",
+   "background": "Chondathan Freebooter",
+   "feats": "Skilled",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 15,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 29,
+   "spells": 0,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 10
+  },
+  "t": {
+   "open": 1.2,
+   "filled": 4.6,
+   "rounds": 2,
+   "applied": 6.3,
+   "checked": 7.2
+  }
+ },
+ {
+  "name": "Rogue 3 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 24,
+   "ac": 14,
+   "prof": 2,
+   "classes": "Rogue 3",
+   "subclasses": "Swashbuckler",
+   "species": "Dhampir",
+   "background": "Cosmic Dawn Experiment",
+   "feats": "Transmuted Anatomy",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 15,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 28,
+   "spells": 0,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 24
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 1.9,
+   "rounds": 1,
+   "applied": 5.9,
+   "checked": 6.8
+  }
+ },
+ {
+  "name": "Rogue 5 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 15,
+   "prof": 3,
+   "classes": "Rogue 5",
+   "subclasses": "Thief",
+   "species": "Dracthyr",
+   "background": "Covenant of the Grave Recruit",
+   "feats": "Arcane Undertaker",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 15,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 33,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 38
+  },
+  "t": {
+   "open": 1.7,
+   "filled": 3.5,
+   "rounds": 2,
+   "applied": 5.4,
+   "checked": 6.3
+  }
+ },
+ {
+  "name": "Rogue 11 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 102,
+   "ac": 15,
+   "prof": 4,
+   "classes": "Rogue 11",
+   "subclasses": "Arachnoid Stalker",
+   "species": "Draenei (Draenei)",
+   "background": "Criminal",
+   "feats": "Alert",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 34,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 102
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 8.3,
+   "rounds": 4,
+   "applied": 10.7,
+   "checked": 11.6
+  }
+ },
+ {
+  "name": "Rogue 12 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 111,
+   "ac": 15,
+   "prof": 4,
+   "classes": "Rogue 12",
+   "subclasses": "Arcane Trickster",
+   "species": "Draenei (Krokul)",
+   "background": "Crucible Storm Chaser",
+   "feats": "Arcane Overload",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 15,
+    "cha": 10
+   },
+   "items": 46,
+   "spells": 14,
+   "slots": "4/3",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 111,
+   "rogueSpells": "3c 8s 8p / 8 max L2"
+  },
+  "t": {
+   "open": 1.5,
+   "filled": 9.8,
+   "rounds": 5,
+   "applied": 12.7,
+   "checked": 13.6
+  }
+ },
+ {
+  "name": "Sorcerer 1 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 8,
+   "ac": 11,
+   "prof": 2,
+   "classes": "Sorcerer 1",
+   "subclasses": "",
+   "species": "Dhampir",
+   "background": "Cosmic Dawn Experiment",
+   "feats": "Transmuted Anatomy",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 17
+   },
+   "items": 23,
+   "spells": 6,
+   "slots": "2",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 8,
+   "sorcererSpells": "4c 2s 2p / 2 max L1"
+  },
+  "t": {
+   "open": 3.1,
+   "filled": 3.6,
+   "rounds": 1,
+   "applied": 5,
+   "checked": 5.9
+  }
+ },
+ {
+  "name": "Sorcerer 3 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "HP 23 vs 20 from class and Con alone"
+  ],
+  "summary": {
+   "level": 3,
+   "hp": 23,
+   "ac": 11,
+   "prof": 2,
+   "classes": "Sorcerer 3",
+   "subclasses": "Frost Sorcery",
+   "species": "Dracthyr",
+   "background": "Covenant of the Grave Recruit",
+   "feats": "Arcane Undertaker",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 17
+   },
+   "items": 43,
+   "spells": 15,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 20,
+   "sorcererSpells": "4c 6s 6p / 6 max L2"
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 2.2,
+   "rounds": 1,
+   "applied": 4.1,
+   "checked": 5
+  }
+ },
+ {
+  "name": "Sorcerer 5 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 32,
+   "ac": 11,
+   "prof": 3,
+   "classes": "Sorcerer 5",
+   "subclasses": "Shadow Sorcery",
+   "species": "Draenei (Draenei)",
+   "background": "Criminal",
+   "feats": "Alert",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 45,
+   "spells": 21,
+   "slots": "4/3/2",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 32,
+   "sorcererSpells": "5c 9s 9p / 9 max L3"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 6.6,
+   "rounds": 2,
+   "applied": 8.8,
+   "checked": 9.7
+  }
+ },
+ {
+  "name": "Sorcerer 11 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 79,
+   "ac": 11,
+   "prof": 4,
+   "classes": "Sorcerer 11",
+   "subclasses": "Spellfire Sorcery",
+   "species": "Draenei (Krokul)",
+   "background": "Crucible Storm Chaser",
+   "feats": "Arcane Overload",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 17,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 63,
+   "spells": 35,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 79,
+   "sorcererSpells": "6c 16s 16p / 16 max L6"
+  },
+  "t": {
+   "open": 2.9,
+   "filled": 7.7,
+   "rounds": 3,
+   "applied": 11.6,
+   "checked": 12.5
+  }
+ },
+ {
+  "name": "Sorcerer 12 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 98,
+   "ac": 11,
+   "prof": 4,
+   "classes": "Sorcerer 12",
+   "subclasses": "Wild Magic Sorcery",
+   "species": "Draenei (Lightforged)",
+   "background": "Custom Background",
+   "feats": "Familiar Friend",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 48,
+   "spells": 24,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 98,
+   "sorcererSpells": "6c 16s 16p / 16 max L6"
+  },
+  "t": {
+   "open": 3.2,
+   "filled": 8.8,
+   "rounds": 4,
+   "applied": 13.2,
+   "checked": 14.1
+  }
+ },
+ {
+  "name": "Warlock 1 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 10,
+   "ac": 12,
+   "prof": 2,
+   "classes": "Warlock 1",
+   "subclasses": "",
+   "species": "Dracthyr",
+   "background": "Covenant of the Grave Recruit",
+   "feats": "Arcane Undertaker",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 17
+   },
+   "items": 29,
+   "spells": 6,
+   "slots": "",
+   "pact": "1x L1",
+   "hitDie": 8,
+   "expectedHp": 10,
+   "warlockSpells": "2c 2s 2p / 2 max L1"
+  },
+  "t": {
+   "open": 2,
+   "filled": 2.7,
+   "rounds": 1,
+   "applied": 6.1,
+   "checked": 7
+  }
+ },
+ {
+  "name": "Warlock 3 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 24,
+   "ac": 12,
+   "prof": 2,
+   "classes": "Warlock 3",
+   "subclasses": "Celestial Patron",
+   "species": "Draenei (Draenei)",
+   "background": "Criminal",
+   "feats": "Alert",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 17
+   },
+   "items": 39,
+   "spells": 14,
+   "slots": "",
+   "pact": "2x L2",
+   "hitDie": 8,
+   "expectedHp": 24,
+   "warlockSpells": "2c 4s 4p / 4 max L2"
+  },
+  "t": {
+   "open": 2,
+   "filled": 3.2,
+   "rounds": 1,
+   "applied": 5.5,
+   "checked": 6.4
+  }
+ },
+ {
+  "name": "Warlock 5 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 12,
+   "prof": 3,
+   "classes": "Warlock 5",
+   "subclasses": "Fiend Patron",
+   "species": "Draenei (Krokul)",
+   "background": "Crucible Storm Chaser",
+   "feats": "Arcane Overload",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 44,
+   "spells": 18,
+   "slots": "",
+   "pact": "2x L3",
+   "hitDie": 8,
+   "expectedHp": 38,
+   "warlockSpells": "3c 6s 6p / 6 max L3"
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 4.1,
+   "rounds": 2,
+   "applied": 10.1,
+   "checked": 11.1
+  }
+ },
+ {
+  "name": "Warlock 11 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 91,
+   "ac": 12,
+   "prof": 4,
+   "classes": "Warlock 11",
+   "subclasses": "Fiend Patron",
+   "species": "Draenei (Lightforged)",
+   "background": "Custom Background",
+   "feats": "Familiar Friend",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 17,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 63,
+   "spells": 35,
+   "slots": "",
+   "pact": "3x L5",
+   "hitDie": 8,
+   "expectedHp": 91,
+   "warlockSpells": "4c 11s 11p / 11 max L5"
+  },
+  "t": {
+   "open": 1.9,
+   "filled": 8.9,
+   "rounds": 3,
+   "applied": 15.8,
+   "checked": 16.7
+  }
+ },
+ {
+  "name": "Warlock 12 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 111,
+   "ac": 12,
+   "prof": 4,
+   "classes": "Warlock 12",
+   "subclasses": "Future You Patron",
+   "species": "Aasimar",
+   "background": "Dead Magic Dweller",
+   "feats": "Healer",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 83,
+   "spells": 36,
+   "slots": "",
+   "pact": "3x L5",
+   "hitDie": 8,
+   "expectedHp": 111,
+   "warlockSpells": "4c 11s 11p / 11 max L5"
+  },
+  "t": {
+   "open": 2.3,
+   "filled": 11.2,
+   "rounds": 4,
+   "applied": 18.2,
+   "checked": 19.1
+  }
+ },
+ {
+  "name": "Wizard 1 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 8,
+   "ac": 11,
+   "prof": 2,
+   "classes": "Wizard 1",
+   "subclasses": "",
+   "species": "Draenei (Draenei)",
+   "background": "Criminal",
+   "feats": "Alert",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 17,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 26,
+   "spells": 10,
+   "slots": "2",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 8,
+   "wizardSpells": "3c 6s 4p / 4 book 6 max L1"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 1.7,
+   "rounds": 1,
+   "applied": 3.2,
+   "checked": 4
+  }
+ },
+ {
+  "name": "Wizard 3 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 20,
+   "ac": 11,
+   "prof": 2,
+   "classes": "Wizard 3",
+   "subclasses": "Conjurer",
+   "species": "Draenei (Krokul)",
+   "background": "Crucible Storm Chaser",
+   "feats": "Arcane Overload",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 17,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 36,
+   "spells": 17,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 20,
+   "wizardSpells": "3c 12s 6p / 6 book 10 max L2"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 3.5,
+   "rounds": 3,
+   "applied": 8.8,
+   "checked": 10.2
+  }
+ },
+ {
+  "name": "Wizard 5 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 32,
+   "ac": 11,
+   "prof": 3,
+   "classes": "Wizard 5",
+   "subclasses": "Diviner",
+   "species": "Draenei (Lightforged)",
+   "background": "Custom Background",
+   "feats": "Familiar Friend",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 19,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 39,
+   "spells": 23,
+   "slots": "4/3/2",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 32,
+   "wizardSpells": "4c 17s 9p / 9 book 14 max L3"
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 4.4,
+   "rounds": 3,
+   "applied": 6.6,
+   "checked": 7.5
+  }
+ },
+ {
+  "name": "Wizard 11 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 79,
+   "ac": 11,
+   "prof": 4,
+   "classes": "Wizard 11",
+   "subclasses": "Enchanter",
+   "species": "Aasimar",
+   "background": "Dead Magic Dweller",
+   "feats": "Healer",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 17,
+    "int": 19,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 74,
+   "spells": 38,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 79,
+   "wizardSpells": "5c 32s 16p / 16 book 26 max L6"
+  },
+  "t": {
+   "open": 2.8,
+   "filled": 7,
+   "rounds": 3,
+   "applied": 10.7,
+   "checked": 11.6
+  }
+ },
+ {
+  "name": "Wizard 12 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 98,
+   "ac": 11,
+   "prof": 4,
+   "classes": "Wizard 12",
+   "subclasses": "Evoker",
+   "species": "Changeling",
+   "background": "Dragon Cultist",
+   "feats": "Cult of the Dragon Initiate",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 19,
+    "int": 19,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 68,
+   "spells": 39,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 98,
+   "wizardSpells": "5c 34s 16p / 16 book 28 max L6"
+  },
+  "t": {
+   "open": 1.2,
+   "filled": 7.5,
+   "rounds": 4,
+   "applied": 10.7,
+   "checked": 11.6
+  }
+ },
+ {
+  "name": "Barbarian 1 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 14,
+   "ac": 14,
+   "prof": 2,
+   "classes": "Barbarian 1",
+   "subclasses": "",
+   "species": "Aarakocra",
+   "background": "Acolyte",
+   "feats": "",
+   "abilities": {
+    "str": 17,
+    "dex": 14,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 15,
+   "spells": 0,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 14
+  },
+  "t": {
+   "open": 2.9,
+   "filled": 3.5,
+   "rounds": 1,
+   "applied": 5.2,
+   "checked": 6.1
+  }
+ },
+ {
+  "name": "Barbarian 3 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 32,
+   "ac": 13,
+   "prof": 2,
+   "classes": "Barbarian 3",
+   "subclasses": "Path of the Battlerager",
+   "species": "Aarakocra",
+   "background": "Astral Drifter",
+   "feats": "",
+   "abilities": {
+    "str": 15,
+    "dex": 13,
+    "con": 14,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 21,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 32
+  },
+  "t": {
+   "open": 3.1,
+   "filled": 3.9,
+   "rounds": 1,
+   "applied": 5.7,
+   "checked": 6.6
+  }
+ },
+ {
+  "name": "Barbarian 5 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 50,
+   "ac": 13,
+   "prof": 3,
+   "classes": "Barbarian 5",
+   "subclasses": "Path of the Beast",
+   "species": "Aasimar",
+   "background": "Athlete",
+   "feats": "",
+   "abilities": {
+    "str": 19,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 27,
+   "spells": 3,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 50
+  },
+  "t": {
+   "open": 1.5,
+   "filled": 3.5,
+   "rounds": 2,
+   "applied": 9.1,
+   "checked": 10
+  }
+ },
+ {
+  "name": "Barbarian 11 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 104,
+   "ac": 13,
+   "prof": 4,
+   "classes": "Barbarian 11",
+   "subclasses": "Path of the Berserker",
+   "species": "Aasimar",
+   "background": "Augen Trust (Spy)",
+   "feats": "",
+   "abilities": {
+    "str": 19,
+    "dex": 13,
+    "con": 14,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 30,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 104
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 3.6,
+   "rounds": 2,
+   "applied": 5.8,
+   "checked": 6.7
+  }
+ },
+ {
+  "name": "Barbarian 12 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 137,
+   "ac": 15,
+   "prof": 4,
+   "classes": "Barbarian 12",
+   "subclasses": "Path of the Berserker",
+   "species": "Aasimar (Fallen)",
+   "background": "Azorius Functionary",
+   "feats": "",
+   "abilities": {
+    "str": 19,
+    "dex": 13,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 35,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 137
+  },
+  "t": {
+   "open": 3.3,
+   "filled": 8.5,
+   "rounds": 4,
+   "applied": 12,
+   "checked": 12.9
+  }
+ },
+ {
+  "name": "Bard 1 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 10,
+   "ac": 12,
+   "prof": 2,
+   "classes": "Bard 1",
+   "subclasses": "",
+   "species": "Aarakocra",
+   "background": "Astral Drifter",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 14,
+    "int": 8,
+    "wis": 12,
+    "cha": 15
+   },
+   "items": 22,
+   "spells": 6,
+   "slots": "2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 10,
+   "bardSpells": "2c 4s 4p / 4 max L1"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 1.8,
+   "rounds": 1,
+   "applied": 3.6,
+   "checked": 4.5
+  }
+ },
+ {
+  "name": "Bard 3 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 24,
+   "ac": 12,
+   "prof": 2,
+   "classes": "Bard 3",
+   "subclasses": "College of Eloquence",
+   "species": "Aasimar",
+   "background": "Athlete",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 17
+   },
+   "items": 34,
+   "spells": 10,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 24,
+   "bardSpells": "2c 6s 6p / 6 max L2"
+  },
+  "t": {
+   "open": 3.7,
+   "filled": 5.1,
+   "rounds": 1,
+   "applied": 7.4,
+   "checked": 8.3
+  }
+ },
+ {
+  "name": "Bard 5 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 12,
+   "prof": 3,
+   "classes": "Bard 5",
+   "subclasses": "College of Fleshweaving",
+   "species": "Aasimar",
+   "background": "Augen Trust (Spy)",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 14,
+    "int": 8,
+    "wis": 12,
+    "cha": 17
+   },
+   "items": 42,
+   "spells": 14,
+   "slots": "4/3/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 38,
+   "bardSpells": "3c 8s 8p / 8 max L3"
+  },
+  "t": {
+   "open": 1.3,
+   "filled": 2.4,
+   "rounds": 1,
+   "applied": 4.9,
+   "checked": 6.6
+  }
+ },
+ {
+  "name": "Bard 11 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 91,
+   "ac": 12,
+   "prof": 4,
+   "classes": "Bard 11",
+   "subclasses": "College of Glamour",
+   "species": "Aasimar (Fallen)",
+   "background": "Azorius Functionary",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 17,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 58,
+   "spells": 20,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 91,
+   "bardSpells": "4c 15s 13p / 15 max L6"
+  },
+  "t": {
+   "open": 2.3,
+   "filled": 6.3,
+   "rounds": 3,
+   "applied": 10.3,
+   "checked": 11.2
+  }
+ },
+ {
+  "name": "Bard 12 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 111,
+   "ac": 12,
+   "prof": 4,
+   "classes": "Bard 12",
+   "subclasses": "College of Lore",
+   "species": "Aasimar (Protector)",
+   "background": "Boros Legionnaire",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 56,
+   "spells": 22,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 111,
+   "bardSpells": "4c 15s 13p / 15 max L6"
+  },
+  "t": {
+   "open": 1.6,
+   "filled": 11.2,
+   "rounds": 4,
+   "applied": 14.9,
+   "checked": 15.8
+  }
+ },
+ {
+  "name": "Cleric 1 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 10,
+   "ac": 18,
+   "prof": 2,
+   "classes": "Cleric 1",
+   "subclasses": "Death Domain",
+   "species": "Aasimar",
+   "background": "Athlete",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 17,
+    "cha": 10
+   },
+   "items": 32,
+   "spells": 11,
+   "slots": "2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 10,
+   "clericSpells": "3c 4s 4p / 4 max L1"
+  },
+  "t": {
+   "open": 2.8,
+   "filled": 4.4,
+   "rounds": 2,
+   "applied": 6.5,
+   "checked": 7.4
+  }
+ },
+ {
+  "name": "Cleric 3 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 24,
+   "ac": 17,
+   "prof": 2,
+   "classes": "Cleric 3",
+   "subclasses": "Festus Domain",
+   "species": "Aasimar",
+   "background": "Augen Trust (Spy)",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 14,
+    "int": 8,
+    "wis": 15,
+    "cha": 10
+   },
+   "items": 37,
+   "spells": 13,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 24,
+   "clericSpells": "3c 5s 5p / 5 max L2"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 2.8,
+   "rounds": 2,
+   "applied": 4.9,
+   "checked": 6.6
+  }
+ },
+ {
+  "name": "Cleric 5 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 14,
+   "prof": 3,
+   "classes": "Cleric 5",
+   "subclasses": "Forge Domain",
+   "species": "Aasimar (Fallen)",
+   "background": "Azorius Functionary",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 50,
+   "spells": 20,
+   "slots": "4/3/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 38,
+   "clericSpells": "4c 9s 9p / 9 max L3"
+  },
+  "t": {
+   "open": 1.8,
+   "filled": 4.8,
+   "rounds": 3,
+   "applied": 7,
+   "checked": 7.9
+  }
+ },
+ {
+  "name": "Cleric 11 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 91,
+   "ac": 18,
+   "prof": 4,
+   "classes": "Cleric 11",
+   "subclasses": "Grave Domain",
+   "species": "Aasimar (Protector)",
+   "background": "Boros Legionnaire",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 17,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 65,
+   "spells": 32,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 91,
+   "clericSpells": "5c 15s 15p / 15 max L6"
+  },
+  "t": {
+   "open": 1.5,
+   "filled": 8.6,
+   "rounds": 3,
+   "applied": 11.8,
+   "checked": 12.7
+  }
+ },
+ {
+  "name": "Cleric 12 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 111,
+   "ac": 17,
+   "prof": 4,
+   "classes": "Cleric 12",
+   "subclasses": "Hunt Domain",
+   "species": "Aasimar (Scourge)",
+   "background": "Celebrity Adventurer's Scion",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 68,
+   "spells": 32,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 111,
+   "clericSpells": "5c 16s 16p / 16 max L6"
+  },
+  "t": {
+   "open": 1.3,
+   "filled": 9.5,
+   "rounds": 4,
+   "applied": 14,
+   "checked": 14.9
+  }
+ },
+ {
+  "name": "Druid 1 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 10,
+   "ac": 12,
+   "prof": 2,
+   "classes": "Druid 1",
+   "subclasses": "",
+   "species": "Aasimar",
+   "background": "Augen Trust (Spy)",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 14,
+    "int": 8,
+    "wis": 15,
+    "cha": 10
+   },
+   "items": 22,
+   "spells": 6,
+   "slots": "2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 10,
+   "druidSpells": "2c 3s 3p / 3 max L1"
+  },
+  "t": {
+   "open": 1,
+   "filled": 1.6,
+   "rounds": 1,
+   "applied": 2.9,
+   "checked": 3.8
+  }
+ },
+ {
+  "name": "Druid 3 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 24,
+   "ac": 14,
+   "prof": 2,
+   "classes": "Druid 3",
+   "subclasses": "Circle of the Hive",
+   "species": "Aasimar (Fallen)",
+   "background": "Azorius Functionary",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 17,
+    "cha": 10
+   },
+   "items": 38,
+   "spells": 11,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 24,
+   "druidSpells": "2c 6s 6p / 6 max L2"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 2.6,
+   "rounds": 2,
+   "applied": 7.4,
+   "checked": 8.3
+  }
+ },
+ {
+  "name": "Druid 5 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 12,
+   "prof": 3,
+   "classes": "Druid 5",
+   "subclasses": "Circle of the Land",
+   "species": "Aasimar (Protector)",
+   "background": "Boros Legionnaire",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 45,
+   "spells": 19,
+   "slots": "4/3/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 38,
+   "druidSpells": "3c 9s 9p / 9 max L3"
+  },
+  "t": {
+   "open": 1.9,
+   "filled": 5,
+   "rounds": 3,
+   "applied": 7.1,
+   "checked": 8
+  }
+ },
+ {
+  "name": "Druid 11 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 91,
+   "ac": 14,
+   "prof": 4,
+   "classes": "Druid 11",
+   "subclasses": "Circle of the Land",
+   "species": "Aasimar (Scourge)",
+   "background": "Celebrity Adventurer's Scion",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 17,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 51,
+   "spells": 20,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 91,
+   "druidSpells": "4c 15s 15p / 15 max L6"
+  },
+  "t": {
+   "open": 3.2,
+   "filled": 7.1,
+   "rounds": 3,
+   "applied": 9.4,
+   "checked": 10.3
+  }
+ },
+ {
+  "name": "Druid 12 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 111,
+   "ac": 13,
+   "prof": 4,
+   "classes": "Druid 12",
+   "subclasses": "Circle of the Moon",
+   "species": "Aarakocra",
+   "background": "Charlatan",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 14,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 43,
+   "spells": 20,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 111,
+   "druidSpells": "4c 16s 16p / 16 max L6"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 6.9,
+   "rounds": 4,
+   "applied": 9.4,
+   "checked": 10.3
+  }
+ },
+ {
+  "name": "Fighter 1 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 12,
+   "ac": 18,
+   "prof": 2,
+   "classes": "Fighter 1",
+   "subclasses": "",
+   "species": "Aasimar (Fallen)",
+   "background": "Azorius Functionary",
+   "feats": "",
+   "abilities": {
+    "str": 17,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 24,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 12
+  },
+  "t": {
+   "open": 1.3,
+   "filled": 2,
+   "rounds": 1,
+   "applied": 3.6,
+   "checked": 4.5
+  }
+ },
+ {
+  "name": "Fighter 3 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 28,
+   "ac": 12,
+   "prof": 2,
+   "classes": "Fighter 3",
+   "subclasses": "Echo Knight",
+   "species": "Aasimar (Protector)",
+   "background": "Boros Legionnaire",
+   "feats": "",
+   "abilities": {
+    "str": 17,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 26,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 28
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 1.9,
+   "rounds": 1,
+   "applied": 7.4,
+   "checked": 8.2
+  }
+ },
+ {
+  "name": "Fighter 5 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 44,
+   "ac": 18,
+   "prof": 3,
+   "classes": "Fighter 5",
+   "subclasses": "Eldritch Knight",
+   "species": "Aasimar (Scourge)",
+   "background": "Celebrity Adventurer's Scion",
+   "feats": "",
+   "abilities": {
+    "str": 19,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 35,
+   "spells": 7,
+   "slots": "3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 44,
+   "fighterSpells": "2c 4s 4p / 4 max L1"
+  },
+  "t": {
+   "open": 1.8,
+   "filled": 3.6,
+   "rounds": 2,
+   "applied": 5.5,
+   "checked": 6.4
+  }
+ },
+ {
+  "name": "Fighter 11 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 114,
+   "ac": 13,
+   "prof": 4,
+   "classes": "Fighter 11",
+   "subclasses": "Psi Warrior",
+   "species": "Aarakocra",
+   "background": "Charlatan",
+   "feats": "",
+   "abilities": {
+    "str": 19,
+    "dex": 14,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 27,
+   "spells": 0,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 114
+  },
+  "t": {
+   "open": 1.2,
+   "filled": 5.2,
+   "rounds": 4,
+   "applied": 10.7,
+   "checked": 11.6
+  }
+ },
+ {
+  "name": "Fighter 12 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 124,
+   "ac": 18,
+   "prof": 4,
+   "classes": "Fighter 12",
+   "subclasses": "Purple Dragon Knight (Banneret)",
+   "species": "Aarakocra",
+   "background": "City Watch",
+   "feats": "",
+   "abilities": {
+    "str": 19,
+    "dex": 13,
+    "con": 18,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 28,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 124
+  },
+  "t": {
+   "open": 1.3,
+   "filled": 5.3,
+   "rounds": 4,
+   "applied": 7.5,
+   "checked": 8.4
+  }
+ },
+ {
+  "name": "Monk 1 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 10,
+   "ac": 14,
+   "prof": 2,
+   "classes": "Monk 1",
+   "subclasses": "",
+   "species": "Aasimar (Protector)",
+   "background": "Boros Legionnaire",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 15,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 18,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 10
+  },
+  "t": {
+   "open": 2.8,
+   "filled": 3.5,
+   "rounds": 1,
+   "applied": 5.8,
+   "checked": 6.7
+  }
+ },
+ {
+  "name": "Monk 3 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 24,
+   "ac": 14,
+   "prof": 2,
+   "classes": "Monk 3",
+   "subclasses": "Way of the Four Elements",
+   "species": "Aasimar (Scourge)",
+   "background": "Celebrity Adventurer's Scion",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 15,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 31,
+   "spells": 2,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 24
+  },
+  "t": {
+   "open": 1.9,
+   "filled": 4.2,
+   "rounds": 2,
+   "applied": 6,
+   "checked": 6.9
+  }
+ },
+ {
+  "name": "Monk 5 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 16,
+   "prof": 3,
+   "classes": "Monk 5",
+   "subclasses": "Way of the Kensei",
+   "species": "Aarakocra",
+   "background": "Charlatan",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 15,
+    "int": 8,
+    "wis": 14,
+    "cha": 10
+   },
+   "items": 25,
+   "spells": 0,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 38
+  },
+  "t": {
+   "open": 1.2,
+   "filled": 2.8,
+   "rounds": 2,
+   "applied": 4.5,
+   "checked": 6.3
+  }
+ },
+ {
+  "name": "Monk 11 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 80,
+   "ac": 15,
+   "prof": 4,
+   "classes": "Monk 11",
+   "subclasses": "Way of the Long Death",
+   "species": "Aarakocra",
+   "background": "City Watch",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 14,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 34,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 80
+  },
+  "t": {
+   "open": 2.3,
+   "filled": 4.6,
+   "rounds": 2,
+   "applied": 7,
+   "checked": 7.8
+  }
+ },
+ {
+  "name": "Monk 12 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 111,
+   "ac": 15,
+   "prof": 4,
+   "classes": "Monk 12",
+   "subclasses": "Way of the Open Hand",
+   "species": "Aasimar",
+   "background": "Clan Crafter",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 38,
+   "spells": 4,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 111
+  },
+  "t": {
+   "open": 1.5,
+   "filled": 7.1,
+   "rounds": 4,
+   "applied": 13.1,
+   "checked": 14
+  }
+ },
+ {
+  "name": "Paladin 1 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 12,
+   "ac": 18,
+   "prof": 2,
+   "classes": "Paladin 1",
+   "subclasses": "",
+   "species": "Aasimar (Scourge)",
+   "background": "Celebrity Adventurer's Scion",
+   "feats": "",
+   "abilities": {
+    "str": 17,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 21,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 12,
+   "paladinSpells": "0c 0s 0p / 0 max L0"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 1.8,
+   "rounds": 1,
+   "applied": 3.3,
+   "checked": 4.2
+  }
+ },
+ {
+  "name": "Paladin 3 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 28,
+   "ac": 16,
+   "prof": 2,
+   "classes": "Paladin 3",
+   "subclasses": "Oath of the Harvest",
+   "species": "Aarakocra",
+   "background": "Charlatan",
+   "feats": "",
+   "abilities": {
+    "str": 17,
+    "dex": 14,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 26,
+   "spells": 3,
+   "slots": "3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 28,
+   "paladinSpells": "0c 1s 1p / 1 max L1"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 1.9,
+   "rounds": 1,
+   "applied": 3.6,
+   "checked": 5.8
+  }
+ },
+ {
+  "name": "Paladin 5 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 44,
+   "ac": 18,
+   "prof": 3,
+   "classes": "Paladin 5",
+   "subclasses": "Oath of the Open Road",
+   "species": "Aarakocra",
+   "background": "City Watch",
+   "feats": "",
+   "abilities": {
+    "str": 17,
+    "dex": 13,
+    "con": 14,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 32,
+   "spells": 7,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 44,
+   "paladinSpells": "0c 2s 2p / 2 max L2"
+  },
+  "t": {
+   "open": 1.2,
+   "filled": 3.1,
+   "rounds": 1,
+   "applied": 5,
+   "checked": 5.9
+  }
+ },
+ {
+  "name": "Paladin 11 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 103,
+   "ac": 16,
+   "prof": 4,
+   "classes": "Paladin 11",
+   "subclasses": "Oath of the Spelldrinker",
+   "species": "Aasimar",
+   "background": "Clan Crafter",
+   "feats": "",
+   "abilities": {
+    "str": 19,
+    "dex": 13,
+    "con": 17,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 46,
+   "spells": 16,
+   "slots": "4/3/3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 103,
+   "paladinSpells": "0c 5s 5p / 5 max L3"
+  },
+  "t": {
+   "open": 1.5,
+   "filled": 5.5,
+   "rounds": 3,
+   "applied": 11,
+   "checked": 12.3
+  }
+ },
+ {
+  "name": "Paladin 12 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 112,
+   "ac": 18,
+   "prof": 4,
+   "classes": "Paladin 12",
+   "subclasses": "Oath of the Watchers",
+   "species": "Aasimar",
+   "background": "Cloistered Scholar",
+   "feats": "",
+   "abilities": {
+    "str": 19,
+    "dex": 13,
+    "con": 16,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 47,
+   "spells": 13,
+   "slots": "4/3/3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 112,
+   "paladinSpells": "0c 6s 6p / 6 max L3"
+  },
+  "t": {
+   "open": 1.5,
+   "filled": 5.3,
+   "rounds": 3,
+   "applied": 8,
+   "checked": 8.9
+  }
+ },
+ {
+  "name": "Ranger 1 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 12,
+   "ac": 14,
+   "prof": 2,
+   "classes": "Ranger 1",
+   "subclasses": "",
+   "species": "Aarakocra",
+   "background": "Charlatan",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 15,
+    "int": 8,
+    "wis": 14,
+    "cha": 10
+   },
+   "items": 17,
+   "spells": 0,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 12,
+   "rangerSpells": "0c 0s 0p / 0 max L0"
+  },
+  "t": {
+   "open": 1.2,
+   "filled": 4.9,
+   "rounds": 2,
+   "applied": 7.1,
+   "checked": 8.1
+  }
+ },
+ {
+  "name": "Ranger 3 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 28,
+   "ac": 16,
+   "prof": 2,
+   "classes": "Ranger 3",
+   "subclasses": "Swarmkeeper",
+   "species": "Aarakocra",
+   "background": "City Watch",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 15,
+    "con": 14,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 33,
+   "spells": 6,
+   "slots": "3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 28,
+   "rangerSpells": "0c 3s 3p / 3 max L1"
+  },
+  "t": {
+   "open": 1.5,
+   "filled": 3.3,
+   "rounds": 2,
+   "applied": 5.3,
+   "checked": 6.2
+  }
+ },
+ {
+  "name": "Ranger 5 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 44,
+   "ac": 15,
+   "prof": 3,
+   "classes": "Ranger 5",
+   "subclasses": "Trailblazer",
+   "species": "Aasimar",
+   "background": "Clan Crafter",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 15,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 38,
+   "spells": 8,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 44,
+   "rangerSpells": "0c 4s 4p / 4 max L2"
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 5.9,
+   "rounds": 2,
+   "applied": 8.4,
+   "checked": 9.3
+  }
+ },
+ {
+  "name": "Ranger 11 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 92,
+   "ac": 16,
+   "prof": 4,
+   "classes": "Ranger 11",
+   "subclasses": "Trapper",
+   "species": "Aasimar",
+   "background": "Cloistered Scholar",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 14,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 58,
+   "spells": 11,
+   "slots": "4/3/3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 92,
+   "rangerSpells": "0c 7s 7p / 7 max L3"
+  },
+  "t": {
+   "open": 1.7,
+   "filled": 4.9,
+   "rounds": 2,
+   "applied": 10.5,
+   "checked": 11.4
+  }
+ },
+ {
+  "name": "Ranger 12 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 124,
+   "ac": 15,
+   "prof": 4,
+   "classes": "Ranger 12",
+   "subclasses": "Beast Master",
+   "species": "Aasimar (Fallen)",
+   "background": "Cobalt Scholar (Sage)",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 50,
+   "spells": 8,
+   "slots": "4/3/3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 124,
+   "rangerSpells": "0c 7s 7p / 7 max L3"
+  },
+  "t": {
+   "open": 1.8,
+   "filled": 7.3,
+   "rounds": 4,
+   "applied": 10.1,
+   "checked": 11
+  }
+ },
+ {
+  "name": "Rogue 1 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 10,
+   "ac": 13,
+   "prof": 2,
+   "classes": "Rogue 1",
+   "subclasses": "",
+   "species": "Aarakocra",
+   "background": "City Watch",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 15,
+    "con": 14,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 19,
+   "spells": 0,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 10
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 1.7,
+   "rounds": 1,
+   "applied": 5.5,
+   "checked": 6.4
+  }
+ },
+ {
+  "name": "Rogue 3 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 24,
+   "ac": 14,
+   "prof": 2,
+   "classes": "Rogue 3",
+   "subclasses": "Thief",
+   "species": "Aasimar",
+   "background": "Clan Crafter",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 15,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 27,
+   "spells": 2,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 24
+  },
+  "t": {
+   "open": 1.2,
+   "filled": 2,
+   "rounds": 1,
+   "applied": 3.9,
+   "checked": 4.8
+  }
+ },
+ {
+  "name": "Rogue 5 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 14,
+   "prof": 3,
+   "classes": "Rogue 5",
+   "subclasses": "Arcane Trickster",
+   "species": "Aasimar",
+   "background": "Cloistered Scholar",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 14,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 37,
+   "spells": 8,
+   "slots": "3",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 38,
+   "rogueSpells": "2c 4s 4p / 4 max L1"
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 3.2,
+   "rounds": 2,
+   "applied": 5.3,
+   "checked": 6.2
+  }
+ },
+ {
+  "name": "Rogue 11 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 102,
+   "ac": 15,
+   "prof": 4,
+   "classes": "Rogue 11",
+   "subclasses": "Assassin",
+   "species": "Aasimar (Fallen)",
+   "background": "Cobalt Scholar (Sage)",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 34,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 102
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 8.4,
+   "rounds": 4,
+   "applied": 11.1,
+   "checked": 12
+  }
+ },
+ {
+  "name": "Rogue 12 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 111,
+   "ac": 15,
+   "prof": 4,
+   "classes": "Rogue 12",
+   "subclasses": "Grim Surgeon",
+   "species": "Aasimar (Protector)",
+   "background": "Courtier",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 15,
+    "cha": 10
+   },
+   "items": 34,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 111
+  },
+  "t": {
+   "open": 1.3,
+   "filled": 8.2,
+   "rounds": 5,
+   "applied": 10.7,
+   "checked": 11.6
+  }
+ },
+ {
+  "name": "Sorcerer 1 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 8,
+   "ac": 11,
+   "prof": 2,
+   "classes": "Sorcerer 1",
+   "subclasses": "Storm Sorcery",
+   "species": "Aasimar",
+   "background": "Clan Crafter",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 17
+   },
+   "items": 24,
+   "spells": 7,
+   "slots": "2",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 8,
+   "sorcererSpells": "4c 2s 2p / 2 max L1"
+  },
+  "t": {
+   "open": 1,
+   "filled": 1.7,
+   "rounds": 1,
+   "applied": 3.3,
+   "checked": 4.2
+  }
+ },
+ {
+  "name": "Sorcerer 3 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 20,
+   "ac": 11,
+   "prof": 2,
+   "classes": "Sorcerer 3",
+   "subclasses": "Wild Magic",
+   "species": "Aasimar",
+   "background": "Cloistered Scholar",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 14,
+    "int": 8,
+    "wis": 12,
+    "cha": 15
+   },
+   "items": 36,
+   "spells": 9,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 20,
+   "sorcererSpells": "4c 4s 4p / 4 max L2"
+  },
+  "t": {
+   "open": 4.2,
+   "filled": 5.1,
+   "rounds": 1,
+   "applied": 6.9,
+   "checked": 7.8
+  }
+ },
+ {
+  "name": "Sorcerer 5 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 32,
+   "ac": 11,
+   "prof": 3,
+   "classes": "Sorcerer 5",
+   "subclasses": "Aberrant Mind",
+   "species": "Aasimar (Fallen)",
+   "background": "Cobalt Scholar (Sage)",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 46,
+   "spells": 19,
+   "slots": "4/3/2",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 32,
+   "sorcererSpells": "5c 6s 6p / 6 max L3"
+  },
+  "t": {
+   "open": 1.2,
+   "filled": 3.5,
+   "rounds": 2,
+   "applied": 6,
+   "checked": 6.9
+  }
+ },
+ {
+  "name": "Sorcerer 11 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 79,
+   "ac": 11,
+   "prof": 4,
+   "classes": "Sorcerer 11",
+   "subclasses": "Clockwork Soul",
+   "species": "Aasimar (Protector)",
+   "background": "Courtier",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 17,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 61,
+   "spells": 29,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 79,
+   "sorcererSpells": "6c 12s 12p / 12 max L6"
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 10.7,
+   "rounds": 3,
+   "applied": 14.6,
+   "checked": 15.5
+  }
+ },
+ {
+  "name": "Sorcerer 12 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 98,
+   "ac": 11,
+   "prof": 4,
+   "classes": "Sorcerer 12",
+   "subclasses": "Desert Soul",
+   "species": "Aasimar (Scourge)",
+   "background": "Criminal",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 50,
+   "spells": 20,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 98,
+   "sorcererSpells": "6c 12s 12p / 12 max L6"
+  },
+  "t": {
+   "open": 1.5,
+   "filled": 6.8,
+   "rounds": 4,
+   "applied": 11.8,
+   "checked": 12.7
+  }
+ },
+ {
+  "name": "Warlock 1 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 10,
+   "ac": 12,
+   "prof": 2,
+   "classes": "Warlock 1",
+   "subclasses": "The Shapechanger",
+   "species": "Aasimar",
+   "background": "Cloistered Scholar",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 14,
+    "int": 8,
+    "wis": 12,
+    "cha": 15
+   },
+   "items": 29,
+   "spells": 5,
+   "slots": "",
+   "pact": "1x L1",
+   "hitDie": 8,
+   "expectedHp": 10,
+   "warlockSpells": "2c 2s 2p / 2 max L1"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 2.7,
+   "rounds": 2,
+   "applied": 4.7,
+   "checked": 6.4
+  }
+ },
+ {
+  "name": "Warlock 3 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 24,
+   "ac": 12,
+   "prof": 2,
+   "classes": "Warlock 3",
+   "subclasses": "The Undead",
+   "species": "Aasimar (Fallen)",
+   "background": "Cobalt Scholar (Sage)",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 17
+   },
+   "items": 36,
+   "spells": 11,
+   "slots": "",
+   "pact": "2x L2",
+   "hitDie": 8,
+   "expectedHp": 24,
+   "warlockSpells": "2c 4s 4p / 4 max L2"
+  },
+  "t": {
+   "open": 2.6,
+   "filled": 4.6,
+   "rounds": 2,
+   "applied": 8.1,
+   "checked": 9
+  }
+ },
+ {
+  "name": "Warlock 5 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 12,
+   "prof": 3,
+   "classes": "Warlock 5",
+   "subclasses": "The Undying",
+   "species": "Aasimar (Protector)",
+   "background": "Courtier",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 42,
+   "spells": 13,
+   "slots": "",
+   "pact": "2x L3",
+   "hitDie": 8,
+   "expectedHp": 38,
+   "warlockSpells": "3c 6s 6p / 6 max L3"
+  },
+  "t": {
+   "open": 1.4,
+   "filled": 3.8,
+   "rounds": 2,
+   "applied": 6.7,
+   "checked": 7.6
+  }
+ },
+ {
+  "name": "Warlock 11 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 91,
+   "ac": 12,
+   "prof": 4,
+   "classes": "Warlock 11",
+   "subclasses": "The Archfey",
+   "species": "Aasimar (Scourge)",
+   "background": "Criminal",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 17,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 52,
+   "spells": 20,
+   "slots": "",
+   "pact": "3x L5",
+   "hitDie": 8,
+   "expectedHp": 91,
+   "warlockSpells": "4c 11s 11p / 11 max L5"
+  },
+  "t": {
+   "open": 1.8,
+   "filled": 10.5,
+   "rounds": 3,
+   "applied": 15.9,
+   "checked": 16.8
+  }
+ },
+ {
+  "name": "Warlock 12 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 111,
+   "ac": 13,
+   "prof": 4,
+   "classes": "Warlock 12",
+   "subclasses": "The Celestial",
+   "species": "Aarakocra",
+   "background": "Custom Background",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 14,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 51,
+   "spells": 22,
+   "slots": "",
+   "pact": "3x L5",
+   "hitDie": 8,
+   "expectedHp": 111,
+   "warlockSpells": "4c 11s 11p / 11 max L5"
+  },
+  "t": {
+   "open": 1.9,
+   "filled": 10.3,
+   "rounds": 4,
+   "applied": 14.2,
+   "checked": 15.1
+  }
+ },
+ {
+  "name": "Wizard 1 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 8,
+   "ac": 11,
+   "prof": 2,
+   "classes": "Wizard 1",
+   "subclasses": "",
+   "species": "Aasimar (Fallen)",
+   "background": "Cobalt Scholar (Sage)",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 17,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 29,
+   "spells": 10,
+   "slots": "2",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 8,
+   "wizardSpells": "3c 6s 4p / 4 book 6 max L1"
+  },
+  "t": {
+   "open": 2.9,
+   "filled": 3.5,
+   "rounds": 1,
+   "applied": 5,
+   "checked": 5.8
+  }
+ },
+ {
+  "name": "Wizard 3 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 20,
+   "ac": 11,
+   "prof": 2,
+   "classes": "Wizard 3",
+   "subclasses": "School of Illusion",
+   "species": "Aasimar (Protector)",
+   "background": "Courtier",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 17,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 38,
+   "spells": 15,
+   "slots": "4/2",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 20,
+   "wizardSpells": "3c 10s 6p / 6 book 10 max L2"
+  },
+  "t": {
+   "open": 1,
+   "filled": 1.8,
+   "rounds": 1,
+   "applied": 3.5,
+   "checked": 4.4
+  }
+ },
+ {
+  "name": "Wizard 5 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 32,
+   "ac": 11,
+   "prof": 3,
+   "classes": "Wizard 5",
+   "subclasses": "School of Necromancy",
+   "species": "Aasimar (Scourge)",
+   "background": "Criminal",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 19,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 42,
+   "spells": 19,
+   "slots": "4/3/2",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 32,
+   "wizardSpells": "4c 14s 9p / 9 book 14 max L3"
+  },
+  "t": {
+   "open": 1,
+   "filled": 2.4,
+   "rounds": 2,
+   "applied": 8.3,
+   "checked": 9.2
+  }
+ },
+ {
+  "name": "Wizard 11 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 79,
+   "ac": 12,
+   "prof": 4,
+   "classes": "Wizard 11",
+   "subclasses": "School of Transmutation",
+   "species": "Aarakocra",
+   "background": "Custom Background",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 14,
+    "con": 17,
+    "int": 19,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 49,
+   "spells": 31,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 79,
+   "wizardSpells": "5c 26s 15p / 15 book 26 max L6"
+  },
+  "t": {
+   "open": 1,
+   "filled": 3.5,
+   "rounds": 3,
+   "applied": 5.5,
+   "checked": 6.4
+  }
+ },
+ {
+  "name": "Wizard 12 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 12,
+   "hp": 86,
+   "ac": 11,
+   "prof": 4,
+   "classes": "Wizard 12",
+   "subclasses": "Wand Lore",
+   "species": "Aarakocra",
+   "background": "Custom Background",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 16,
+    "int": 19,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 51,
+   "spells": 34,
+   "slots": "4/3/3/3/2/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 86,
+   "wizardSpells": "5c 28s 16p / 16 book 28 max L6"
+  },
+  "t": {
+   "open": 1.1,
+   "filled": 7.5,
+   "rounds": 3,
+   "applied": 9.9,
+   "checked": 10.8
+  }
+ }
+]

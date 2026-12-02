@@ -1,0 +1,107 @@
+// Level up support: multiclass prerequisites, the level-up gate, history snapshots, chat card, changelog.
+
+import { MODULE_ID, esc, abilityLabel, setting } from "./util.mjs";
+
+/* ---------- multiclass prerequisites ---------- */
+
+/** Ability requirement to multiclass into or out of a class: { mode: "any"|"all", list: [{str: 13}], text }. */
+export function prereqFor(classDoc) {
+  const p = classDoc?.flags?.["content-porter"]?.entry?.multiclass?.prereq;
+  if ( p?.abilities && (p.abilities.any ?? p.abilities.all)?.length ) {
+    return { mode: p.abilities.any ? "any" : "all", list: p.abilities.any ?? p.abilities.all, text: p.text };
+  }
+  const pa = classDoc?.system?.primaryAbility;
+  const vals = [...(pa?.value ?? [])];
+  if ( !vals.length ) return null;
+  return { mode: pa.all ? "all" : "any", list: vals.map(a => ({ [a]: 13 })),
+    text: `${vals.map(abilityLabel).join(pa.all ? " and " : " or ")} 13` };
+}
+
+export function meets(actor, req) {
+  if ( !req ) return true;
+  const ok = d => Object.entries(d).every(([a, v]) => (actor.system.abilities[a]?.value ?? 0) >= v);
+  return req.mode === "all" ? req.list.every(ok) : req.list.some(ok);
+}
+
+/** Why the actor can't multiclass into this class, or null if it can. */
+export function multiclassBlock(actor, classDoc) {
+  const into = prereqFor(classDoc);
+  if ( !meets(actor, into) ) return `Needs ${into.text}`;
+  for ( const cls of Object.values(actor.classes ?? {}) ) {
+    const out = prereqFor(cls);
+    if ( !meets(actor, out) ) return `Your ${cls.name} needs ${out.text} to multiclass`;
+  }
+  return null;
+}
+
+/* ---------- gate ---------- */
+
+/** Whether the character may level up now: { ok, reason }. */
+export function canLevel(actor) {
+  const level = actor.system.details.level ?? 0;
+  const cap = setting("levelCap") || 20;
+  if ( level >= cap ) return { ok: false, reason: `Level ${cap} is the campaign's cap.` };
+  const mode = setting("levelUpTrigger") ?? "xp";
+  if ( mode === "anytime" ) return { ok: true };
+  if ( mode === "gm" ) {
+    const grants = actor.getFlag(MODULE_ID, "levelGrants") ?? 0;
+    return grants > 0 ? { ok: true, grant: true } : { ok: false, reason: "Your GM hasn't granted a level yet." };
+  }
+  const xp = actor.system.details.xp?.value ?? 0;
+  const need = CONFIG.DND5E.CHARACTER_EXP_LEVELS?.[level] ?? Infinity;
+  return xp >= need ? { ok: true } : { ok: false, reason: `${need - xp} more XP to reach level ${level + 1} (${xp} / ${need}).` };
+}
+
+/* ---------- history ---------- */
+
+const HISTORY_MAX = 12;
+
+export async function snapshot(actor, label) {
+  const data = actor.toObject();
+  if ( data.flags?.[MODULE_ID] ) { delete data.flags[MODULE_ID].history; delete data.flags[MODULE_ID].log; }
+  const hist = [...(actor.getFlag(MODULE_ID, "history") ?? [])];
+  hist.push({ at: Date.now(), by: game.user.id, label, level: actor.system.details.level, data: JSON.stringify(data) });
+  while ( hist.length > HISTORY_MAX ) hist.shift();
+  await actor.setFlag(MODULE_ID, "history", hist);
+}
+
+/** Put the actor back exactly as a snapshot had it, and drop the snapshots after it. */
+export async function restore(actor, index) {
+  const hist = [...(actor.getFlag(MODULE_ID, "history") ?? [])];
+  const entry = hist[index];
+  if ( !entry ) return;
+  const data = JSON.parse(entry.data);
+  await actor.deleteEmbeddedDocuments("Item", actor.items.map(i => i.id), { isAdvancement: true });
+  await actor.update({ name: data.name, img: data.img, system: data.system }, { recursive: false, diff: false });
+  if ( data.items?.length ) await actor.createEmbeddedDocuments("Item", data.items, { keepId: true, isAdvancement: true });
+  const own = data.flags?.[MODULE_ID] ?? {};
+  for ( const k of ["draft", "applied", "levelGrants"] ) if ( k in own ) await actor.setFlag(MODULE_ID, k, own[k]);
+  await actor.setFlag(MODULE_ID, "history", hist.slice(0, index));
+  await log(actor, `Restored to "${entry.label}" (level ${entry.level}).`);
+}
+
+/* ---------- changelog & chat ---------- */
+
+export async function log(actor, text) {
+  const list = [...(actor.getFlag(MODULE_ID, "log") ?? [])];
+  list.push({ at: Date.now(), by: game.user.name, text });
+  while ( list.length > 200 ) list.shift();
+  await actor.setFlag(MODULE_ID, "log", list);
+}
+
+/** Post the level-up card: new level, what was gained, HP. */
+export async function levelCard(actor, before, className) {
+  const gained = actor.items.filter(i => !before.ids.has(i.id));
+  const feats = gained.filter(i => ["feat", "subclass"].includes(i.type)).map(i => i.name);
+  const spells = gained.filter(i => i.type === "spell").map(i => i.name);
+  const hp = (actor.system.attributes.hp.max ?? 0) - before.hp;
+  const level = actor.system.details.level;
+  const content = `<div class="cb-levelcard">
+    <h3><i class="fa-solid fa-arrow-up-right-dots"></i> ${esc(actor.name)} reached level ${level}</h3>
+    <p class="cb-levelcard-class">${esc(className)}${hp ? ` · <strong>+${hp} HP</strong>` : ""}</p>
+    ${feats.length ? `<p><strong>Gained:</strong> ${feats.map(esc).join(", ")}</p>` : ""}
+    ${spells.length ? `<p><strong>Spells:</strong> ${spells.map(esc).join(", ")}</p>` : ""}
+  </div>`;
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content });
+  return { feats, spells, hp, level };
+}

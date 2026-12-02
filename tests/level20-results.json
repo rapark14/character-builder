@@ -1,0 +1,234 @@
+[
+ {
+  "name": "Wizard 20 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 162,
+   "ac": 13,
+   "prof": 6,
+   "classes": "Wizard 20",
+   "subclasses": "Abjurer",
+   "species": "Aasimar",
+   "background": "Aberrant Heir",
+   "feats": "Aberrant Dragonmark",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 19,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 93,
+   "spells": 63,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 162,
+   "wizardSpells": "5c 53s 25p / 25 book 44 max L9"
+  },
+  "t": {
+   "open": 1.6,
+   "filled": 14.3,
+   "rounds": 6,
+   "applied": 19.7,
+   "checked": 20.7
+  }
+ },
+ {
+  "name": "Warlock 20 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 14,
+   "prof": 6,
+   "classes": "Warlock 20",
+   "subclasses": "Celestial Patron",
+   "species": "Changeling",
+   "background": "Acolyte",
+   "feats": "Magic Initiate, Cult of the Dragon Initiate",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 85,
+   "spells": 42,
+   "slots": "",
+   "pact": "4x L5",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "warlockSpells": "4c 15s 15p / 15 max L5"
+  },
+  "t": {
+   "open": 2.2,
+   "filled": 29,
+   "rounds": 6,
+   "applied": 37.8,
+   "checked": 38.7
+  }
+ },
+ {
+  "name": "Fighter 20 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 204,
+   "ac": 16,
+   "prof": 6,
+   "classes": "Fighter 20",
+   "subclasses": "Battle Master",
+   "species": "Dhampir",
+   "background": "Agent of the Ninth Quill",
+   "feats": "Arcane Infiltrator, Blind Fighting",
+   "abilities": {
+    "str": 19,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 14,
+    "cha": 10
+   },
+   "items": 52,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 204
+  },
+  "t": {
+   "open": 1.9,
+   "filled": 20,
+   "rounds": 8,
+   "applied": 25.7,
+   "checked": 26.6
+  }
+ },
+ {
+  "name": "Bard 20 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 203,
+   "ac": 12,
+   "prof": 6,
+   "classes": "Bard 20",
+   "subclasses": "College of Fleshweaving",
+   "species": "Aasimar",
+   "background": "Augen Trust (Spy)",
+   "feats": "",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 20,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 70,
+   "spells": 29,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 203,
+   "bardSpells": "4c 22s 16p / 22 max L9"
+  },
+  "t": {
+   "open": 2.1,
+   "filled": 13,
+   "rounds": 5,
+   "applied": 20.9,
+   "checked": 21.8
+  }
+ },
+ {
+  "name": "Paladin 20 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 204,
+   "ac": 18,
+   "prof": 6,
+   "classes": "Paladin 20",
+   "subclasses": "Oath of Redemption",
+   "species": "Aasimar (Fallen)",
+   "background": "Azorius Functionary",
+   "feats": "",
+   "abilities": {
+    "str": 19,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 61,
+   "spells": 21,
+   "slots": "4/3/3/3/2",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 204,
+   "paladinSpells": "0c 10s 10p / 10 max L5"
+  },
+  "t": {
+   "open": 2.2,
+   "filled": 12.5,
+   "rounds": 6,
+   "applied": 16.2,
+   "checked": 17.1
+  }
+ },
+ {
+  "name": "Rogue 20 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 15,
+   "prof": 6,
+   "classes": "Rogue 20",
+   "subclasses": "Phantom",
+   "species": "Aasimar (Protector)",
+   "background": "Boros Legionnaire",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 39,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 183
+  },
+  "t": {
+   "open": 3.6,
+   "filled": 12.5,
+   "rounds": 7,
+   "applied": 17.4,
+   "checked": 18.3
+  }
+ }
+]

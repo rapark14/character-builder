@@ -1,0 +1,241 @@
+[
+ {
+  "name": "Multiclass Paladin 5 / Sorcerer 3 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "HP 57 vs 54 from class and Con alone"
+  ],
+  "summary": {
+   "level": 8,
+   "hp": 57,
+   "ac": 19,
+   "prof": 3,
+   "classes": "Paladin 5 / Sorcerer 3",
+   "subclasses": "Oath of Glory, Draconic Sorcery",
+   "species": "Dhampir",
+   "background": "Agent of the Ninth Quill",
+   "feats": "Arcane Infiltrator, Defense",
+   "abilities": {
+    "str": 19,
+    "dex": 12,
+    "con": 13,
+    "int": 8,
+    "wis": 10,
+    "cha": 15
+   },
+   "items": 68,
+   "spells": 25,
+   "slots": "4/3/3",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 54,
+   "paladinSpells": "0c 6s 6p / 6 max L2",
+   "sorcererSpells": "4c 6s 6p / 6 max L2"
+  },
+  "t": {
+   "open": 3.1,
+   "filled": 9.8,
+   "rounds": 2,
+   "applied": 18.1,
+   "checked": 20
+  }
+ },
+ {
+  "name": "Multiclass Fighter 3 / Wizard 2 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 40,
+   "ac": 19,
+   "prof": 3,
+   "classes": "Fighter 3 / Wizard 2",
+   "subclasses": "Arcane Archer, Bladesinging",
+   "species": "Aarakocra",
+   "background": "Acolyte",
+   "feats": "",
+   "abilities": {
+    "str": 17,
+    "dex": 14,
+    "con": 15,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 43,
+   "spells": 13,
+   "slots": "3",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 40,
+   "wizardSpells": "3c 8s 1p / 1 book 8 max L1"
+  },
+  "t": {
+   "open": 2.3,
+   "filled": 7.9,
+   "rounds": 2,
+   "applied": 13.7,
+   "checked": 16
+  }
+ },
+ {
+  "name": "Multiclass Cleric 1 / Druid 4 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Cleric: 4 cantrips (3 picks plus feature cantrips)",
+   "Druid: 4 cantrips (3 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 5,
+   "hp": 38,
+   "ac": 16,
+   "prof": 3,
+   "classes": "Cleric 1 / Druid 4",
+   "subclasses": "Circle of the Stars",
+   "species": "Draenei (Krokul)",
+   "background": "Bejeweled Conclave Spy",
+   "feats": "Arcane Eloquence",
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 15,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 45,
+   "spells": 23,
+   "slots": "4/3/2",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 38,
+   "clericSpells": "4c 4s 4p / 4 max L1",
+   "druidSpells": "4c 7s 7p / 7 max L2"
+  },
+  "t": {
+   "open": 2.9,
+   "filled": 8.8,
+   "rounds": 2,
+   "applied": 15.6,
+   "checked": 18
+  }
+ },
+ {
+  "name": "Species and feat spells: Elf Sage Wizard 4 (2024)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 4,
+   "hp": 26,
+   "ac": 11,
+   "prof": 2,
+   "classes": "Wizard 4",
+   "subclasses": "Bladesinger",
+   "species": "Elf (Wood Elf)",
+   "background": "Sage",
+   "feats": "Magic Initiate",
+   "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 19,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 47,
+   "spells": 21,
+   "slots": "4/3",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 26,
+   "wizardSpells": "4c 12s 7p / 7 book 12 max L2"
+  },
+  "t": {
+   "open": 2.6,
+   "filled": 7.6,
+   "rounds": 2,
+   "applied": 13.7,
+   "checked": 16
+  }
+ },
+ {
+  "name": "Species and feat spells: Tiefling Magic Initiate Fighter 4 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 4,
+   "hp": 36,
+   "ac": 12,
+   "prof": 2,
+   "classes": "Fighter 4",
+   "subclasses": "Cavalier",
+   "species": "Tiefling",
+   "background": "Augen Trust (Spy)",
+   "feats": "Magic Initiate",
+   "abilities": {
+    "str": 17,
+    "dex": 13,
+    "con": 14,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 32,
+   "spells": 5,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 36
+  },
+  "t": {
+   "open": 2.8,
+   "filled": 7.8,
+   "rounds": 2,
+   "applied": 13.7,
+   "checked": 16
+  }
+ },
+ {
+  "name": "Species and feat spells: High Elf Magic Initiate Rogue 4 (2014)",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 4,
+   "hp": 31,
+   "ac": 14,
+   "prof": 2,
+   "classes": "Rogue 4",
+   "subclasses": "Mastermind",
+   "species": "Elf (High)",
+   "background": "Azorius Functionary",
+   "feats": "Magic Initiate",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 14,
+    "int": 8,
+    "wis": 13,
+    "cha": 10
+   },
+   "items": 37,
+   "spells": 4,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 31
+  },
+  "t": {
+   "open": 2.5,
+   "filled": 7.8,
+   "rounds": 2,
+   "applied": 14.1,
+   "checked": 16
+  }
+ }
+]

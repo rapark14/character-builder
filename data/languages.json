@@ -1,0 +1,989 @@
+{
+"abyssal": {
+"name": "Abyssal",
+"origin": "Demons of the Abyss",
+"type": "rare",
+"speakers": [
+"demons"
+],
+"script": "Infernal"
+},
+"celestial": {
+"name": "Celestial",
+"origin": "Celestials",
+"type": "rare",
+"speakers": [
+"celestials"
+],
+"script": "Celestial"
+},
+"common": {
+"name": "Common",
+"origin": "Sigil",
+"type": "standard",
+"speakers": [
+"humans"
+],
+"script": "Common"
+},
+"common-sign-language": {
+"name": "Common Sign Language",
+"origin": "Sigil",
+"type": "standard"
+},
+"deep-speech": {
+"name": "Deep Speech",
+"origin": "Aberrations",
+"type": "rare",
+"speakers": [
+"mind flayers",
+"beholders"
+]
+},
+"draconic": {
+"name": "Draconic",
+"origin": "Dragons",
+"type": "standard",
+"script": "Draconic",
+"speakers": [
+"dragons",
+"dragonborn"
+],
+"note": "Draconic is thought to be one of the oldest languages and is often used in the study of magic."
+},
+"druidic": {
+"name": "Druidic",
+"origin": "Druidic circles",
+"type": "rare",
+"speakers": [
+"druids/druids",
+"treants"
+],
+"note": "Druidic is the secret language of druids."
+},
+"dwarvish": {
+"name": "Dwarvish",
+"origin": "Dwarves",
+"type": "standard",
+"speakers": [
+"dwarves"
+],
+"script": "Dwarvish",
+"note": "Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak."
+},
+"elvish": {
+"name": "Elvish",
+"origin": "Elves",
+"type": "standard",
+"speakers": [
+"elves"
+],
+"script": "Elvish",
+"note": "Elvish is fluid, with subtle intonations and intricate grammar."
+},
+"giant": {
+"name": "Giant",
+"origin": "Giants",
+"type": "standard",
+"speakers": [
+"ogres",
+"giants"
+],
+"script": "Dwarvish"
+},
+"gnomish": {
+"name": "Gnomish",
+"origin": "Gnomes",
+"type": "standard",
+"speakers": [
+"gnomes"
+],
+"script": "Dwarvish",
+"note": "The Gnomish language, which uses the Dwarvish script, is renowned for its technical treatises and its catalogs of knowledge about the natural world."
+},
+"goblin": {
+"name": "Goblin",
+"origin": "Goblinoids",
+"type": "standard",
+"speakers": [
+"goblinoids"
+],
+"script": "Dwarvish",
+"note": "In Ravnica, Goblin is a simplistic language with a limited vocabulary and fluid rules of grammar, unsuited for any sophisticated conversation."
+},
+"halfling": {
+"name": "Halfling",
+"origin": "Halflings",
+"type": "standard",
+"speakers": [
+"halflings"
+],
+"script": "Common",
+"note": "The Halfling language isn't secret, but halflings are loath to share it with others."
+},
+"infernal": {
+"name": "Infernal",
+"origin": "Devils of the Nine Hells",
+"type": "rare",
+"speakers": [
+"devils"
+],
+"script": "Infernal"
+},
+"orc": {
+"name": "Orc",
+"origin": "Orcs",
+"type": "standard",
+"speakers": [
+"orcs"
+],
+"script": "Dwarvish",
+"note": "Orc is a harsh, grating language with hard consonants."
+},
+"primordial": {
+"name": "Primordial",
+"origin": "Elementals",
+"type": "rare",
+"speakers": [
+"elementals"
+],
+"script": "Dwarvish",
+"note": "Primordial is a guttural language, filled with harsh syllables and hard consonants."
+},
+"sylvan": {
+"name": "Sylvan",
+"origin": "The Feywild",
+"type": "rare",
+"speakers": [
+"fey creatures"
+],
+"script": "Elvish",
+"note": "Sylvan is widely spoken in the Selesnya Conclave, for it is rich in vocabulary to describe natural phenomena and spiritual forces."
+},
+"thieves-cant": {
+"name": "Thieves' Cant",
+"origin": "Various criminal guilds",
+"type": "rare",
+"speakers": [
+"assassins",
+"rogues"
+],
+"note": "Thieves' cant is a secret mix of dialect, jargon, and code that allows messages to be hidden in seemingly normal conversation."
+},
+"undercommon": {
+"name": "Undercommon",
+"origin": "The Underdark",
+"type": "rare",
+"speakers": [
+"underdark traders"
+],
+"script": "Elvish"
+},
+"aarakocra": {
+"name": "Aarakocra",
+"speakers": [
+"aarakocra"
+]
+},
+"abanasinian": {
+"name": "Abanasinian",
+"type": "standard",
+"speakers": [
+"Abanasinia"
+],
+"script": "Common"
+},
+"aglarondan": {
+"name": "Aglarondan",
+"origin": "Aglarond",
+"type": "standard"
+},
+"alzhedo": {
+"name": "Alzhedo",
+"origin": "Calimshan",
+"type": "standard",
+"speakers": [
+"Calishite ethnic group"
+],
+"script": "Thorass"
+},
+"aven": {
+"name": "Aven",
+"speakers": [
+"Aven"
+]
+},
+"blink-dog": {
+"name": "Blink Dog",
+"speakers": [
+"blink dogs"
+]
+},
+"bothii": {
+"name": "Bothii",
+"origin": "Uthgardt nomads",
+"type": "standard",
+"speakers": [
+"Uthgardt barbarians",
+"Uthgardt shamans"
+]
+},
+"bullywug": {
+"name": "Bullywug",
+"speakers": [
+"bullywugs"
+]
+},
+"chessentan": {
+"name": "Chessentan",
+"origin": "Chessenta",
+"type": "standard",
+"speakers": [
+"Mulan ethnic group"
+],
+"script": "Thorass"
+},
+"chondathan": {
+"name": "Chondathan",
+"origin": "Chondath",
+"type": "standard",
+"speakers": [
+"Chondathan ethnic group",
+"Tethyrian ethnic group"
+],
+"script": "Thorass"
+},
+"coalition-pidgin": {
+"name": "Coalition Pidgin",
+"speakers": [
+"Brazen Coalition",
+"Humans",
+"Orcs",
+"Sirens",
+"Goblins"
+],
+"note": "The humans of the Brazen Coalition speak a different language—a pidgin of Orc, Siren, and a native human language that is similar to Vampire (about as closely related as Italian is to Spanish)."
+},
+"common-trade-pidgin": {
+"name": "Common Trade Pidgin",
+"speakers": [
+"Sun Empire",
+"River Heralds",
+"Legion of Dusk",
+"Brazen Coalition",
+"Humans",
+"Orcs",
+"Sirens",
+"Goblins"
+],
+"note": "A trade pidgin used in circumstances where members of different peoples do interact with each other."
+},
+"cyphers-of-the-first-ones": {
+"name": "Cyphers of the First Ones",
+"origin": "First Ones",
+"type": "rare"
+},
+"daelkyr": {
+"name": "Daelkyr",
+"type": "exotic",
+"speakers": [
+"aberrations",
+"denizens of Khyber"
+],
+"script": "Daelkyr"
+},
+"damaran": {
+"name": "Damaran",
+"origin": "Damara",
+"type": "standard",
+"speakers": [
+"Damaran ethnic group",
+"Nar ethnic group"
+],
+"script": "Dethek"
+},
+"dambrathan": {
+"name": "Dambrathan",
+"speakers": [
+"Arkaiun ethnic group"
+],
+"script": "Espruar"
+},
+"darnassian": {
+"name": "Darnassian",
+"origin": "Night elves",
+"type": "standard"
+},
+"deep-crow": {
+"name": "Deep Crow",
+"speakers": [
+"deep crows"
+]
+},
+"demonic": {
+"name": "Demonic",
+"speakers": [
+"Demons",
+"Devils"
+]
+},
+"draenei": {
+"name": "Draenei",
+"origin": "Draenei",
+"type": "standard"
+},
+"dwarven": {
+"name": "Dwarven",
+"origin": "Dwarves",
+"type": "standard"
+},
+"eredun": {
+"name": "Eredun",
+"origin": "Demons of the Burning Legion",
+"type": "rare"
+},
+"ergot": {
+"name": "Ergot",
+"type": "standard",
+"speakers": [
+"Northern Ergoth"
+],
+"script": "Common"
+},
+"forsaken": {
+"name": "Forsaken",
+"origin": "Forsaken",
+"type": "standard"
+},
+"furbolg": {
+"name": "Furbolg",
+"origin": "Furbolgs",
+"type": "rare"
+},
+"giant-eagle": {
+"name": "Giant Eagle",
+"speakers": [
+"giant eagles"
+]
+},
+"giant-elk": {
+"name": "Giant Elk",
+"speakers": [
+"giant elks"
+]
+},
+"giant-owl": {
+"name": "Giant Owl",
+"speakers": [
+"giant owls"
+]
+},
+"gith": {
+"name": "Gith",
+"speakers": [
+"githzerai monks",
+"githyanki warriors",
+"githzerai zerths",
+"githyanki knights"
+],
+"script": "Tir'su"
+},
+"gnoll": {
+"name": "Gnoll",
+"speakers": [
+"gnolls",
+"gnoll pack lords",
+"gnoll fangs of Yeenoghu"
+]
+},
+"grell": {
+"name": "Grell",
+"speakers": [
+"grells"
+]
+},
+"grung": {
+"name": "Grung",
+"speakers": [
+"grungs",
+"grung wildlings",
+"grung elite warriors"
+]
+},
+"guran": {
+"name": "Guran",
+"speakers": [
+"Gur ethnic group"
+],
+"script": "Thorass",
+"note": "A patois of Roushoum and Rashemi."
+},
+"halruaan": {
+"name": "Halruaan",
+"speakers": [
+"Halruaan ethnic group"
+],
+"script": "Draconic"
+},
+"hara-ni": {
+"name": "Hara'ni",
+"origin": "Haranir",
+"type": "standard"
+},
+"homarid": {
+"name": "Homarid",
+"speakers": [
+"homarids"
+]
+},
+"hook-horror": {
+"name": "Hook Horror",
+"speakers": [
+"hook horrors"
+]
+},
+"ice-toad": {
+"name": "Ice Toad",
+"speakers": [
+"ice toads"
+]
+},
+"illuskan": {
+"name": "Illuskan",
+"origin": "The North",
+"type": "standard",
+"speakers": [
+"Illuskan ethnic group"
+],
+"script": "Thorass"
+},
+"istarian": {
+"name": "Istarian",
+"type": "rare",
+"speakers": [
+"Ancient Istarians"
+],
+"script": "Istarian"
+},
+"itzocan": {
+"name": "Itzocan",
+"speakers": [
+"Sun Empire",
+"Humans"
+]
+},
+"ixitxachitl": {
+"name": "Ixitxachitl",
+"speakers": [
+"ixitxachitl",
+"ixitxachitl clerics",
+"vampiric ixitxachitl",
+"vampiric ixitxachitl clerics"
+]
+},
+"kalimag": {
+"name": "Kalimag",
+"origin": "Elementals",
+"type": "rare"
+},
+"keldon": {
+"name": "Keldon",
+"speakers": [
+"Keldons"
+]
+},
+"kenderspeak": {
+"name": "Kenderspeak",
+"type": "standard",
+"speakers": [
+"Goodlund",
+"Hylo"
+],
+"script": "Common"
+},
+"kharolian": {
+"name": "Kharolian",
+"type": "standard",
+"speakers": [
+"Plains of Dust",
+"Tarsis"
+],
+"script": "Common"
+},
+"khenra": {
+"name": "Khenra",
+"speakers": [
+"Khenra"
+]
+},
+"khur": {
+"name": "Khur",
+"type": "standard",
+"speakers": [
+"Khur"
+],
+"script": "Istarian"
+},
+"kothian": {
+"name": "Kothian",
+"type": "rare",
+"speakers": [
+"Minotaurs"
+],
+"script": "Kothian"
+},
+"kraul": {
+"name": "Kraul",
+"type": "standard",
+"speakers": [
+"kraul",
+"kraul warriors",
+"kraul death priests",
+"devkarin liches"
+],
+"script": "Kraul"
+},
+"kruthik": {
+"name": "Kruthik",
+"speakers": [
+"young kruthiks",
+"adult kruthiks",
+"kruthik hive lords"
+]
+},
+"lantanese": {
+"name": "Lantanese",
+"origin": "Lantan",
+"type": "standard"
+},
+"leonin": {
+"name": "Leonin",
+"speakers": [
+"Leonin"
+],
+"script": "Common"
+},
+"loross": {
+"name": "Loross",
+"script": "Draconic",
+"note": "Loross, a language spoken by the Netherese, is a dead tongue."
+},
+"loxodon": {
+"name": "Loxodon",
+"type": "standard",
+"speakers": [
+"loxodons"
+],
+"script": "Elvish"
+},
+"marquesian": {
+"name": "Marquesian",
+"note": "The Menagerie Coast was settled by colonists from the arid land of Marquet, and their language now holds an unusual position in the Clovis Concord."
+},
+"merfolk": {
+"name": "Merfolk",
+"type": "standard",
+"speakers": [
+"merfolk"
+],
+"script": "Merfolk"
+},
+"midani": {
+"name": "Midani",
+"origin": "Bedine nomads",
+"type": "standard",
+"speakers": [
+"Bedine ethnic group"
+],
+"script": "Thorass"
+},
+"minotaur": {
+"name": "Minotaur",
+"type": "standard",
+"speakers": [
+"minotaurs"
+],
+"script": "Minotaur"
+},
+"modron": {
+"name": "Modron",
+"speakers": [
+"monodrones",
+"duodrones",
+"tridrones",
+"quadrones",
+"pentadrones"
+]
+},
+"mulhorandi": {
+"name": "Mulhorandi",
+"origin": "Mulhorand",
+"type": "standard",
+"speakers": [
+"Mulan ethnic group"
+],
+"script": "Thorass"
+},
+"naga": {
+"name": "Naga",
+"speakers": [
+"Naga"
+]
+},
+"nathrezim": {
+"name": "Nathrezim",
+"origin": "Nathrezim",
+"type": "rare"
+},
+"naush": {
+"name": "Naush",
+"note": "Originally spoken by the Ki'Nau islanders native to the Menagerie Coast, Naush is a thriving language within the multicultural cities of the Clovis Concord."
+},
+"nazja": {
+"name": "Nazja",
+"origin": "Naga",
+"type": "rare"
+},
+"nerakese": {
+"name": "Nerakese",
+"type": "rare",
+"speakers": [
+"Neraka"
+],
+"script": "Istarian"
+},
+"nerglish": {
+"name": "Nerglish",
+"origin": "Murlocs",
+"type": "rare"
+},
+"nerubian": {
+"name": "Nerubian",
+"origin": "Nerubians",
+"type": "rare"
+},
+"netherese": {
+"name": "Netherese",
+"origin": "Netheril",
+"type": "standard",
+"script": "Draconic"
+},
+"nordmaarian": {
+"name": "Nordmaarian",
+"type": "standard",
+"speakers": [
+"Nordmaar"
+],
+"script": "Istarian"
+},
+"ogre": {
+"name": "Ogre",
+"type": "rare",
+"speakers": [
+"Blode",
+"Kern"
+],
+"script": "Ogre",
+"origin": "Ogres"
+},
+"olman": {
+"name": "Olman"
+},
+"orcish": {
+"name": "Orcish",
+"origin": "Orcs",
+"type": "standard"
+},
+"orcish-sign-language": {
+"name": "Orcish Sign Language",
+"origin": "Orcs",
+"type": "standard"
+},
+"otyugh": {
+"name": "Otyugh",
+"speakers": [
+"otyughs"
+]
+},
+"pandaren": {
+"name": "Pandaren",
+"origin": "Pandaren",
+"type": "standard"
+},
+"qiraji": {
+"name": "Qiraji",
+"origin": "Qiraji",
+"type": "rare"
+},
+"qualith": {
+"name": "Qualith",
+"speakers": [
+"Mind Flayers"
+],
+"script": "Qualith",
+"note": "The \"writing\" of mind flayers, known as Qualith, isn't as simple as a set of symbols representing sounds or ideas."
+},
+"quori": {
+"name": "Quori",
+"type": "exotic",
+"speakers": [
+"inspired",
+"kalashtar",
+"quori"
+],
+"script": "Quori"
+},
+"rashemi": {
+"name": "Rashemi",
+"origin": "Rashemen",
+"type": "standard",
+"speakers": [
+"Rashemi ethnic group"
+],
+"script": "Thorass"
+},
+"reghedjic": {
+"name": "Reghedjic",
+"origin": "Reghed nomads",
+"type": "standard"
+},
+"riedran": {
+"name": "Riedran",
+"type": "standard",
+"speakers": [
+"people of Sarlona"
+],
+"script": "Common"
+},
+"roushoum": {
+"name": "Roushoum",
+"speakers": [
+"Imaskari ethnic group"
+],
+"script": "Thorass"
+},
+"sahuagin": {
+"name": "Sahuagin",
+"speakers": [
+"sahuagin",
+"sahuagin priestesses",
+"sahuagin barons"
+]
+},
+"sespech": {
+"name": "Sespech",
+"origin": "Sespech",
+"type": "standard"
+},
+"shaaran": {
+"name": "Shaaran",
+"speakers": [
+"Shaaran ethnic group"
+],
+"script": "Dethek"
+},
+"shalassian": {
+"name": "Shalassian",
+"origin": "Nightborne",
+"type": "standard"
+},
+"shath-yar": {
+"name": "Shath'Yar",
+"origin": "Old Gods",
+"type": "rare"
+},
+"shou": {
+"name": "Shou",
+"speakers": [
+"Shou ethnic group"
+],
+"script": "Thorass"
+},
+"siren": {
+"name": "Siren",
+"speakers": [
+"Sirens"
+]
+},
+"slaad": {
+"name": "Slaad",
+"speakers": [
+"slaad tadpoles",
+"red slaadi",
+"blue slaadi",
+"green slaadi",
+"gray slaadi",
+"death slaadi"
+]
+},
+"solamnic": {
+"name": "Solamnic",
+"type": "standard",
+"speakers": [
+"Sancrist",
+"Solamnia"
+],
+"script": "Common"
+},
+"sphinx": {
+"name": "Sphinx",
+"type": "standard",
+"speakers": [
+"sphinxes"
+]
+},
+"taur-ahe": {
+"name": "Taur-ahe",
+"origin": "Tauren",
+"type": "standard"
+},
+"thalassian": {
+"name": "Thalassian",
+"origin": "High Elves",
+"type": "standard"
+},
+"thayan": {
+"name": "Thayan",
+"origin": "Thay",
+"type": "standard",
+"speakers": [
+"Mulan ethnic group"
+],
+"script": "Thorass"
+},
+"thri-kreen": {
+"name": "Thri-kreen",
+"speakers": [
+"thri-kreen"
+]
+},
+"titan": {
+"name": "Titan",
+"origin": "Titans",
+"type": "rare"
+},
+"tlincalli": {
+"name": "Tlincalli",
+"speakers": [
+"tlincalli"
+]
+},
+"troglodyte": {
+"name": "Troglodyte",
+"speakers": [
+"troglodytes"
+]
+},
+"tuigan": {
+"name": "Tuigan",
+"speakers": [
+"Tuigan ethnic group"
+],
+"script": "Thorass"
+},
+"turmic": {
+"name": "Turmic",
+"origin": "Turmish",
+"type": "standard",
+"speakers": [
+"Turami ethnic group"
+],
+"script": "Thorass"
+},
+"uluik": {
+"name": "Uluik",
+"speakers": [
+"Ulutiun ethnic group"
+],
+"script": "Thorass"
+},
+"umber-hulk": {
+"name": "Umber Hulk",
+"speakers": [
+"umber hulks"
+]
+},
+"untheric": {
+"name": "Untheric",
+"origin": "Unther",
+"type": "standard",
+"speakers": [
+"Mulan ethnic group"
+],
+"script": "Thorass"
+},
+"vampire": {
+"name": "Vampire",
+"speakers": [
+"Legion of Dusk"
+]
+},
+"vedalken": {
+"name": "Vedalken",
+"type": "standard",
+"speakers": [
+"Vedalken"
+],
+"script": "Vedalken",
+"note": "The Vedalken language is renowned for its technical treatises and its catalogs of knowledge about the natural world and the aether that pervades it."
+},
+"vegepygmy": {
+"name": "Vegepygmy",
+"speakers": [
+"vegepygmies",
+"vegepygmy chiefs"
+]
+},
+"vrykul": {
+"name": "Vrykul",
+"origin": "Vrykul",
+"type": "rare"
+},
+"vulpera": {
+"name": "Vulpera",
+"origin": "Vulpera",
+"type": "standard"
+},
+"waelan": {
+"name": "Waelan",
+"speakers": [
+"Ffolk ethnic group"
+],
+"script": "Thorass"
+},
+"winter-wolf": {
+"name": "Winter Wolf",
+"speakers": [
+"winter wolves"
+]
+},
+"worg": {
+"name": "Worg",
+"speakers": [
+"worgs"
+]
+},
+"yeti": {
+"name": "Yeti",
+"speakers": [
+"yetis",
+"abominable yetis"
+]
+},
+"yikaria": {
+"name": "Yikaria",
+"speakers": [
+"yakfolk priests",
+"yakfolk warriors"
+]
+},
+"zandali": {
+"name": "Zandali",
+"origin": "Trolls",
+"type": "standard"
+},
+"zemnian": {
+"name": "Zemnian",
+"note": "This ancient language was spoken by the people of Zemniaz in the Age of Arcanum."
+}
+}

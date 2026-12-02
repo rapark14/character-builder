@@ -1,0 +1,68 @@
+[
+ {
+  "name": "Wizard 20 (2024)",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.wizard",
+    "levels": 20
+   }
+  ],
+  "seed": 0
+ },
+ {
+  "name": "Warlock 20 (2024)",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.warlock",
+    "levels": 20
+   }
+  ],
+  "seed": 1
+ },
+ {
+  "name": "Fighter 20 (2024)",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.fighter",
+    "levels": 20
+   }
+  ],
+  "seed": 2
+ },
+ {
+  "name": "Bard 20 (2014)",
+  "rules": "2014",
+  "classes": [
+   {
+    "id": "PHB14.class.bard",
+    "levels": 20
+   }
+  ],
+  "seed": 3
+ },
+ {
+  "name": "Paladin 20 (2014)",
+  "rules": "2014",
+  "classes": [
+   {
+    "id": "PHB14.class.paladin",
+    "levels": 20
+   }
+  ],
+  "seed": 4
+ },
+ {
+  "name": "Rogue 20 (2014)",
+  "rules": "2014",
+  "classes": [
+   {
+    "id": "PHB14.class.rogue",
+    "levels": 20
+   }
+  ],
+  "seed": 5
+ }
+]
