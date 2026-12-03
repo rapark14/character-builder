@@ -15,6 +15,7 @@ import { sources as equipSources, resolve as resolveEquip, categoryOptions, equi
 import { summarize, column } from "./overview.mjs";
 import { originLanguageChoice, addOriginLanguages, LANG_KEY } from "./languages.mjs";
 import { Walkthrough } from "./walkthrough.mjs";
+import { convertCharacter, needsConversion } from "./convert.mjs";
 import { builderQuestions, answerFor } from "./questions.mjs";
 import * as R from "./randomize.mjs";
 import { readPlans, writePlans, newPlan, draftLevel, plannedLevels, planLadder, planDraft, syncPlan, plannedValues, plannedSpellsAt, plannedSpellsBefore } from "./plans.mjs";
@@ -467,13 +468,15 @@ export class CharacterBuilder extends ApplicationV2 {
   async _renderHTML() {
     const notes = this.actor.getFlag(MODULE_ID, "notes") ?? {};
     const tabs = this.#tabs().map(t => {
-      const n = this.#badge(t.id);
+      const n = needsConversion(this.actor) ? 0 : this.#badge(t.id);
       const note = notes[t.id] ? `<i class="fa-solid fa-comment cb-tab-note" data-tooltip="Note from your GM"></i>` : "";
       return `<button type="button" class="cb-tab ${this.tab === t.id ? "active" : ""}" data-act="tab" data-tab="${t.id}">
         <i class="fa-solid ${t.icon}"></i><span>${t.label}</span>${note}${n ? `<b class="cb-badge">${n}</b>` : ""}</button>`;
     }).join("");
     let body = "";
-    try { body = await this[`_tab_${this.tab}`](); }
+    // A character made on the sheet: the builder takes it over first (it never starts it over from scratch).
+    if ( needsConversion(this.actor) ) body = this.#convertPanel();
+    else try { body = await this[`_tab_${this.tab}`](); }
     catch(err) { console.error(err); body = `<div class="cb-error">${esc(err.message)}</div>`; }
     const errors = (this.result?.errors ?? []).map(e => `<div class="cb-error"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(e)}</div>`).join("");
     const reader = this.reader ? await this.#readerHtml(this.reader) : "";
@@ -532,6 +535,24 @@ export class CharacterBuilder extends ApplicationV2 {
     </div>`;
   }
 
+  #convertPanel() {
+    const can = game.user.isGM || this.actor.isOwner;
+    const classes = this.actor.items.filter(i => i.type === "class").map(c => `${c.name} ${c.system.levels}`).join(" / ");
+    const origin = ["race", "background"].map(t => this.actor.items.find(i => i.type === t)?.name).filter(Boolean).join(", ");
+    return `<section class="cb-section">
+      <h3><i class="fa-solid fa-right-to-bracket"></i> Bring ${esc(this.actor.name)} into the builder</h3>
+      <p class="cb-lead">This character was made on the character sheet (${esc([classes, origin].filter(Boolean).join(" · "))}).
+        Convert it once, and from then on it levels up, retrains and plans here.</p>
+      <ul class="cb-hint">
+        <li>Nothing on the sheet changes: class, subclass, species, background, features, spells, inventory, HP and ability scores stay as they are.</li>
+        <li>The builder reads the choices already made, so nothing is picked again.</li>
+        <li>A snapshot is saved first. The GM can restore it from the Level Up tab.</li>
+      </ul>
+      ${can ? `<button type="button" class="cui-btn cb-btn cb-primary cb-big" data-act="convert" data-gm><i class="fa-solid fa-right-to-bracket"></i> Convert to the builder</button>`
+        : `<p class="cb-hint">The character's owner or the GM can convert it.</p>`}
+    </section>`;
+  }
+
   #noteBanner() {
     if ( this.watch ) return "";
     const note = this.actor.getFlag(MODULE_ID, "notes")?.[this.tab];
@@ -556,6 +577,8 @@ export class CharacterBuilder extends ApplicationV2 {
 
   /** Another user changed this actor's builder flags (the player picked something, or the GM left a note). */
   onRemoteUpdate(flags, userId) {
+    // Converted elsewhere (the GM's monitor, a level grant): open on the Level Up tab.
+    if ( flags.applied?.converted && userId !== game.user.id ) { this.tab = "levelup"; this.lu = {}; this.hadContent = false; }
     if ( "plans" in flags && (this.watch || userId !== game.user.id) ) {
       this.plans = readPlans(this.actor);
       if ( this.planEdit ) { this.#openPlan(this.planEdit); return; }
@@ -2328,6 +2351,20 @@ export class CharacterBuilder extends ApplicationV2 {
     if ( act.startsWith("plan-") ) return this.#onPlanClick(act, el);
     if ( this.randomized && !KEEPS_RANDOM.has(act) ) this.randomized = null;
     switch ( act ) {
+      case "convert": {
+        if ( this.busy ) return;
+        this.busy = true;
+        try {
+          const r = await convertCharacter(this.actor);
+          if ( !r.ok ) return;
+          this.draft = foundry.utils.mergeObject(emptyDraft(this.actor), readDraft(this.actor) ?? {}, { inplace: false });
+          this.hadContent = false;
+          this.tab = "levelup";
+          this.lu = {};
+        } finally { this.busy = false; }
+        await this.#loadLists();
+        return this.#recompute();
+      }
       case "rand-fill": return this.#randomize("fill");
       case "rand-all": return this.#randomize("all");
       case "rand-undo": return this.#randomUndo();

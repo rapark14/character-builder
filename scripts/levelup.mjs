@@ -1,6 +1,7 @@
 // Level up support: multiclass prerequisites, the level-up gate, history snapshots, chat card, changelog.
 
 import { MODULE_ID, esc, abilityLabel, setting } from "./util.mjs";
+import { convertCharacter, needsConversion } from "./convert.mjs";
 
 /* ---------- multiclass prerequisites ---------- */
 
@@ -63,8 +64,15 @@ export function grantRoom(actor) {
 /** Grant `count` levels to each actor (GM only), up to the cap. Logs it and whispers the owners a card
  *  with a button that opens the Level Up tab. Returns the names granted to and those skipped at the cap. */
 export async function grantLevels(actors, count = 1) {
-  const granted = [], capped = [];
+  const granted = [], capped = [], converted = [], failed = [];
   for ( const actor of actors ) {
+    // A character made on the sheet is taken over by the builder first, so the level can be taken there.
+    if ( needsConversion(actor) ) {
+      const r = await convertCharacter(actor, { quiet: true }).catch(err => ({ ok: false, notes: [err.message] }));
+      if ( !r.ok ) { failed.push(`${actor.name} (${r.notes.join(" ")})`); continue; }
+      converted.push(actor.name);
+      for ( const n of r.notes ) ui.notifications.warn(`${actor.name}: ${n}`);
+    }
     const n = Math.min(count, grantRoom(actor));
     if ( n < 1 ) { capped.push(actor.name); continue; }
     const waiting = (actor.getFlag(MODULE_ID, "levelGrants") ?? 0) + n;
@@ -77,6 +85,8 @@ export async function grantLevels(actors, count = 1) {
       <button type="button" class="cb-open-levelup" data-actor-id="${actor.id}"><i class="fa-solid fa-hat-wizard"></i> Level up now</button></div>`;
     await ChatMessage.create({ content, speaker: { alias: "Character Builder" }, whisper: [...owners, ...game.users.filter(u => u.isGM).map(u => u.id)] });
   }
+  if ( converted.length ) ui.notifications.info(`Now using the Character Builder: ${converted.join(", ")}.`);
+  if ( failed.length ) ui.notifications.error(`Not granted, couldn't convert: ${failed.join("; ")}.`);
   if ( granted.length ) ui.notifications.info(`Granted ${count === 1 ? "a level" : `${count} levels`} to ${granted.join(", ")}.`);
   if ( capped.length ) ui.notifications.warn(`At the level cap (counting levels already waiting): ${capped.join(", ")}.`);
   return { granted, capped };

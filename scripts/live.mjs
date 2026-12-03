@@ -31,9 +31,10 @@ export function receive(msg) {
 /** Builder status kept on the actor: draft, submitted, returned, approved, applied. */
 export function statusOf(actor) {
   const flag = actor.getFlag(MODULE_ID, "status");
+  if ( actor.getFlag(MODULE_ID, "applied") ) return flag || "applied";
+  // A character made on the sheet, never through the builder (opening the builder on it doesn't change that).
+  if ( actor.items?.some(i => i.type === "class") && !["submitted", "returned", "approved"].includes(flag) ) return "sheet";
   if ( flag ) return flag;
-  if ( actor.getFlag(MODULE_ID, "applied") ) return "applied";
-  // A character made on the sheet, never through the builder.
   if ( !actor.getFlag(MODULE_ID, "draft") && actor.system?.details?.level ) return "sheet";
   return "draft";
 }

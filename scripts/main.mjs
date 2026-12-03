@@ -2,6 +2,7 @@ import { QUESTION_SETS } from "./questions.mjs";
 import { SpeciesWindow, migrateAllowedSpecies } from "./species-window.mjs";
 import { MODULE_ID, esc, setting } from "./util.mjs";
 import { grantLevels, grantRoom } from "./levelup.mjs";
+import { convertCharacter, needsConversion } from "./convert.mjs";
 import { CharacterBuilder, emptyDraft, refreshContent } from "./builder.mjs";
 import { METHODS } from "./abilities.mjs";
 import { receive, statusOf } from "./live.mjs";
@@ -88,7 +89,7 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", () => {
   game.modules.get(MODULE_ID).api = { open: (actor, tab) => CharacterBuilder.open(actor, tab), watch: actor => CharacterBuilder.open(actor, null, { watch: true }),
-    monitor: () => BuilderMonitor.open(), grant: actor => grantDialog(actor), grantLevels, grantPartyLevels: () => grantPartyDialog(), books: () => BooksWindow.open(), createCharacter, refreshContent, linkResources, prepare: actor => PrepareWindow.open(actor), repairPreparation, progression: () => ProgressionWindow.open() };
+    monitor: () => BuilderMonitor.open(), grant: actor => grantDialog(actor), grantLevels, grantPartyLevels: () => grantPartyDialog(), convertCharacter, books: () => BooksWindow.open(), createCharacter, refreshContent, linkResources, prepare: actor => PrepareWindow.open(actor), repairPreparation, progression: () => ProgressionWindow.open() };
   game.socket.on(SOCKET, onSocket);
   migrateAllowedSpecies().catch(err => console.error(`${MODULE_ID} | species migration`, err));
   if ( game.user === game.users.activeGM ) ensureCustomOrigins().catch(err => console.error(`${MODULE_ID} | custom origins`, err));
@@ -213,6 +214,9 @@ Hooks.on("getActorContextOptions", (app, options) => {
   options.push({ name: "Watch Build", icon: '<i class="fa-solid fa-eye"></i>',
     condition: li => game.user.isGM && game.actors.get(li.dataset.entryId ?? li.dataset.documentId)?.type === "character",
     callback: li => CharacterBuilder.open(game.actors.get(li.dataset.entryId ?? li.dataset.documentId), null, { watch: true }) });
+  options.push({ name: "Convert to Character Builder", icon: '<i class="fa-solid fa-right-to-bracket"></i>',
+    condition: li => { const a = game.actors.get(li.dataset.entryId ?? li.dataset.documentId); return needsConversion(a) && (game.user.isGM || a.isOwner); },
+    callback: li => convertCharacter(game.actors.get(li.dataset.entryId ?? li.dataset.documentId)) });
   options.push({ name: "Grant a Level", icon: '<i class="fa-solid fa-arrow-up-right-dots"></i>',
     condition: li => { const a = game.actors.get(li.dataset.entryId ?? li.dataset.documentId); return game.user.isGM && gmGrants() && a?.type === "character"; },
     callback: li => grantLevels([game.actors.get(li.dataset.entryId ?? li.dataset.documentId)]) });

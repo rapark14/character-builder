@@ -5,6 +5,7 @@ import { CharacterBuilder } from "./builder.mjs";
 import { liveState, statusOf, STATUS_LABEL, playersOf, SOCKET } from "./live.mjs";
 import { profile, coverage } from "./party.mjs";
 import { grantDialog } from "./grants.mjs";
+import { convertCharacter, needsConversion } from "./convert.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
 
@@ -44,6 +45,8 @@ export class BuilderMonitor extends ApplicationV2 {
         <button type="button" class="cb-pill ${this.tab === "party" ? "on" : ""}" data-act="tab" data-tab="party"><i class="fa-solid fa-chart-simple"></i> Party overview</button>
       </nav>
       <span class="cb-spacer"></span>
+      ${this.actors().some(needsConversion) ? `<button type="button" class="cui-btn cb-btn cb-primary" data-act="convert-all" data-tooltip="Characters made on the sheet: the builder takes them over as they are, so they can level up in it">
+        <i class="fa-solid fa-right-to-bracket"></i> Convert all to the builder (${this.actors().filter(needsConversion).length})</button>` : ""}
       <button type="button" class="cui-btn cb-btn ${sz ? "cb-primary" : ""}" data-act="session-zero" data-tooltip="Opens the builder on every player's screen">
         <i class="fa-solid fa-tower-broadcast"></i> ${sz ? "Session zero is on" : "Start session zero"}</button>
     </header>`;
@@ -105,6 +108,7 @@ export class BuilderMonitor extends ApplicationV2 {
         </div>
         <div class="cb-mon-actions">
           <button type="button" class="cui-btn cb-btn ${status === "submitted" ? "cb-primary" : ""}" data-act="watch" data-id="${a.id}"><i class="fa-solid fa-eye"></i> ${status === "submitted" ? "Review" : status === "sheet" ? "Open" : "Watch"}</button>
+          ${needsConversion(a) ? `<button type="button" class="cui-btn cb-btn cb-primary" data-act="convert" data-id="${a.id}"><i class="fa-solid fa-right-to-bracket"></i> Convert</button>` : ""}
           ${["applied", "sheet"].includes(status) ? `<button type="button" class="cui-btn cb-btn" data-act="grant" data-id="${a.id}"><i class="fa-solid fa-gift"></i> Grant</button>` : ""}
           <button type="button" class="cui-btn cb-btn cb-ghost" data-act="sheet" data-id="${a.id}"><i class="fa-solid fa-id-card"></i></button>
         </div>
@@ -165,6 +169,19 @@ export class BuilderMonitor extends ApplicationV2 {
       case "watch": return CharacterBuilder.open(actor, liveState.get(actor.id)?.tab, { watch: true });
       case "sheet": return actor?.sheet.render(true);
       case "grant": { await grantDialog(actor); return this.render(); }
+      case "convert": { await convertCharacter(actor); return this.render(); }
+      case "convert-all": {
+        const list = this.actors().filter(needsConversion);
+        const done = [], flagged = [];
+        for ( const a of list ) {
+          const r = await convertCharacter(a, { quiet: true }).catch(err => ({ ok: false, notes: [err.message] }));
+          if ( r.ok ) done.push(a.name);
+          if ( r.notes.length ) flagged.push(`${a.name}: ${r.notes.join(" ")}`);
+        }
+        if ( done.length ) ui.notifications.info(`Now using the Character Builder: ${done.join(", ")}.`);
+        for ( const f of flagged ) ui.notifications.warn(f);
+        return this.render();
+      }
       case "session-zero": {
         const on = !game.settings.get(MODULE_ID, "sessionZero");
         await game.settings.set(MODULE_ID, "sessionZero", on);

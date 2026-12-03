@@ -2,7 +2,7 @@
   "id": "character-builder",
   "title": "Character Builder",
   "description": "A D&D Beyond-style character builder that lives inside Foundry. One window with tabs for class, species, background, abilities and description, choices made inline, and a live summary of the character as you build. Runs on dnd5e's own advancement system, so anything with advancement data works in it, from any compendium. Supports 2014 and 2024 rules (one per character), point buy, standard array, 4d6, a 3x3 grid roll and manual scores.",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "authors": [{ "name": "Ryan Parker" }],
   "compatibility": { "minimum": "14", "verified": "14" },
   "relationships": {
