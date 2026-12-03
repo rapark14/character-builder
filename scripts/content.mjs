@@ -1,26 +1,32 @@
 // Index of everything the builder can offer, read from Item compendiums and filtered by rule set.
 // (The GM Library window from the spec will replace the simple pack setting later.)
 
-import { MODULE_ID, setting, shadowed, notABook } from "./util.mjs";
+import { MODULE_ID, setting, shadowed, notABook, ITEM_INDEX_FIELDS } from "./util.mjs";
 import { rulesAllowed } from "./books.mjs";
 
-const FIELDS = ["system.source", "system.identifier", "system.classIdentifier", "system.type", "system.hd",
-  "system.primaryAbility", "system.description.value", "system.prerequisites", "system.requirements"];
+const FIELDS = ITEM_INDEX_FIELDS;
 
 let cache = null;
 
 export function clearContent() { cache = null; }
 
-export async function contentIndex() {
-  if ( cache ) return cache;
+/** Every Item compendium's index, read once (one load shared by everything that asks while it runs). */
+export function contentIndex() {
+  cache ??= buildIndex().catch(err => { cache = null; throw err; });
+  return cache;
+}
+
+async function buildIndex() {
   const disabled = new Set(setting("disabledPacks") ?? []);
   const entries = [];
-  for ( const pack of game.packs ) {
-    if ( pack.documentName !== "Item" || disabled.has(pack.collection) || shadowed(pack) || notABook(pack) ) continue;
-    // The Phase 0 pilot packs duplicate the full PHB 2024 port.
-    if ( pack.collection.startsWith("world.porter-pilot-") ) continue;
-    if ( !pack.visible && !game.user.isGM ) continue;
-    const index = await pack.getIndex({ fields: FIELDS });
+  // The Phase 0 pilot packs duplicate the full PHB 2024 port.
+  const packs = game.packs.filter(pack => pack.documentName === "Item" && !disabled.has(pack.collection) && !shadowed(pack) && !notABook(pack)
+    && !pack.collection.startsWith("world.porter-pilot-") && (pack.visible || game.user.isGM));
+  // All packs at once, with the spell list's fields too: Foundry keeps one set of indexed fields per pack, so asking
+  // for the same set here and in the spell index lets the second one reuse the index instead of reading it again.
+  const indexes = await Promise.all(packs.map(pack => pack.getIndex({ fields: ITEM_INDEX_FIELDS })));
+  for ( const [n, pack] of packs.entries() ) {
+    const index = indexes[n];
     for ( const e of index ) {
       if ( !["class", "subclass", "race", "background", "feat"].includes(e.type) ) continue;
       entries.push({ ...e, uuid: e.uuid ?? `Compendium.${pack.collection}.Item.${e._id}`, pack: pack.collection,
@@ -28,7 +34,6 @@ export async function contentIndex() {
         book: e.system?.source?.book || bookFromPack(pack) });
     }
   }
-  cache = entries;
   return entries;
 }
 

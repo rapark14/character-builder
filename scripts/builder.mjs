@@ -1452,8 +1452,10 @@ export class CharacterBuilder extends ApplicationV2 {
       if ( setting("allowMulticlass") !== false ) {
         const taken = new Set(classes.map(c => c.identifier));
         const opts = [];
-        for ( const e of this.lists.classes.filter(c => !taken.has(c.system?.identifier)) ) {
-          const doc = await loadItem(e.uuid);
+        const choices = this.lists.classes.filter(c => !taken.has(c.system?.identifier));
+        const docs = await Promise.all(choices.map(e => loadItem(e.uuid)));
+        for ( const [n, e] of choices.entries() ) {
+          const doc = docs[n];
           const block = doc ? multiclassBlock(a, doc) : "Missing";
           const isNext = nextUuid === e.uuid;
           opts[isNext ? "unshift" : "push"](`<button type="button" class="cb-card ${isNext ? "cb-planned" : ""}" data-act="lu-new" data-uuid="${e.uuid}" ${(gate.ok || gm) && (!block || gm) ? "" : "disabled"}>
@@ -1474,8 +1476,7 @@ export class CharacterBuilder extends ApplicationV2 {
     const block = r ? await this.#levelBlock(newLevel, ident, name) : `<p class="cb-hint">Working out level ${level + 1}…</p>`;
     // Species and feat steps tied to character level (e.g. a lineage spell at 3rd level).
     const other = (r?.timeline ?? []).filter(e => e.tab && e.tab !== "class" && e.kind !== "hp");
-    const otherHtml = [];
-    for ( const e of other ) otherHtml.push(await this.#entry(e));
+    const otherHtml = await Promise.all(other.map(e => this.#entry(e)));
     const spellParts = (this.lu.casters ?? []).map(c => this.#casterBlock(c)).join("") + (r ? this.#swapBlock(r, t) : "");
     const before = a.system.attributes.hp.max;
     const after = r?.actor?.system?.attributes?.hp?.max ?? before;
@@ -1731,9 +1732,7 @@ export class CharacterBuilder extends ApplicationV2 {
   /** One timeline entry: granted features (as cards) or a choice. */
   async #entry(e) {
     if ( e.kind === "grant" ) {
-      const cards = [];
-      for ( const it of e.items ) cards.push(await this.#featureCard(it));
-      return cards.join("");
+      return (await Promise.all(e.items.map(it => this.#featureCard(it)))).join("");
     }
     return this.#choice(e);
   }
@@ -1831,11 +1830,9 @@ export class CharacterBuilder extends ApplicationV2 {
         const tip = o.desc ? `data-desc-text="${esc(o.desc)}"` : isDamage(o) ? `data-desc-damage="${esc(o.value)}"` : "";
         return `<button type="button" class="cb-chip cb-toggle ${tip ? "cb-has-desc" : ""} ${on ? "on" : ""} ${this.#planned(c)?.has(o.value) ? "cb-planned" : ""}" data-act="${c.count > 1 ? "toggle" : "choose-open"}" data-key="${esc(c.key)}" data-value="${esc(o.value)}" data-count="${c.count}" ${tip} ${!on && full && c.count > 1 ? "disabled" : ""}>${on ? `<i class="fa-solid fa-check"></i>` : ""}${esc(o.label)}</button>`;
       }).join("");
-      const descs = [];
-      for ( const o of c.options.filter(o => c.picked.includes(o.value)) ) {
-        const d = await descOf(o);
-        if ( d ) descs.push(`<div class="cb-pick-desc"><strong>${esc(o.label)}</strong>${d}</div>`);
-      }
+      const picked = c.options.filter(o => c.picked.includes(o.value));
+      const descs = (await Promise.all(picked.map(descOf)))
+        .map((d, i) => d ? `<div class="cb-pick-desc"><strong>${esc(picked[i].label)}</strong>${d}</div>` : "").filter(Boolean);
       return `<div class="cb-chips">${chips}</div>${descs.length ? `<div class="cb-pick-descs">${descs.join("")}</div>` : ""}`;
     }
     return `<input type="text" class="cb-open-text" data-act="open-text" data-key="${esc(c.key)}" value="${esc(c.picked[0] ?? "")}" placeholder="Write your choice${c.count > 1 ? `s (${c.count}, separated by commas)` : ""}" data-focus-key="open-${esc(c.key)}">`;
@@ -1853,11 +1850,8 @@ export class CharacterBuilder extends ApplicationV2 {
     }).join("")}</div>`).join("");
     // What the picks (and fixed grants) do, spelled out under the chips.
     const shown = [...c.picked.map(v => c.options.find(o => o.value === v) ?? { value: v, label: dnd5e.documents.Trait.keyLabel(v) ?? v })];
-    const descs = [];
-    for ( const o of shown ) {
-      const d = await describeTrait(o.value);
-      if ( d ) descs.push(`<div class="cb-pick-desc"><strong>${esc(o.label)}</strong>${d}</div>`);
-    }
+    const descs = (await Promise.all(shown.map(o => describeTrait(o.value))))
+      .map((d, i) => d ? `<div class="cb-pick-desc"><strong>${esc(shown[i].label)}</strong>${d}</div>` : "").filter(Boolean);
     return `${html}${grants}${descs.length ? `<div class="cb-pick-descs">${descs.join("")}</div>` : ""}`;
   }
 
@@ -1960,12 +1954,11 @@ export class CharacterBuilder extends ApplicationV2 {
     const entries = (this.result?.timeline ?? []).filter(e => e.tab === tab);
     const now = [], later = [];
     for ( const e of entries ) (e.level > 1 ? later : now).push(e);
-    const parts = [];
-    for ( const e of now ) parts.push(await this.#entry(e));
+    // Entries are built together: each may load a document or a description the first time.
+    const parts = await Promise.all(now.map(e => this.#entry(e)));
     let laterHtml = "";
     if ( later.length ) {
-      const rows = [];
-      for ( const e of later ) rows.push(`<div class="cb-later"><span class="cb-level-num">${e.level}</span><div>${await this.#entry(e)}</div></div>`);
+      const rows = await Promise.all(later.map(async e => `<div class="cb-later"><span class="cb-level-num">${e.level}</span><div>${await this.#entry(e)}</div></div>`));
       laterHtml = `<section class="cb-section"><h3>At higher levels</h3>${rows.join("")}</section>`;
     }
     return `<section class="cb-section">${hero}</section>
@@ -2220,9 +2213,7 @@ export class CharacterBuilder extends ApplicationV2 {
   async _tab_equipment() {
     const srcs = this.equip ?? [];
     if ( !srcs.length ) return `<section class="cb-section"><h3>Equipment</h3><p class="cb-hint">Choose a class and background first.</p></section>`;
-    const parts = [];
-    for ( const s of srcs ) parts.push(await this.#equipBlock(s));
-    return parts.join("");
+    return (await Promise.all(srcs.map(s => this.#equipBlock(s)))).join("");
   }
 
   async #equipBlock(s) {
@@ -2245,30 +2236,32 @@ export class CharacterBuilder extends ApplicationV2 {
   }
 
   async #equipEntries(key, entries, pick) {
-    const out = [];
-    for ( const e of entries ) {
-      if ( e.type === "OR" && e.children.length === 1 ) { out.push(await this.#equipEntries(key, e.children, pick)); continue; }
-      if ( e.type === "OR" ) {
-        const chosen = pick.or?.[e._id];
-        const opts = e.children.map((k, i) => `<button type="button" class="cb-choice-card ${chosen === k._id ? "picked" : ""}" data-act="equip-or" data-key="${key}" data-entry="${e._id}" data-value="${k._id}">
+    // Every entry is built at once: each may fetch an item or a whole weapon category the first time.
+    const out = await Promise.all(entries.map(e => this.#equipEntry(key, e, pick)));
+    return `<div class="cb-equip">${out.join("")}</div>`;
+  }
+
+  async #equipEntry(key, e, pick) {
+    if ( e.type === "OR" && e.children.length === 1 ) return this.#equipEntries(key, e.children, pick);
+    if ( e.type === "OR" ) {
+      const chosen = pick.or?.[e._id];
+      const opts = e.children.map((k, i) => `<button type="button" class="cb-choice-card ${chosen === k._id ? "picked" : ""}" data-act="equip-or" data-key="${key}" data-entry="${e._id}" data-value="${k._id}">
           <strong>${String.fromCharCode(65 + i)}</strong><span>${k.label}</span></button>`).join("");
-        out.push(`<div class="cb-choice ${chosen ? "done" : "todo"}"><div class="cb-choice-head"><strong>Choose one</strong>${chosen ? `<span class="cb-status done"><i class="fa-solid fa-check"></i></span>` : `<span class="cb-status todo">Choose 1</span>`}</div>
+      return (`<div class="cb-choice ${chosen ? "done" : "todo"}"><div class="cb-choice-head"><strong>Choose one</strong>${chosen ? `<span class="cb-status done"><i class="fa-solid fa-check"></i></span>` : `<span class="cb-status todo">Choose 1</span>`}</div>
           <div class="cb-grid cb-grid-2">${opts}</div>
           ${chosen ? await this.#equipEntries(key, e.children.filter(k => k._id === chosen), pick) : ""}</div>`);
-      } else if ( e.type === "AND" ) out.push(await this.#equipEntries(key, e.children, pick));
-      else if ( e.type === "linked" ) {
-        const doc = await loadItem(e.key);
-        out.push(`<span class="cb-chip" ${itemTooltip(doc?.uuid)}><img src="${esc(doc?.img ?? "")}" alt="">${e.count > 1 ? `${e.count} × ` : ""}${esc(doc?.name ?? e.label)}</span>`);
-      } else if ( e.type === "currency" ) out.push(`<span class="cb-chip"><i class="fa-solid fa-coins"></i> ${e.count} ${esc(e.key?.toUpperCase())}</span>`);
-      else {
-        const opts = await categoryOptions(e);
-        const cur = pick.cat?.[e._id] ?? "";
-        out.push(`<label class="cb-cat ${cur ? "" : "todo"}"><span>${e.label}</span><select data-act="equip-cat" data-key="${key}" data-entry="${e._id}">
+    } else if ( e.type === "AND" ) return (await this.#equipEntries(key, e.children, pick));
+    else if ( e.type === "linked" ) {
+      const doc = await loadItem(e.key);
+      return (`<span class="cb-chip" ${itemTooltip(doc?.uuid)}><img src="${esc(doc?.img ?? "")}" alt="">${e.count > 1 ? `${e.count} × ` : ""}${esc(doc?.name ?? e.label)}</span>`);
+    } else if ( e.type === "currency" ) return (`<span class="cb-chip"><i class="fa-solid fa-coins"></i> ${e.count} ${esc(e.key?.toUpperCase())}</span>`);
+    else {
+      const opts = await categoryOptions(e);
+      const cur = pick.cat?.[e._id] ?? "";
+      return (`<label class="cb-cat ${cur ? "" : "todo"}"><span>${e.label}</span><select data-act="equip-cat" data-key="${key}" data-entry="${e._id}">
           <option value="">Choose…</option>${opts.map(o => `<option value="${o.uuid}" ${cur === o.uuid ? "selected" : ""}>${esc(o.name)}</option>`).join("")}</select>
           ${cur ? `<span class="cb-chip" ${itemTooltip(cur)}><i class="fa-solid fa-circle-info"></i> ${esc(opts.find(o => o.uuid === cur)?.name ?? "")}</span>` : ""}</label>`);
-      }
     }
-    return `<div class="cb-equip">${out.join("")}</div>`;
   }
 
   /* ---------- description ---------- */

@@ -15,6 +15,15 @@ export const shadowed = pack => pack.collection.startsWith("world.owned-") && ga
 const NOT_BOOKS = ["midi-qol", "dae", "chris-premades", "gambits-premades", "automated-conditions-5e"];
 export const notABook = pack => pack.metadata?.packageType === "module" && NOT_BOOKS.includes(pack.metadata.packageName);
 
+/**
+ * Index fields for Item compendiums, shared by the builder's content and spell indexes (and the Books window, whose
+ * fields are a subset). Foundry remembers one set of indexed fields per pack and reads the whole index again for any
+ * other set, so every reader asks for this same list.
+ */
+export const ITEM_INDEX_FIELDS = ["system.source", "system.identifier", "system.classIdentifier", "system.type", "system.hd",
+  "system.primaryAbility", "system.description.value", "system.prerequisites", "system.requirements",
+  "system.level", "system.school", "system.properties", "system.activation", "system.range", "flags.content-porter.classes"];
+
 export function setting(key) {
   try { return game.settings.get(MODULE_ID, key); } catch { return undefined; }
 }

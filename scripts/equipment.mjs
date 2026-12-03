@@ -19,8 +19,8 @@ export async function categoryOptions(entry) {
   else if ( entry.type === "focus" ) ids = C.focusTypes[key]?.itemIds ?? {};
   if ( ids[key] ) return [await describe(ids[key])].filter(Boolean);
   const out = [];
-  for ( const uuid of Object.values(ids) ) {
-    const d = await describe(uuid);
+  // Every base item of the category at once ("any martial weapon" is a few dozen documents).
+  for ( const d of await Promise.all(Object.values(ids).map(describe)) ) {
     if ( !d ) continue;
     const t = d.typeValue ?? "";
     const ok = entry.type === "focus" ? true
@@ -89,8 +89,9 @@ export async function equipmentData(srcs, draft) {
     }
     const r = resolve(s.entries, pick);
     for ( const [k, v] of Object.entries(r.currency) ) currency[k] = (currency[k] ?? 0) + v;
-    for ( const it of r.items ) {
-      const doc = await fromUuid(it.uuid);
+    const docs = await Promise.all(r.items.map(it => fromUuid(it.uuid)));
+    for ( const [n, it] of r.items.entries() ) {
+      const doc = docs[n];
       if ( !doc ) continue;
       const data = doc.toObject();
       delete data._id;

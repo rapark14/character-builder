@@ -24,7 +24,30 @@ export async function loadItem(uuid) {
   if ( !docCache.has(uuid) ) docCache.set(uuid, fromUuid(uuid));
   return docCache.get(uuid);
 }
-export function clearDocCache() { docCache.clear(); }
+export function clearDocCache() { docCache.clear(); traitCache.clear(); }
+
+/**
+ * dnd5e's Trait advancement rebuilds every trait's option list once per key the actor could still pick (hundreds of
+ * languages, tools and weapons): about 300 ms a call, and a Trait step asks twice, on every change to the build.
+ * The answers depend only on the advancement's configuration, what it has already chosen and the actor's
+ * proficiencies, so they are kept by exactly those and reused while nothing upstream of the step changes.
+ */
+const traitCache = new Map();
+const TRAIT_CACHE_MAX = 400;
+function traitCached(adv, method, args, keyArgs = args) {
+  const T = dnd5e.documents.Trait;
+  const src = adv.actor?._source ?? {};
+  const actorTraits = Object.keys(CONFIG.DND5E.traits).map(t => foundry.utils.getProperty(src, T.actorKeyPath(t)) ?? null);
+  const key = JSON.stringify([method, keyArgs, adv.configuration, [...(adv.value?.chosen ?? [])].sort(), actorTraits]);
+  let hit = traitCache.get(key);
+  if ( !hit ) {
+    hit = adv[method](...args);
+    hit.catch(() => traitCache.delete(key));
+    if ( traitCache.size >= TRAIT_CACHE_MAX ) traitCache.delete(traitCache.keys().next().value);
+    traitCache.set(key, hit);
+  }
+  return hit;
+}
 
 async function itemData(uuid, changes = {}) {
   const doc = await loadItem(uuid);
@@ -127,11 +150,13 @@ async function resolveStep(flow, draft, ctx) {
 
     case "Trait": {
       // Grants plus any choices that only have one option are applied automatically.
-      const auto = await adv.automaticApplicationValue(level, { initial: true });
+      const auto = await traitCached(adv, "automaticApplicationValue", [level, { initial: true }]);
       const chosen = new Set(auto?.chosen ?? []);
-      const avail = await adv.availableChoices(new Set(chosen));
       const choiceCount = (adv.configuration.choices ?? []).reduce((n, c) => n + (c.count ?? 0), 0);
-      if ( !avail || !choiceCount ) return { data: { chosen: [...chosen] }, choice: null };
+      // Grants only (saving throws, armor...): nothing to choose, so the list of options isn't built at all.
+      if ( !choiceCount ) return { data: { chosen: [...chosen] }, choice: null };
+      const avail = await traitCached(adv, "availableChoices", [new Set(chosen)], [[...chosen].sort()]);
+      if ( !avail ) return { data: { chosen: [...chosen] }, choice: null };
       const options = flattenChoices(avail.choices);
       const allowed = new Set(options.map(o => o.value));
       const picks = (picked ?? []).filter(v => allowed.has(v)).slice(0, choiceCount);

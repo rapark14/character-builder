@@ -1,23 +1,26 @@
 // Spells: which classes cast, how many spells they get, and which spells they can pick.
 
-import { MODULE_ID, mod, shadowed, notABook } from "./util.mjs";
+import { MODULE_ID, mod, shadowed, notABook, ITEM_INDEX_FIELDS } from "./util.mjs";
 import { rulesAllowed } from "./books.mjs";
-
-const SPELL_FIELDS = ["system.level", "system.school", "system.source", "system.properties", "system.activation",
-  "system.range", "flags.content-porter.classes"];
 
 let cache = null;
 export function clearSpells() { cache = null; }
 
-/** Every spell in the visible Item compendiums, with the class lists it belongs to. */
-export async function spellIndex() {
-  if ( cache ) return cache;
+/** Every spell in the visible Item compendiums, with the class lists it belongs to (one load shared by every caller). */
+export function spellIndex() {
+  cache ??= buildSpellIndex().catch(err => { cache = null; throw err; });
+  return cache;
+}
+
+async function buildSpellIndex() {
   const disabled = new Set(game.settings.get(MODULE_ID, "disabledPacks") ?? []);
   const out = [];
-  for ( const pack of game.packs ) {
-    if ( pack.documentName !== "Item" || disabled.has(pack.collection) || shadowed(pack) || notABook(pack) || pack.collection.startsWith("world.porter-pilot-") ) continue;
-    if ( !pack.visible && !game.user.isGM ) continue;
-    const index = await pack.getIndex({ fields: SPELL_FIELDS });
+  const packs = game.packs.filter(pack => pack.documentName === "Item" && !disabled.has(pack.collection) && !shadowed(pack) && !notABook(pack)
+    && !pack.collection.startsWith("world.porter-pilot-") && (pack.visible || game.user.isGM));
+  // Same fields as the content index, so a pack it has read already isn't read again; all packs at once.
+  const indexes = await Promise.all(packs.map(pack => pack.getIndex({ fields: ITEM_INDEX_FIELDS })));
+  for ( const [n, pack] of packs.entries() ) {
+    const index = indexes[n];
     for ( const e of index ) {
       if ( e.type !== "spell" ) continue;
       const uuid = e.uuid ?? `Compendium.${pack.collection}.Item.${e._id}`;
@@ -42,8 +45,7 @@ export async function spellIndex() {
       best.set(k, s);
     } else s.classes.forEach(c => cur.classes.add(c));
   }
-  cache = [...best.values()].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
-  return cache;
+  return [...best.values()].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
 }
 
 /**
@@ -216,8 +218,10 @@ export async function spellItems(draft, casterList) {
     const book = c.spellbook != null;
     const prepared = book ? preparedFor(picks, c) : null;
     const cantrips = new Set(picks.cantrips ?? []);
-    for ( const uuid of [...(picks.cantrips ?? []), ...(book ? bookSpells(picks) : picks.spells ?? [])] ) {
-      const doc = await fromUuid(uuid);
+    const uuids = [...(picks.cantrips ?? []), ...(book ? bookSpells(picks) : picks.spells ?? [])];
+    const docs = await Promise.all(uuids.map(u => fromUuid(u)));
+    for ( const [n, uuid] of uuids.entries() ) {
+      const doc = docs[n];
       if ( !doc ) continue;
       const data = doc.toObject();
       delete data._id;
