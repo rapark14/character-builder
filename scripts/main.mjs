@@ -1,6 +1,7 @@
 import { QUESTION_SETS } from "./questions.mjs";
 import { SpeciesWindow, migrateAllowedSpecies } from "./species-window.mjs";
-import { MODULE_ID, esc } from "./util.mjs";
+import { MODULE_ID, esc, setting } from "./util.mjs";
+import { grantLevels, grantRoom } from "./levelup.mjs";
 import { CharacterBuilder, emptyDraft, refreshContent } from "./builder.mjs";
 import { METHODS } from "./abilities.mjs";
 import { receive, statusOf } from "./live.mjs";
@@ -87,7 +88,7 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", () => {
   game.modules.get(MODULE_ID).api = { open: (actor, tab) => CharacterBuilder.open(actor, tab), watch: actor => CharacterBuilder.open(actor, null, { watch: true }),
-    monitor: () => BuilderMonitor.open(), grant: actor => grantDialog(actor), books: () => BooksWindow.open(), createCharacter, refreshContent, linkResources, prepare: actor => PrepareWindow.open(actor), repairPreparation, progression: () => ProgressionWindow.open() };
+    monitor: () => BuilderMonitor.open(), grant: actor => grantDialog(actor), grantLevels, grantPartyLevels: () => grantPartyDialog(), books: () => BooksWindow.open(), createCharacter, refreshContent, linkResources, prepare: actor => PrepareWindow.open(actor), repairPreparation, progression: () => ProgressionWindow.open() };
   game.socket.on(SOCKET, onSocket);
   migrateAllowedSpecies().catch(err => console.error(`${MODULE_ID} | species migration`, err));
   if ( game.user === game.users.activeGM ) ensureCustomOrigins().catch(err => console.error(`${MODULE_ID} | custom origins`, err));
@@ -167,6 +168,14 @@ Hooks.on("renderActorDirectory", (app, html) => {
     mon.innerHTML = `<i class="fa-solid fa-eye"></i> Builder Monitor`;
     mon.addEventListener("click", () => BuilderMonitor.open());
     actions?.append(mon);
+    if ( gmGrants() ) {
+      const lvl = document.createElement("button");
+      lvl.type = "button";
+      lvl.className = "cb-create cb-grant-levels-btn";
+      lvl.innerHTML = `<i class="fa-solid fa-arrow-up-right-dots"></i> Grant Levels`;
+      lvl.addEventListener("click", () => grantPartyDialog());
+      actions?.append(lvl);
+    }
   }
 });
 
@@ -204,9 +213,54 @@ Hooks.on("getActorContextOptions", (app, options) => {
   options.push({ name: "Watch Build", icon: '<i class="fa-solid fa-eye"></i>',
     condition: li => game.user.isGM && game.actors.get(li.dataset.entryId ?? li.dataset.documentId)?.type === "character",
     callback: li => CharacterBuilder.open(game.actors.get(li.dataset.entryId ?? li.dataset.documentId), null, { watch: true }) });
+  options.push({ name: "Grant a Level", icon: '<i class="fa-solid fa-arrow-up-right-dots"></i>',
+    condition: li => { const a = game.actors.get(li.dataset.entryId ?? li.dataset.documentId); return game.user.isGM && gmGrants() && a?.type === "character"; },
+    callback: li => grantLevels([game.actors.get(li.dataset.entryId ?? li.dataset.documentId)]) });
   options.push({ name: "Grant (GM)", icon: '<i class="fa-solid fa-gift"></i>',
     condition: li => game.user.isGM && game.actors.get(li.dataset.entryId ?? li.dataset.documentId)?.type === "character",
     callback: li => grantDialog(game.actors.get(li.dataset.entryId ?? li.dataset.documentId)) });
+});
+
+/* -------------------------------------------- */
+/*  Level grants                                 */
+/* -------------------------------------------- */
+
+const gmGrants = () => (setting("levelUpTrigger") ?? "xp") === "gm";
+
+/** Player characters: characters a player owns. */
+const partyCharacters = () => game.actors.filter(a => a.type === "character"
+  && game.users.some(u => !u.isGM && a.testUserPermission(u, "OWNER")));
+
+/** GM: grant levels to several characters at once (all player characters ticked by default). */
+async function grantPartyDialog() {
+  if ( !game.user.isGM ) return;
+  const chars = partyCharacters();
+  if ( !chars.length ) return ui.notifications.warn("No characters owned by a player yet.");
+  const rows = chars.map(a => {
+    const room = grantRoom(a), waiting = a.getFlag(MODULE_ID, "levelGrants") ?? 0;
+    const note = [`level ${a.system.details.level ?? 0}`, waiting ? `${waiting} waiting` : "", room ? "" : "at cap"].filter(Boolean).join(", ");
+    return `<label class="cb-check"><input type="checkbox" name="actor" value="${a.id}" ${room ? "checked" : "disabled"}>
+      <img src="${esc(a.img)}" width="24" height="24" style="vertical-align:middle;border:none"> ${esc(a.name)} <em>(${note})</em></label>`;
+  }).join("");
+  const content = `<div class="cb-grant">${rows}
+    <label class="cb-field"><span>Levels</span><input type="number" name="count" min="1" max="19" step="1" value="1"></label></div>`;
+  const result = await foundry.applications.api.DialogV2.prompt({ classes: ["cui-app", "cui-dialog"],
+    window: { title: "Grant Levels", icon: "fa-solid fa-arrow-up-right-dots" }, content,
+    ok: { label: "Grant", icon: "fa-solid fa-arrow-up-right-dots",
+      callback: (event, button) => ({ ids: [...button.form.querySelectorAll('[name="actor"]:checked')].map(i => i.value),
+        count: Math.max(1, Number(button.form.elements.count.value) || 1) }) },
+    rejectClose: false });
+  if ( !result?.ids?.length ) return;
+  await grantLevels(result.ids.map(id => game.actors.get(id)).filter(Boolean), result.count);
+}
+
+// The whispered "can level up" card: its button opens the builder on the Level Up tab.
+Hooks.on("renderChatMessageHTML", (message, html) => {
+  for ( const btn of html.querySelectorAll(".cb-open-levelup") ) {
+    const actor = game.actors.get(btn.dataset.actorId);
+    if ( !actor?.isOwner ) { btn.remove(); continue; }
+    btn.addEventListener("click", ev => { ev.preventDefault(); CharacterBuilder.open(actor, "levelup"); });
+  }
 });
 
 export { esc };

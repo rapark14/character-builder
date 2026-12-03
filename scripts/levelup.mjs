@@ -52,6 +52,36 @@ export function canLevel(actor) {
   return xp >= need ? { ok: true } : { ok: false, reason: `${need - xp} more XP to reach level ${level + 1} (${xp} / ${need}).` };
 }
 
+/* ---------- GM level grants ---------- */
+
+/** Levels this character can still be granted before the cap (its level plus grants already waiting). */
+export function grantRoom(actor) {
+  const cap = setting("levelCap") || 20;
+  return Math.max(0, cap - (actor.system.details.level ?? 0) - (actor.getFlag(MODULE_ID, "levelGrants") ?? 0));
+}
+
+/** Grant `count` levels to each actor (GM only), up to the cap. Logs it and whispers the owners a card
+ *  with a button that opens the Level Up tab. Returns the names granted to and those skipped at the cap. */
+export async function grantLevels(actors, count = 1) {
+  const granted = [], capped = [];
+  for ( const actor of actors ) {
+    const n = Math.min(count, grantRoom(actor));
+    if ( n < 1 ) { capped.push(actor.name); continue; }
+    const waiting = (actor.getFlag(MODULE_ID, "levelGrants") ?? 0) + n;
+    await actor.setFlag(MODULE_ID, "levelGrants", waiting);
+    await log(actor, n === 1 ? "GM granted a level." : `GM granted ${n} levels.`);
+    granted.push(actor.name);
+    const owners = game.users.filter(u => !u.isGM && actor.testUserPermission(u, "OWNER")).map(u => u.id);
+    const content = `<div class="cb-grant-card"><p><i class="fa-solid fa-arrow-up-right-dots"></i>
+      <strong>${esc(actor.name)}</strong> can level up${waiting > 1 ? ` (${waiting} levels waiting)` : ""}.</p>
+      <button type="button" class="cb-open-levelup" data-actor-id="${actor.id}"><i class="fa-solid fa-hat-wizard"></i> Level up now</button></div>`;
+    await ChatMessage.create({ content, speaker: { alias: "Character Builder" }, whisper: [...owners, ...game.users.filter(u => u.isGM).map(u => u.id)] });
+  }
+  if ( granted.length ) ui.notifications.info(`Granted ${count === 1 ? "a level" : `${count} levels`} to ${granted.join(", ")}.`);
+  if ( capped.length ) ui.notifications.warn(`At the level cap (counting levels already waiting): ${capped.join(", ")}.`);
+  return { granted, capped };
+}
+
 /* ---------- history ---------- */
 
 const HISTORY_MAX = 12;

@@ -9,7 +9,7 @@ import { rulesAllowed, BooksWindow, bookCatalog, CROSS_TYPES } from "./books.mjs
 import { isCustom } from "./origins.mjs";
 import { describeTrait, describeDamage, itemTooltip, bindDescriptions } from "./describe.mjs";
 import { previewLevelUp, applyLevelUp, writeOpenChoices } from "./engine.mjs";
-import { multiclassBlock, prereqFor, canLevel, snapshot, restore, log, levelCard } from "./levelup.mjs";
+import { multiclassBlock, prereqFor, canLevel, snapshot, restore, log, levelCard, grantLevels } from "./levelup.mjs";
 import { broadcast, liveState, statusOf, STATUS_LABEL, playersOf, SOCKET } from "./live.mjs";
 import { sources as equipSources, resolve as resolveEquip, categoryOptions, equipmentData } from "./equipment.mjs";
 import { summarize, column } from "./overview.mjs";
@@ -2395,8 +2395,7 @@ export class CharacterBuilder extends ApplicationV2 {
       }
       case "lu-confirm": return this.#confirmLevel();
       case "lu-grant": {
-        await this.actor.setFlag(MODULE_ID, "levelGrants", (this.actor.getFlag(MODULE_ID, "levelGrants") ?? 0) + 1);
-        await log(this.actor, "GM granted a level.");
+        await grantLevels([this.actor]);
         return this.#queueRender();
       }
       case "lu-restore": {
