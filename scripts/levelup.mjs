@@ -70,7 +70,7 @@ export async function grantLevels(actors, count = 1) {
     const waiting = (actor.getFlag(MODULE_ID, "levelGrants") ?? 0) + n;
     await actor.setFlag(MODULE_ID, "levelGrants", waiting);
     await log(actor, n === 1 ? "GM granted a level." : `GM granted ${n} levels.`);
-    granted.push(actor.name);
+    granted.push(n === count ? actor.name : `${actor.name} (only ${n}, the cap)`);
     const owners = game.users.filter(u => !u.isGM && actor.testUserPermission(u, "OWNER")).map(u => u.id);
     const content = `<div class="cb-grant-card"><p><i class="fa-solid fa-arrow-up-right-dots"></i>
       <strong>${esc(actor.name)}</strong> can level up${waiting > 1 ? ` (${waiting} levels waiting)` : ""}.</p>

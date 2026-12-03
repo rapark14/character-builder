@@ -57,8 +57,8 @@ Hooks.once("init", () => {
   S("swapOriginSpells", { name: "Swappable origin spells", hint: "Spells granted by a species, lineage or background (e.g. an elf's cantrip) can be swapped for another spell of the same level from the same class lists.", type: Boolean, default: false });
   S("customBackground", { name: "Custom backgrounds", hint: "Players can build their own background: name it, pick any skills, tool, ability increases and (2024) origin feat.", type: Boolean, default: false,
     onChange: () => { for ( const app of foundry.applications.instances.values() ) if ( app instanceof CharacterBuilder ) app.reloadContent?.(); } });
-  S("levelUpTrigger", { name: "Level up when", hint: "XP: when the character has enough XP. GM grant: when the GM grants a level from the builder. Anytime: whenever the player wants.",
-    type: String, choices: { xp: "Enough XP", gm: "GM grants a level", anytime: "Anytime" }, default: "xp" });
+  S("levelUpTrigger", { name: "Level up when", hint: "XP: when the character has enough XP. GM grant: when the GM grants a level from the builder. Anytime: whenever the player wants. GM grants: right-click a character → Grant a Level, or Grant Levels in the Actors tab for the whole party.",
+    type: String, choices: { xp: "Enough XP", gm: "GM grants a level", anytime: "Anytime" }, default: "gm" });
   S("retraining", { name: "Retraining", hint: "Players can change an earlier choice (a feat, ability increase, subclass, fighting style, invocation, skill, or spell) on the Retrain tab. The GM can always retrain. A snapshot is saved before each change.",
     type: String, choices: { off: "Off (GM only)", levelup: "One change each time they level up", anytime: "Anytime" }, default: "off",
     onChange: () => { for ( const app of foundry.applications.instances.values() ) if ( app instanceof CharacterBuilder ) app.render(); } });
