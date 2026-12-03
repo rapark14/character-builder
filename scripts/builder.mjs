@@ -546,6 +546,9 @@ export class CharacterBuilder extends ApplicationV2 {
       <ul class="cb-hint">
         <li>Nothing on the sheet changes: class, subclass, species, background, features, spells, inventory, HP and ability scores stay as they are.</li>
         <li>The builder reads the choices already made, so nothing is picked again.</li>
+        <li>Imported from D&amp;D Beyond: the class, species and background are swapped for the books' versions, with every
+          choice (skills, expertise, subclass, lineage, feats, spells) read from the sheet. Ability scores, HP, inventory and
+          coins stay. Anything it couldn't match is listed in the character's changelog.</li>
         <li>A snapshot is saved first. The GM can restore it from the Level Up tab.</li>
       </ul>
       ${can ? `<button type="button" class="cui-btn cb-btn cb-primary cb-big" data-act="convert" data-gm><i class="fa-solid fa-right-to-bracket"></i> Convert to the builder</button>`
@@ -573,6 +576,35 @@ export class CharacterBuilder extends ApplicationV2 {
     await this.#loadLists();
     await this.#recompute(false);
     return this.result?.actor ?? null;
+  }
+
+  /**
+   * Conversion of a character made elsewhere (D&D Beyond, another tool): start from `draft`, then answer every question
+   * the builder asks with `answer(choice, previewActor)` (undefined leaves it open), pass after pass, until no new
+   * question comes up (a subclass or feat brings its own). Runs headless; returns the last preview.
+   */
+  async answerFromSheet(draft, answer, { passes = 8 } = {}) {
+    this.draft = foundry.utils.mergeObject(emptyDraft(this.actor), draft, { inplace: false });
+    await this.#loadLists();
+    for ( let n = 0; n < passes; n++ ) {
+      await this.#recompute(false);
+      let added = false;
+      for ( const c of this.result.choices ) {
+        if ( c.key in this.draft.choices ) continue;
+        const v = await answer(c, this.result.actor);
+        if ( v === undefined || v === null ) continue;
+        this.draft.choices[c.key] = v;
+        added = true;
+      }
+      if ( !added ) break;
+    }
+    return this.result;
+  }
+
+  /** Preview the current draft again (headless). */
+  async refreshPreview() {
+    await this.#recompute(false);
+    return this.result;
   }
 
   /** Another user changed this actor's builder flags (the player picked something, or the GM left a note). */
@@ -2703,6 +2735,24 @@ export class CharacterBuilder extends ApplicationV2 {
     this.busy = true;
     this.#queueRender();
     try {
+      await this.applyBuild();
+      ui.notifications.info(`${this.actor.name} is ready.`);
+    } catch(err) {
+      console.error(err);
+      ui.notifications.error(`The build couldn't be applied: ${err.message}`);
+    }
+    this.busy = false;
+    clearDocCache();
+    await this.#recompute();
+  }
+
+  /**
+   * Write the draft to the character: origin and classes through dnd5e, then spells and (unless `equipment` is false)
+   * starting equipment. Throws if a step fails. Conversion uses it with equipment off and no confirmation.
+   */
+  async applyBuild({ equipment = true } = {}) {
+    const d = this.draft;
+    {
       await writeDraft(this.actor, d);
       await apply(this.actor, d, this.#ctx());
       await addOriginLanguages(this.actor, d);
@@ -2714,7 +2764,7 @@ export class CharacterBuilder extends ApplicationV2 {
       // Spells a feature already put on the sheet (a Savant's picks, a lineage cantrip) aren't added twice.
       const have = new Set(this.actor.items.filter(i => i.type === "spell").map(i => i.name));
       const spellData = (await spellItems(d, casters(this.actor, d.rules))).filter(sd => !have.has(sd.name));
-      const equip = await equipmentData(this.equip ?? [], d);
+      const equip = equipment ? await equipmentData(this.equip ?? [], d) : { items: [], currency: {} };
       const add = [...spellData, ...equip.items];
       if ( add.length ) await this.actor.createEmbeddedDocuments("Item", add);
       const cur = this.actor.system.currency ?? {};
@@ -2742,14 +2792,7 @@ export class CharacterBuilder extends ApplicationV2 {
       }
       await log(this.actor, `Build applied by ${game.user.name}.`);
       this.applied = true;
-      ui.notifications.info(`${this.actor.name} is ready.`);
-    } catch(err) {
-      console.error(err);
-      ui.notifications.error(`The build couldn't be applied: ${err.message}`);
     }
-    this.busy = false;
-    clearDocCache();
-    await this.#recompute();
   }
 }
 
