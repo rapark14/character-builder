@@ -113,7 +113,7 @@ async function resolveStep(flow, draft, ctx) {
   const adv = flow.advancement;
   const level = flow.level;
   const key = choiceKey(flow);
-  const picked = draft.choices?.[key];
+  let picked = draft.choices?.[key];
   let classIdentifier = flow.item.type === "class" ? flow.item.identifier : flow.item.type === "subclass" ? flow.item.system.classIdentifier : null;
   // Items granted mid-run (a feat taken at an ASI) run their own steps at level 0: show them at the class level that granted them.
   let shownLevel = level;
@@ -131,7 +131,10 @@ async function resolveStep(flow, draft, ctx) {
       const isFirst = (level === 1) && flow.item.isOriginalClass;
       const method = draft.hp?.method ?? "avg";
       let value = "avg";
+      // Levels a conversion fixed to match the sheet's maximum, whatever the method for levels to come.
+      const fixed = draft.hp?.fixed?.[`${flow.item.identifier}-${level}`];
       if ( isFirst ) value = "max";
+      else if ( Number.isFinite(fixed) ) value = fixed;
       else if ( method === "max" ) value = adv.hitDieValue;
       else if ( (method === "roll") || (method === "rollhalf") ) value = draft.hp?.rolls?.[`${flow.item.identifier}-${level}`] ?? "avg";
       return { data: { [level]: value }, choice: null, info: { kind: "hp", level, value, die: adv.hitDieValue, classIdentifier: flow.item.identifier } };
@@ -157,7 +160,14 @@ async function resolveStep(flow, draft, ctx) {
       if ( !choiceCount ) return { data: { chosen: [...chosen] }, choice: null };
       const avail = await traitCached(adv, "availableChoices", [new Set(chosen)], [[...chosen].sort()]);
       if ( !avail ) return { data: { chosen: [...chosen] }, choice: null };
-      const options = flattenChoices(avail.choices);
+      let options = flattenChoices(avail.choices);
+      // A dragonborn's resistance is its dragon's damage type: once the dragon is picked, that answers this too.
+      const dragon = flow.item.type === "race" && options.length && options.every(o => o.value.startsWith("dr:")) ? pickedDragon(draft) : null;
+      if ( dragon && options.some(o => o.value === `dr:${dragon.type}`) ) {
+        options = options.filter(o => o.value === `dr:${dragon.type}`);
+        picked = [`dr:${dragon.type}`];
+        base.hint = `Set by your dragon (${dragon.name}).`;
+      }
       const allowed = new Set(options.map(o => o.value));
       const picks = (picked ?? []).filter(v => allowed.has(v)).slice(0, choiceCount);
       picks.forEach(p => chosen.add(p));
@@ -604,6 +614,86 @@ export async function writeOpenChoices(actor, draft) {
       "system.description.value": `<p class="cb-choice-note"><strong>Chosen:</strong> ${foundry.utils.escapeHTML(list.join(", "))}</p>${desc}` });
   }
   if ( updates.length ) await actor.updateEmbeddedDocuments("Item", updates);
+  await syncAncestry(actor);
+}
+
+/**
+ * Dragons a dragonborn can descend from: the damage type, and in 2014 rules the breath's shape and save.
+ * (PHB 2014 and Explorer's Guide; Fizban's chromatic, metallic and gem ancestries.)
+ */
+export const DRAGONS = {
+  black: { type: "acid", shape: "line", save: "dex" }, blue: { type: "lightning", shape: "line", save: "dex" },
+  brass: { type: "fire", shape: "line", save: "dex" }, bronze: { type: "lightning", shape: "line", save: "dex" },
+  copper: { type: "acid", shape: "line", save: "dex" }, gold: { type: "fire", shape: "cone", save: "dex" },
+  green: { type: "poison", shape: "cone", save: "con" }, red: { type: "fire", shape: "cone", save: "dex" },
+  silver: { type: "cold", shape: "cone", save: "con" }, white: { type: "cold", shape: "cone", save: "con" },
+  amethyst: { type: "force" }, crystal: { type: "radiant" }, emerald: { type: "psychic" }, sapphire: { type: "thunder" },
+  topaz: { type: "necrotic" }
+};
+const dragonNamed = s => { const k = String(s ?? "").trim().toLowerCase(); return DRAGONS[k] ? { name: String(s).trim(), ...DRAGONS[k] } : null; };
+
+/** The dragon picked in the draft (an ancestry's open choice: "Red", "Gold"...), if any. */
+function pickedDragon(draft) {
+  for ( const [key, v] of Object.entries(draft.choices ?? {}) ) {
+    if ( !key.startsWith("open|") ) continue;
+    const d = dragonNamed(Array.isArray(v) ? v[0] : v);
+    if ( d ) return d;
+  }
+  return null;
+}
+
+/**
+ * A dragonborn's ancestry: the dragon picked (2014, Fizban's), else the damage type of the species' resistance pick
+ * (2024). Breath Weapon then deals only that type; in 2014 rules the dragon also sets the save and the shape (with only
+ * a damage type: Constitution for cold and poison, acid and lightning a line, cold and poison a cone, fire either).
+ * Draconic Ancestry is named for it. Rebuilt each time from the book's own item, so a retrained pick takes effect.
+ */
+export async function syncAncestry(actor) {
+  const race = actor.items.find(i => i.type === "race");
+  if ( !race ) return;
+  const fromRace = i => String(i.flags?.dnd5e?.advancementOrigin ?? "").startsWith(`${race.id}.`);
+  const porterId = i => String(i.flags?.["content-porter"]?.id ?? i.flags?.["content-porter"]?.entry?.id ?? "");
+  const granted = actor.items.filter(i => i.type === "feat" && fromRace(i));
+  // The dragon, from the ancestry feature's answer ("Draconic Ancestry (Red)").
+  const dragon = granted.filter(i => i.flags?.["content-porter"]?.entry?.openChoice)
+    .map(i => dragonNamed(i.name.match(/\(([^)]*)\)$/)?.[1])).find(Boolean) ?? null;
+  const picked = dragon ? [dragon.type] : Object.values(race.advancement?.byId ?? {}).filter(a => a.constructor.typeName === "Trait")
+    .flatMap(a => [...(a.value?.chosen ?? [])]).filter(k => String(k).startsWith("dr:")).map(k => k.slice(3));
+  if ( !picked.length ) return;
+  for ( const item of granted ) {
+    const pid = porterId(item);
+    if ( pid.endsWith("draconic-ancestry") && !item.flags?.["content-porter"]?.entry?.openChoice ) {
+      const label = CONFIG.DND5E.damageTypes[picked[0]]?.label ?? picked[0];
+      const name = `${item.name.replace(/ \([^)]*\)$/, "")} (${label})`;
+      if ( name !== item.name ) await item.update({ name });
+      continue;
+    }
+    if ( !pid.endsWith("breath-weapon") ) continue;
+    const src = await fromUuid(item._stats?.compendiumSource ?? item.flags?.dnd5e?.sourceId ?? "").catch(() => null);
+    const book = (src ?? item).toObject().system.activities ?? {};
+    const want = {};
+    for ( const [id, act] of Object.entries(book) ) {
+      const parts = act.damage?.parts ?? [];
+      const type = picked.find(t => parts.some(p => (p.types ?? []).includes(t)));
+      if ( !type ) { want[id] = act; continue; }
+      const saves = act.save?.ability ?? [];
+      const rules2014 = saves.includes("dex") && saves.includes("con");
+      if ( rules2014 ) {
+        const shape = act.target?.template?.type;
+        const shapes = dragon?.shape ? [dragon.shape]
+          : { acid: ["line"], lightning: ["line"], cold: ["cone"], poison: ["cone"], fire: ["line", "cone"] }[type];
+        if ( shapes && shape && !shapes.includes(shape) ) continue;
+        act.save.ability = [dragon?.save ?? (["cold", "poison"].includes(type) ? "con" : "dex")];
+        // One shape left: the button is just "Breath Weapon".
+        if ( shapes?.length === 1 ) act.name = "";
+      }
+      for ( const p of parts ) p.types = [type];
+      want[id] = act;
+    }
+    const remove = item.system.activities.filter(a => !(a.id in want)).map(a => a.id);
+    for ( const id of remove ) await item.deleteActivity(id);
+    await item.update({ "system.activities": want });
+  }
 }
 
 /* -------------------------------------------- */

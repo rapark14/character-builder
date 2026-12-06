@@ -870,7 +870,8 @@ export class CharacterBuilder extends ApplicationV2 {
     const entries = tl.filter(e => e.tab === "class" && e.level === level && (!ident || !e.classIdentifier || e.classIdentifier === ident));
     const hp = info.find(i => i.kind === "hp" && i.level === level && (!ident || i.classIdentifier === ident));
     const parts = [];
-    if ( hp && !this.#planMode && (level > 1 || this.tab === "levelup") && ["roll", "rollhalf"].includes(this.draft.hp.method) && hp.value !== "max" ) {
+    // Every level but the first class's 1st (which is the maximum) rolls: a multiclass's 1st level too.
+    if ( hp && !this.#planMode && ["roll", "rollhalf"].includes(this.draft.hp.method) && hp.value !== "max" ) {
       const k = `${hp.classIdentifier}-${level}`;
       const rolled = this.draft.hp.rolls?.[k];
       parts.push(`<div class="cb-inline-row"><span><i class="fa-solid fa-heart"></i> Hit points (d${hp.die})</span>

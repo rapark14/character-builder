@@ -9,6 +9,7 @@ import { MODULE_ID, ABILITIES, setting } from "./util.mjs";
 import { contentIndex } from "./content.mjs";
 import { snapshot, log } from "./levelup.mjs";
 import { LANG_KEY, standardLanguages } from "./languages.mjs";
+import { DRAGONS } from "./engine.mjs";
 
 const ORIGIN_TYPES = ["class", "subclass", "race", "background"];
 
@@ -197,7 +198,9 @@ export async function convertCharacter(actor, { quiet = false } = {}) {
   if ( !actor.isOwner ) return { ok: false, notes: ["You don't own this character."] };
   const notes = [];
   const classes = actor.items.filter(i => i.type === "class");
-  const original = actor.system.details.originalClass;
+  // The class taken first (maximum hit points at its 1st level): the sheet's record, else D&D Beyond's flag.
+  const original = (classes.some(c => c.id === actor.system.details.originalClass) && actor.system.details.originalClass)
+    || classes.find(c => c.flags?.ddbimporter?.isStartingClass)?.id;
   classes.sort((a, b) => (b.id === original) - (a.id === original));
   const rules = classes[0]?.system?.source?.rules || (setting("allowedRules") === "2014" ? "2014" : "2024");
 
@@ -242,6 +245,8 @@ export async function convertCharacter(actor, { quiet = false } = {}) {
     draft: JSON.stringify(draft), baseline, status: "applied",
     applied: { at: Date.now(), by: game.user.id, converted: true }
   } });
+  const { syncAncestry } = await import("./engine.mjs");
+  await syncAncestry(actor);
   const summary = [...classes.map(c => `${c.name} ${c.system.levels}`), race?.name, background?.name].filter(Boolean).join(", ");
   await log(actor, `Converted from the sheet to the builder (${summary}).${notes.length ? ` ${notes.join(" ")}` : ""}`);
   if ( !quiet ) {
@@ -309,6 +314,21 @@ function sheetAnswerer(sheet, notes) {
       }
       case "size":
         return c.options.some(o => o.value === sheet.system.traits.size) ? sheet.system.traits.size : undefined;
+      case "open": {
+        // A pick written into the sheet's names: "Draconic Ancestry (Red)", "Draconic Ancestry: Gold", "Red Dragonborn".
+        const named = sheet.items.filter(i => i.type !== "spell" && !["weapon", "equipment", "consumable", "loot", "container", "tool"].includes(i.type))
+          .map(i => ` ${norm(i.name.replace(/[():]/g, " "))} `);
+        let hits = c.options.filter(o => named.some(n => n.includes(` ${norm(o.label)} `)));
+        // A dragon not named anywhere: the one dragon of the sheet's resistance, if only one has it (not fire: brass, gold, red).
+        if ( !hits.length && c.options.every(o => DRAGONS[norm(o.label)]) ) {
+          const dr = sheet.system.traits?.dr?.value ?? new Set();
+          const has = t => dr instanceof Set ? dr.has(t) : Array.isArray(dr) && dr.includes(t);
+          const fits = c.options.filter(o => has(DRAGONS[norm(o.label)].type));
+          if ( fits.length === 1 ) hits = fits;
+          else if ( fits.length ) notes?.push(`${c.title}: the sheet's resistance fits ${fits.map(o => o.label).join(", ")}; pick the dragon in the builder.`);
+        }
+        return hits.length ? (c.count > 1 ? hits.slice(0, c.count).map(o => o.value) : hits[0].value) : undefined;
+      }
       case "subclass": {
         const sub = sheet.items.find(i => i.type === "subclass" && (!c.classIdentifier || !i.system.classIdentifier || i.system.classIdentifier === c.classIdentifier));
         if ( !sub ) return undefined;
@@ -370,6 +390,8 @@ function sheetAnswerer(sheet, notes) {
   };
 }
 
+const RESIST = ["dr", "di", "dv", "ci"];
+
 /** The sheet with every proficiency and language cleared: what the books give back comes from the rebuild. */
 function bareBaseline(actor) {
   const sys = actor.toObject().system;
@@ -379,6 +401,8 @@ function bareBaseline(actor) {
   if ( t.languages ) t.languages.value = [];
   if ( t.armorProf ) t.armorProf.value = [];
   if ( t.weaponProf ) { t.weaponProf.value = []; if ( t.weaponProf.mastery ) t.weaponProf.mastery.value = []; }
+  // Resistances and immunities too: dnd5e doesn't offer one the character already has (a dragonborn's resistance pick).
+  for ( const k of RESIST ) if ( t[k] ) t[k].value = [];
   sys.tools = {};
   // The rebuilt class is the original one (3 skills and its saves, not a multiclass's 1 skill).
   if ( sys.details ) { sys.details.originalClass = ""; sys.details.race = null; sys.details.background = null; }
@@ -398,7 +422,7 @@ function keepExtras(baseline, sheet, built) {
   for ( const [k, tool] of Object.entries(S.tools ?? {}) ) {
     if ( (tool.value ?? 0) > (B.tools?.[k]?.value ?? 0) ) { baseline.tools[k] = foundry.utils.deepClone(sheet.toObject().system.tools[k]); kept.push(k); }
   }
-  for ( const path of ["languages", "armorProf", "weaponProf"] ) {
+  for ( const path of ["languages", "armorProf", "weaponProf", ...RESIST] ) {
     const have = new Set(B.traits?.[path]?.value ?? []);
     for ( const v of S.traits?.[path]?.value ?? [] ) {
       if ( have.has(v) ) continue;
@@ -472,18 +496,38 @@ async function rebuildFromSheet(actor, { rules, classes, quiet }) {
     r = await app.refreshPreview();
   }
 
-  // HP: the sheet's rolls where it has them.
-  if ( r.actor.system.attributes.hp.max !== sheet.system.attributes.hp.max ) {
-    const rolls = {};
-    for ( const cls of classes ) {
-      const hp = Object.values(cls.advancement?.byId ?? {}).find(a => a.constructor.typeName === "HitPoints")?.value ?? {};
-      for ( const [lvl, v] of Object.entries(hp) ) if ( Number(lvl) > 1 && Number.isFinite(Number(v)) ) rolls[`${cls.system.identifier}-${lvl}`] = Number(v);
+  // HP: the sheet's maximum. D&D Beyond records one total, split evenly over the levels, not each roll, so the rolls
+  // are worked out: every level but the first class's 1st takes one (a multiclass's 1st level included), starting
+  // from the average and moved a point at a time, within the die, until the rebuilt maximum is the sheet's.
+  const wantHp = sheet.system.attributes.hp.max;
+  if ( r.actor.system.attributes.hp.max !== wantHp ) {
+    const built = r.actor;
+    const original = built.system.details.originalClass;
+    const slots = [];
+    for ( const cls of built.items.filter(i => i.type === "class") ) {
+      const die = Number(String(cls.system.hd?.denomination ?? "d8").replace("d", "")) || 8;
+      for ( let lvl = 1; lvl <= cls.system.levels; lvl++ ) {
+        if ( lvl === 1 && cls.id === original ) continue;
+        slots.push({ key: `${cls.system.identifier}-${lvl}`, die, v: Math.floor(die / 2) + 1 });
+      }
     }
-    if ( Object.keys(rolls).length ) {
-      app.draft.hp = { method: "roll", rolls };
-      r = await app.refreshPreview();
-      if ( r.actor.system.attributes.hp.max !== sheet.system.attributes.hp.max ) app.draft.hp = { method: "avg" };
+    const method = app.draft.hp?.method ?? "avg";
+    app.draft.hp = { method: "avg" };
+    r = await app.refreshPreview();
+    let delta = wantHp - r.actor.system.attributes.hp.max;
+    for ( let moved = true; delta && moved; ) {
+      moved = false;
+      for ( const s of slots ) {
+        if ( !delta ) break;
+        const step = Math.sign(delta);
+        if ( s.v + step < 1 || s.v + step > s.die ) continue;
+        s.v += step; delta -= step; moved = true;
+      }
     }
+    app.draft.hp = { method, fixed: Object.fromEntries(slots.map(s => [s.key, s.v])) };
+    r = await app.refreshPreview();
+    if ( r.actor.system.attributes.hp.max !== wantHp )
+      notes.push(`HP: the sheet's maximum (${wantHp}) can't be reached with the hit dice; the rebuild has ${r.actor.system.attributes.hp.max}.`);
   }
 
   // Spells the classes chose (not the ones a feature grants).
