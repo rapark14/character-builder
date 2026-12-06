@@ -161,6 +161,7 @@ function originLanguages(actor, rules) {
 function baselineOf(actor, base, langs) {
   const sys = actor.toObject().system;
   for ( const a of ABILITIES ) if ( sys.abilities?.[a] ) sys.abilities[a].value = base[a];
+  clearSenses(sys, { only0: true });
   const Trait = dnd5e.documents.Trait;
   const strip = new Set([...grantedTraits(actor), ...(langs ?? []), ...(langs ? ["languages:common"] : [])]);
   for ( const key of strip ) {
@@ -240,6 +241,9 @@ export async function convertCharacter(actor, { quiet = false } = {}) {
   };
 
   const baseline = baselineOf(actor, base, langs);
+  // The species' senses reach the sheet now too, not only at the next rebuild.
+  const zeroSenses = Object.entries(actor._source.system.attributes?.senses?.ranges ?? {}).filter(([, v]) => v === 0);
+  if ( zeroSenses.length ) await actor.update(Object.fromEntries(zeroSenses.map(([k]) => [`system.attributes.senses.ranges.${k}`, null])));
 
   await actor.update({ [`flags.${MODULE_ID}`]: {
     draft: JSON.stringify(draft), baseline, status: "applied",
@@ -392,6 +396,16 @@ function sheetAnswerer(sheet, notes) {
 
 const RESIST = ["dr", "di", "dv", "ci"];
 
+/**
+ * Empty the character's own sense ranges (`only0`: just the zeros). dnd5e fills an empty one from the species
+ * (a dragonborn's 60 ft darkvision) but never one that is set, and D&D Beyond writes 0 for "none".
+ */
+function clearSenses(sys, { only0 = false } = {}) {
+  const ranges = sys.attributes?.senses?.ranges;
+  if ( !ranges ) return;
+  for ( const k of Object.keys(ranges) ) if ( !only0 || !ranges[k] ) ranges[k] = null;
+}
+
 /** The sheet with every proficiency and language cleared: what the books give back comes from the rebuild. */
 function bareBaseline(actor) {
   const sys = actor.toObject().system;
@@ -403,6 +417,8 @@ function bareBaseline(actor) {
   if ( t.weaponProf ) { t.weaponProf.value = []; if ( t.weaponProf.mastery ) t.weaponProf.mastery.value = []; }
   // Resistances and immunities too: dnd5e doesn't offer one the character already has (a dragonborn's resistance pick).
   for ( const k of RESIST ) if ( t[k] ) t[k].value = [];
+  // Senses too: dnd5e gives the species' darkvision only to a character with none set, and D&D Beyond sets 0.
+  clearSenses(sys);
   sys.tools = {};
   // The rebuilt class is the original one (3 skills and its saves, not a multiclass's 1 skill).
   if ( sys.details ) { sys.details.originalClass = ""; sys.details.race = null; sys.details.background = null; }
@@ -421,6 +437,13 @@ function keepExtras(baseline, sheet, built) {
   }
   for ( const [k, tool] of Object.entries(S.tools ?? {}) ) {
     if ( (tool.value ?? 0) > (B.tools?.[k]?.value ?? 0) ) { baseline.tools[k] = foundry.utils.deepClone(sheet.toObject().system.tools[k]); kept.push(k); }
+  }
+  // A sense longer than the rebuild gives (a feat's or a gift's darkvision): the sheet's range stays.
+  for ( const [k, v] of Object.entries(S.attributes?.senses?.ranges ?? {}) ) {
+    if ( (v ?? 0) > (B.attributes?.senses?.ranges?.[k] ?? 0) && baseline.attributes?.senses?.ranges ) {
+      baseline.attributes.senses.ranges[k] = v;
+      kept.push(`${CONFIG.DND5E.senses[k]?.label ?? k} ${v} ft`);
+    }
   }
   for ( const path of ["languages", "armorProf", "weaponProf", ...RESIST] ) {
     const have = new Set(B.traits?.[path]?.value ?? []);
@@ -487,6 +510,16 @@ async function rebuildFromSheet(actor, { rules, classes, quiet }) {
   let r = await app.answerFromSheet(draft, sheetAnswerer(sheet, notes));
   if ( !r.actor ) throw new Error(r.errors.join("; ") || "The rebuild failed.");
 
+  // The sheet's own copies of feats the rebuild gives (Tough taken on D&D Beyond and the Farmer background's Tough)
+  // go before scores and hit points are worked out: while both are on, Tough's +2 a level counts twice.
+  const own = i => i.type === "feat" && !isManaged(i) && !i.flags?.[MODULE_ID]?.managed;
+  const rebuilt = new Set(r.actor.items.filter(i => i.type === "feat" && !own(i)).map(i => norm(i.name)));
+  const twice = actor.items.filter(i => own(i) && rebuilt.has(norm(i.name))).map(i => i.id);
+  if ( twice.length ) {
+    await actor.deleteEmbeddedDocuments("Item", twice);
+    r = await app.refreshPreview();
+  }
+
   // Base scores: the sheet's scores less every increase the rebuild applies (twice, for increases capped at 20).
   for ( let n = 0; n < 3; n++ ) {
     const got = Object.fromEntries(ABILITIES.map(a => [a, r.actor.system.abilities[a].value]));
@@ -503,16 +536,21 @@ async function rebuildFromSheet(actor, { rules, classes, quiet }) {
   if ( r.actor.system.attributes.hp.max !== wantHp ) {
     const built = r.actor;
     const original = built.system.details.originalClass;
+    // The sheet's own value for a level where it has one (a sheet made by hand records each roll), else the average.
+    const sheetRoll = (ident, lvl) => Number(Object.values(sheet.items.find(i => i.type === "class" && i.system.identifier === ident)
+      ?.advancement?.byId ?? {}).find(a => a.constructor.typeName === "HitPoints")?.value?.[lvl]);
     const slots = [];
     for ( const cls of built.items.filter(i => i.type === "class") ) {
       const die = Number(String(cls.system.hd?.denomination ?? "d8").replace("d", "")) || 8;
       for ( let lvl = 1; lvl <= cls.system.levels; lvl++ ) {
         if ( lvl === 1 && cls.id === original ) continue;
-        slots.push({ key: `${cls.system.identifier}-${lvl}`, die, v: Math.floor(die / 2) + 1 });
+        const own = sheetRoll(cls.system.identifier, lvl);
+        slots.push({ key: `${cls.system.identifier}-${lvl}`, die, v: own >= 1 && own <= die ? own : Math.floor(die / 2) + 1 });
       }
     }
     const method = app.draft.hp?.method ?? "avg";
-    app.draft.hp = { method: "avg" };
+    const fixed = () => Object.fromEntries(slots.map(s => [s.key, s.v]));
+    app.draft.hp = { method, fixed: fixed() };
     r = await app.refreshPreview();
     let delta = wantHp - r.actor.system.attributes.hp.max;
     for ( let moved = true; delta && moved; ) {
@@ -524,7 +562,7 @@ async function rebuildFromSheet(actor, { rules, classes, quiet }) {
         s.v += step; delta -= step; moved = true;
       }
     }
-    app.draft.hp = { method, fixed: Object.fromEntries(slots.map(s => [s.key, s.v])) };
+    app.draft.hp = { method, fixed: fixed() };
     r = await app.refreshPreview();
     if ( r.actor.system.attributes.hp.max !== wantHp )
       notes.push(`HP: the sheet's maximum (${wantHp}) can't be reached with the hit dice; the rebuild has ${r.actor.system.attributes.hp.max}.`);
