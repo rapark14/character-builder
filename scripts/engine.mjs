@@ -525,6 +525,8 @@ export async function preview(actor, draft, ctxExtra) {
   return { actor: current, choices: [...ctx.choices.values()], info: ctx.info, timeline: ctx.timeline, errors: ctx.errors };
 }
 
+const INVENTORY = new Set(["weapon", "equipment", "consumable", "tool", "loot", "container", "backpack"]);
+
 export function isManaged(item) {
   return MANAGED_TYPES.has(item.type) || !!item.flags?.[MODULE_ID]?.managed || !!item.flags?.dnd5e?.advancementOrigin;
 }
@@ -533,14 +535,18 @@ export function isManaged(item) {
  * Apply the draft to the real actor: remove what the builder added before, restore the baseline,
  * then run each step through dnd5e for real.
  */
-export async function apply(actor, draft, ctxExtra) {
+export async function apply(actor, draft, ctxExtra, { keepInventory = false } = {}) {
   const ctx = { ...ctxExtra, choices: new Map(), info: [], timeline: [], errors: [] };
   const baseline = actor.getFlag(MODULE_ID, "baseline");
-  const toDelete = actor.items.filter(i => isManaged(i)).map(i => i.id);
+  // A character in play keeps what it carries (starting gear included) and its coin; features are rebuilt.
+  const carried = i => keepInventory && INVENTORY.has(i.type) && !i.flags?.dnd5e?.advancementOrigin;
+  const coin = keepInventory ? foundry.utils.deepClone(actor._source.system.currency ?? {}) : null;
+  const toDelete = actor.items.filter(i => isManaged(i) && !carried(i)).map(i => i.id);
   if ( toDelete.length ) await actor.deleteEmbeddedDocuments("Item", toDelete, { isAdvancement: true });
   const reset = { ...baseUpdates(draft) };
   if ( baseline ) await actor.update({ system: baseline }, { recursive: false, diff: false });
   if ( Object.keys(reset).length ) await actor.update(reset);
+  if ( coin ) await actor.update({ "system.currency": coin });
   await actor.update({ "system.details.originalClass": "" });
 
   for ( const step of plan(draft) ) {
@@ -610,6 +616,9 @@ export async function writeOpenChoices(actor, draft) {
     if ( !list.length ) continue;
     const base = item.name.replace(/ \([^)]*\)$/, "");
     const desc = String(item.system.description?.value ?? "").replace(/^<p class="cb-choice-note">.*?<\/p>/, "");
+    const name = `${base} (${list.join(", ")})`;
+    const note = `<p class="cb-choice-note"><strong>Chosen:</strong> ${foundry.utils.escapeHTML(list.join(", "))}</p>`;
+    if ( item.name === name && String(item.system.description?.value ?? "").startsWith(note) ) continue;
     updates.push({ _id: item.id, name: `${base} (${list.join(", ")})`,
       "system.description.value": `<p class="cb-choice-note"><strong>Chosen:</strong> ${foundry.utils.escapeHTML(list.join(", "))}</p>${desc}` });
   }

@@ -13,9 +13,9 @@ import { multiclassBlock, prereqFor, canLevel, snapshot, restore, log, levelCard
 import { broadcast, liveState, statusOf, STATUS_LABEL, playersOf, SOCKET } from "./live.mjs";
 import { sources as equipSources, resolve as resolveEquip, categoryOptions, equipmentData } from "./equipment.mjs";
 import { summarize, column } from "./overview.mjs";
-import { originLanguageChoice, addOriginLanguages, LANG_KEY } from "./languages.mjs";
+import { originLanguageChoice, addOriginLanguages, originLanguageKeys, LANG_KEY } from "./languages.mjs";
 import { Walkthrough } from "./walkthrough.mjs";
-import { convertCharacter, needsConversion } from "./convert.mjs";
+import { convertCharacter, needsConversion, choicesFromItems, baseScores } from "./convert.mjs";
 import { builderQuestions, answerFor } from "./questions.mjs";
 import * as R from "./randomize.mjs";
 import { readPlans, writePlans, newPlan, draftLevel, plannedLevels, planLadder, planDraft, syncPlan, plannedValues, plannedSpellsAt, plannedSpellsBefore } from "./plans.mjs";
@@ -2319,7 +2319,7 @@ export class CharacterBuilder extends ApplicationV2 {
       <button type="button" class="cb-link" data-act="tab" data-tab="${tab}">${label}</button></li>`).join("");
     const openList = open.map(c => `<li class="todo"><i class="fa-solid fa-circle-exclamation"></i><button type="button" class="cb-link" data-act="tab" data-tab="${c.tab}">${esc(c.itemName)}: ${esc(c.title)}${c.level ? ` (level ${c.level})` : ""}</button></li>`).join("");
     const ready = checks.every(c => c[2]) && !open.length && !(this.result?.errors ?? []).length;
-    const rebuild = this.isApplied ? `<p class="cb-warn"><i class="fa-solid fa-triangle-exclamation"></i> This character is already in play. Applying again rebuilds it from this draft: starting equipment, gold and full HP are reset and anything gained in play is removed. To add a level, use the <button type="button" class="cb-link" data-act="tab" data-tab="levelup">Level Up</button> tab instead.</p>` : "";
+    const rebuild = this.isApplied ? `<p class="cb-warn"><i class="fa-solid fa-circle-info"></i> This character is already in play. Applying again changes only what differs from the sheet (a pick, a roll, a spell); inventory, gold and HP stay. A different species, background or class rebuilds the features but still keeps the inventory. To add a level, use the <button type="button" class="cb-link" data-act="tab" data-tab="levelup">Level Up</button> tab instead.</p>` : "";
     const warn = rebuild + (this.hadContent ? `<p class="cb-warn"><i class="fa-solid fa-triangle-exclamation"></i> This character already had a class, species or background before the builder opened. Applying replaces them.</p>` : "");
     const status = statusOf(this.actor);
     const needsApproval = setting("requireApproval") && !game.user.isGM && !["approved", "applied"].includes(status);
@@ -2723,17 +2723,29 @@ export class CharacterBuilder extends ApplicationV2 {
   }
 
   async #apply() {
-    const d = this.draft;
-    if ( !(await DialogV2.confirm({ classes: ["cui-app", "cui-dialog"], window: { title: "Apply to character?" },
-      content: `<p>This writes the build to <strong>${esc(this.actor.name)}</strong>. Anything the builder added before is replaced.</p>` })) ) return;
+    // A character already in play gets only what changed, when that's all choices; a new species, background or class rebuilds.
+    let ch = null;
+    if ( this.isApplied ) {
+      try { ch = await this.#changes(); } catch(err) { console.error(err); ch = null; }
+    }
+    const li = t => `<li>${esc(t)}</li>`;
+    const content = ch
+      ? (ch.list.length
+        ? `<p>These changes go on <strong>${esc(this.actor.name)}</strong>:</p><ul>${ch.list.map(li).join("")}</ul><p>Everything else stays as it is: inventory, gold, HP and spell slots.</p>`
+        : `<p>Nothing in the build differs from <strong>${esc(this.actor.name)}</strong>'s sheet. Write the description fields again?</p>`)
+      : this.isApplied
+        ? `<p>The species, background or classes changed, so <strong>${esc(this.actor.name)}</strong> is rebuilt from this draft. Inventory and gold stay; features and builder spells are replaced.</p>`
+        : `<p>This writes the build to <strong>${esc(this.actor.name)}</strong>. Anything the builder added before is replaced.</p>`;
+    if ( !(await DialogV2.confirm({ classes: ["cui-app", "cui-dialog"], window: { title: "Apply to character?" }, content })) ) return;
     this.busy = true;
     this.#queueRender();
     try {
-      await this.applyBuild();
-      ui.notifications.info(`${this.actor.name} is ready.`);
+      if ( ch ) await this.#applyChanges(ch);
+      else await this.applyBuild();
+      ui.notifications.info(ch ? `${this.actor.name}: ${ch.list.length ? `${ch.list.length} change${ch.list.length === 1 ? "" : "s"} applied` : "up to date"}.` : `${this.actor.name} is ready.`);
     } catch(err) {
       console.error(err);
-      ui.notifications.error(`The build couldn't be applied: ${err.message}`);
+      ui.notifications.error(`The build couldn't be applied: ${err.message}${ch ? ". Your GM can restore the snapshot from the Level Up tab" : ""}`);
     }
     this.busy = false;
     clearDocCache();
@@ -2741,52 +2753,244 @@ export class CharacterBuilder extends ApplicationV2 {
   }
 
   /**
-   * Write the draft to the character: origin and classes through dnd5e, then spells and (unless `equipment` is false)
-   * starting equipment. Throws if a step fails. Conversion uses it with equipment off and no confirmation.
+   * What the draft changes on a character already in play, or null when it needs a full rebuild (another species,
+   * background, class, class level or subclass, or the preview failed). Compares the draft's preview with the sheet.
+   */
+  async #changes() {
+    const a = this.actor, d = this.draft, r = this.result;
+    if ( !r?.actor || (r.errors ?? []).length ) return null;
+    const src = i => i._stats?.compendiumSource ?? i.flags?.dnd5e?.sourceId ?? null;
+    const shape = act => JSON.stringify([
+      ...["race", "background"].map(t => { const i = act.items.find(x => x.type === t); return i ? src(i) : null; }),
+      ...act.items.filter(i => i.type === "class").map(i => `${src(i)}@${i.system.levels}`).sort(),
+      ...act.items.filter(i => i.type === "subclass").map(src).sort()
+    ]);
+    if ( shape(a) !== shape(r.actor) ) return null;
+    const list = [];
+    const retrain = this.#retrainSteps();
+    if ( retrain === null ) return null;
+    for ( const s of retrain ) list.push(`${s.name}${s.level ? ` (level ${s.level})` : ""}: ${s.titles.join(", ")}`);
+    const hp = this.#hpChanges();
+    if ( hp.length ) list.push(`Hit points: ${hp.map(h => h.name).join(", ")}`);
+    const was = a.getFlag(MODULE_ID, "appliedBase") ?? baseScores(a);
+    const abil = ABILITIES.filter(k => d.base?.[k] && Number(d.base[k]) !== Number(was[k]));
+    if ( abil.length ) list.push(`Ability scores: ${abil.map(k => `${abilityAbbr(k)} ${was[k]} → ${d.base[k]}`).join(", ")}`);
+    const langs = this.#langChanges();
+    if ( langs.add.length || langs.remove.length ) list.push(`Languages: ${[...langs.add.map(l => `+${l}`), ...langs.remove.map(l => `−${l}`)].join(", ")}`);
+    const sp = await this.#spellChanges();
+    if ( sp.add.length ) list.push(`Spells added: ${sp.add.map(x => x.name).join(", ")}`);
+    if ( sp.remove.length ) list.push(`Spells removed: ${sp.remove.map(x => x.name).join(", ")}`);
+    const open = this.#openChanges();
+    for ( const o of open ) list.push(o);
+    return { list };
+  }
+
+  /** Choices on the sheet that differ from the draft's: one entry per item and level, species first. */
+  #retrainSteps() {
+    const a = this.actor, r = this.result;
+    const canon = v => JSON.stringify(v, (k, x) => Array.isArray(x) ? [...x].map(String).sort()
+      : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).filter(([, y]) => y !== null && y !== undefined && y !== 0).sort(([p], [q]) => p.localeCompare(q))) : x);
+    const want = choicesFromItems(r.actor), have = choicesFromItems(a);
+    const src = i => i._stats?.compendiumSource ?? i.flags?.dnd5e?.sourceId ?? null;
+    const ORDER = ["race", "background", "class", "subclass", "feat"];
+    const steps = new Map();
+    // A choice still open in the builder (fewer picks than allowed) waits until the player finishes it.
+    const unfinished = new Set((r.choices ?? []).filter(c => this.#remaining(c) > 0).map(c => c.key));
+    for ( const [key, v] of Object.entries(want) ) {
+      if ( unfinished.has(key) || canon(v) === canon(have[key]) ) continue;
+      const [s, advId, lvl] = key.split("|");
+      if ( advId === "spell-ability" ) return null;
+      const item = a.items.find(i => ORDER.includes(i.type) && src(i) === s);
+      const adv = item?.advancement?.byId?.[advId];
+      if ( !adv || adv.constructor.typeName === "Subclass" ) return null;
+      const level = Number(lvl) || 0;
+      const id = `${item.id}|${level}`;
+      if ( !steps.has(id) ) steps.set(id, { itemId: item.id, name: item.name, level, order: ORDER.indexOf(item.type), titles: [] });
+      steps.get(id).titles.push(adv.title || adv.constructor.metadata?.title || adv.constructor.typeName);
+    }
+    return [...steps.values()].sort((x, y) => x.order - y.order || x.level - y.level);
+  }
+
+  /** Class hit points per level that differ from the draft's (a roll changed). */
+  #hpChanges() {
+    const out = [];
+    const src = i => i._stats?.compendiumSource ?? i.flags?.dnd5e?.sourceId ?? null;
+    for ( const item of this.actor.items.filter(i => i.type === "class") ) {
+      const twin = this.result.actor.items.find(i => i.type === "class" && src(i) === src(item));
+      for ( const adv of Object.values(item.advancement?.byId ?? {}) ) {
+        if ( adv.constructor.typeName !== "HitPoints" ) continue;
+        const want = twin?.advancement?.byId?.[adv.id]?.value ?? {};
+        const have = adv.value ?? {};
+        const lv = Object.keys(want).filter(l => Number(l) <= (item.system.levels ?? 0) && String(want[l]) !== String(have[l] ?? ""));
+        if ( lv.length ) out.push({ item, adv, value: Object.fromEntries(lv.map(l => [l, want[l]])), name: `${item.name} ${lv.join(", ")}` });
+      }
+    }
+    return out;
+  }
+
+  /** 2024 starting languages added or dropped since the last apply. */
+  #langChanges() {
+    const now = originLanguageKeys(this.draft);
+    const was = this.actor.getFlag(MODULE_ID, "appliedLangs");
+    const cur = new Set(this.actor.system.traits?.languages?.value ?? []);
+    const label = k => CONFIG.DND5E.languages?.[k]?.label ?? Object.values(CONFIG.DND5E.languages ?? {}).map(g => g.children?.[k]?.label ?? g.children?.[k]).find(Boolean) ?? k;
+    const add = now.filter(k => !cur.has(k));
+    const remove = (was ?? []).filter(k => !now.includes(k) && cur.has(k));
+    return { add, remove, label, addLabels: add.map(label) };
+  }
+
+  /** Builder spells to add (picked, not on the sheet) and to remove (on the sheet, no longer picked). */
+  async #spellChanges() {
+    const a = this.actor, d = this.draft;
+    const src = i => i._stats?.compendiumSource ?? i.flags?.dnd5e?.sourceId ?? null;
+    const sheet = a.items.filter(i => i.type === "spell");
+    const wanted = await spellItems(d, casters(a, d.rules));
+    const add = wanted.filter(sd => !sheet.some(i => i.name === sd.name || src(i) === sd._stats?.compendiumSource));
+    const ours = sheet.filter(i => i.flags?.[MODULE_ID]?.managed && !i.flags?.dnd5e?.advancementOrigin);
+    const remove = ours.filter(i => !wanted.some(sd => sd.name === i.name || sd._stats?.compendiumSource === src(i)));
+    return { add, remove };
+  }
+
+  /** Open choices (a dragon, a favored enemy) whose answer differs from the feature's name on the sheet. */
+  #openChanges() {
+    const out = [];
+    for ( const item of this.actor.items ) {
+      if ( !item.flags?.["content-porter"]?.entry?.openChoice ) continue;
+      const key = `open|${item._stats?.compendiumSource ?? item.flags?.dnd5e?.sourceId ?? item.name}`;
+      const ans = this.draft.choices?.[key];
+      const list = (Array.isArray(ans) ? ans : ans ? [ans] : []).map(x => String(x).trim()).filter(Boolean);
+      if ( !list.length ) continue;
+      const base = item.name.replace(/ \([^)]*\)$/, "");
+      if ( item.name !== `${base} (${list.join(", ")})` ) out.push(`${base}: ${list.join(", ")}`);
+    }
+    return out;
+  }
+
+  /** Put only what changed on a character already in play: dnd5e's change-a-choice per item and level, nothing rebuilt. */
+  async #applyChanges() {
+    const a = this.actor, d = this.draft;
+    await snapshot(a, "Before applying builder changes");
+    const hp0 = { value: a.system.attributes.hp.value, temp: a.system.attributes.hp.temp, max: a.system.attributes.hp.max };
+    const done = [];
+    try {
+      // One item and level at a time; a changed pick can bring its own (a feat's), so look again after each.
+      const seen = new Set();
+      for ( let i = 0; i < 30; i++ ) {
+        const steps = this.#retrainSteps();
+        if ( steps === null ) throw new Error("a choice changed that needs a full rebuild");
+        if ( !steps.length ) break;
+        const s = steps.find(x => !seen.has(`${x.itemId}|${x.level}`));
+        if ( !s ) throw new Error(`couldn't change ${steps.map(x => x.name).join(", ")}`);
+        seen.add(`${s.itemId}|${s.level}`);
+        await applyRetrain(a, d, s.itemId, s.level, this.#ctx());
+        done.push(`${s.name}${s.level ? ` ${s.level}` : ""}: ${s.titles.join(", ")}`);
+      }
+      for ( const h of this.#hpChanges() ) { await h.item.updateAdvancement(h.adv.id, { value: h.value }); done.push(`HP ${h.name}`); }
+      const was = a.getFlag(MODULE_ID, "appliedBase") ?? baseScores(a);
+      const abil = {};
+      for ( const k of ABILITIES ) {
+        if ( !d.base?.[k] || Number(d.base[k]) === Number(was[k]) ) continue;
+        abil[`system.abilities.${k}.value`] = (a._source.system.abilities?.[k]?.value ?? 10) + Number(d.base[k]) - Number(was[k]);
+        done.push(`${abilityAbbr(k)} ${was[k]} → ${d.base[k]}`);
+      }
+      if ( Object.keys(abil).length ) await a.update(abil);
+      const langs = this.#langChanges();
+      if ( langs.add.length || langs.remove.length ) {
+        const cur = new Set(a.system.traits.languages.value ?? []);
+        for ( const l of langs.remove ) cur.delete(l);
+        for ( const l of langs.add ) cur.add(l);
+        await a.update({ "system.traits.languages.value": [...cur] });
+        done.push(`languages ${[...langs.add.map(l => `+${l}`), ...langs.remove.map(l => `−${l}`)].join(" ")}`);
+      }
+      const open = this.#openChanges();
+      await writeOpenChoices(a, d);
+      done.push(...open);
+      const sp = await this.#spellChanges();
+      if ( sp.remove.length ) await a.deleteEmbeddedDocuments("Item", sp.remove.map(i => i.id));
+      if ( sp.add.length ) await a.createEmbeddedDocuments("Item", sp.add);
+      if ( sp.add.length ) done.push(`+${sp.add.map(x => x.name).join(", +")}`);
+      if ( sp.remove.length ) done.push(`−${sp.remove.map(x => x.name).join(", −")}`);
+    } finally {
+      // Damage taken stays taken (dnd5e heals as it replays a level); a higher maximum adds to current HP.
+      const max = a.system.attributes.hp.max;
+      const value = Math.clamp(hp0.value + (max - hp0.max), 0, max);
+      if ( a.system.attributes.hp.value !== value || (a.system.attributes.hp.temp ?? 0) !== (hp0.temp ?? 0) )
+        await a.update({ "system.attributes.hp.value": value, "system.attributes.hp.temp": hp0.temp ?? 0 });
+      if ( done.length ) await writeDraft(a, d);
+    }
+    await this.#writeDetails();
+    await writeDraft(a, d);
+    await this.#markApplied();
+    await log(a, done.length ? `Builder changes applied by ${game.user.name}: ${done.join("; ")}.` : `Description updated by ${game.user.name}.`);
+    this.applied = true;
+  }
+
+  /** Name, portrait, description and answers from the draft. The questions section is replaced, not added again. */
+  async #writeDetails() {
+    const d = this.draft, det = d.details ?? {};
+    const bgItem = this.actor.items.find(i => i.type === "background");
+    if ( bgItem && isCustom(bgItem) && det.backgroundName?.trim() && bgItem.name !== det.backgroundName.trim() ) await bgItem.update({ name: det.backgroundName.trim() });
+    const update = { name: det.name || this.actor.name };
+    if ( det.img ) { update.img = det.img; update["prototypeToken.texture.src"] = det.img; }
+    for ( const k of ["alignment", "gender", "age", "height", "weight", "eyes", "hair", "appearance", "trait", "ideal", "bond", "flaw"] ) {
+      if ( det[k] !== undefined ) update[`system.details.${k}`] = det[k];
+    }
+    let bio = det.backstory !== undefined ? `<p>${esc(det.backstory).replace(/\n\n+/g, "</p><p>").replace(/\n/g, "<br>")}</p>`
+      : String(this.actor.system.details.biography?.value ?? "");
+    bio = bio.replace(/<h3>Questions<\/h3>[\s\S]*$/, "");
+    const qs = builderQuestions();
+    const answers = det.answers ?? {};
+    if ( qs.some(q => String(answerFor(answers, q)).trim()) ) {
+      bio += `<h3>Questions</h3>${qs.map(q => {
+        const ans = String(answerFor(answers, q)).trim();
+        return ans ? `<p><strong>${esc(q.text)}</strong><br>${esc(ans).split("\n").join("<br>")}</p>` : "";
+      }).join("")}`;
+    }
+    if ( bio !== (this.actor.system.details.biography?.value ?? "") ) update["system.details.biography.value"] = bio;
+    await this.actor.update(update);
+  }
+
+  /** Mark the character applied, with what the next apply compares against. */
+  async #markApplied() {
+    await this.actor.update({ [`flags.${MODULE_ID}`]: {
+      applied: { ...(this.actor.getFlag(MODULE_ID, "applied") ?? {}), at: Date.now(), by: game.user.id }, status: "applied",
+      appliedBase: { ...(this.draft.base ?? {}) }, appliedLangs: originLanguageKeys(this.draft)
+    } });
+  }
+
+  /**
+   * Write the whole draft to the character: origin and classes through dnd5e, then spells and (unless `equipment` is
+   * false) starting equipment. Throws if a step fails. Conversion uses it with equipment off and no confirmation.
+   * On a character already in play the inventory and gold stay, starting equipment isn't given again, and damage stays.
    */
   async applyBuild({ equipment = true } = {}) {
     const d = this.draft;
-    {
-      await writeDraft(this.actor, d);
-      await apply(this.actor, d, this.#ctx());
-      await addOriginLanguages(this.actor, d);
-      await writeOpenChoices(this.actor, d);
-      // A custom background carries the name the player gave it.
-      const bgItem = this.actor.items.find(i => i.type === "background");
-      if ( bgItem && isCustom(bgItem) && d.details.backgroundName?.trim() ) await bgItem.update({ name: d.details.backgroundName.trim() });
-      // Spells and starting equipment go on after the class and origin are in place.
-      // Spells a feature already put on the sheet (a Savant's picks, a lineage cantrip) aren't added twice.
-      const have = new Set(this.actor.items.filter(i => i.type === "spell").map(i => i.name));
-      const spellData = (await spellItems(d, casters(this.actor, d.rules))).filter(sd => !have.has(sd.name));
-      const equip = equipment ? await equipmentData(this.equip ?? [], d) : { items: [], currency: {} };
-      const add = [...spellData, ...equip.items];
-      if ( add.length ) await this.actor.createEmbeddedDocuments("Item", add);
-      const cur = this.actor.system.currency ?? {};
-      const coin = {};
-      for ( const [k, v] of Object.entries(equip.currency) ) coin[`system.currency.${k}`] = (cur[k] ?? 0) + v;
-      if ( Object.keys(coin).length ) await this.actor.update(coin);
-      const det = d.details ?? {};
-      const update = { name: det.name || this.actor.name };
-      if ( det.img ) { update.img = det.img; update["prototypeToken.texture.src"] = det.img; }
-      for ( const k of ["alignment", "gender", "age", "height", "weight", "eyes", "hair", "appearance", "trait", "ideal", "bond", "flaw"] ) {
-        if ( det[k] !== undefined ) update[`system.details.${k}`] = det[k];
-      }
-      if ( det.backstory !== undefined ) update["system.details.biography.value"] = `<p>${esc(det.backstory).replace(/\n\n+/g, "</p><p>").replace(/\n/g, "<br>")}</p>`;
-      await this.actor.update(update);
-      await this.actor.setFlag(MODULE_ID, "applied", { at: Date.now(), by: game.user.id });
-      await this.actor.setFlag(MODULE_ID, "status", "applied");
-      const qs = builderQuestions();
-      const answers = det.answers ?? {};
-      if ( qs.some(q => String(answerFor(answers, q)).trim()) ) {
-        const qa = qs.map(q => {
-          const a = String(answerFor(answers, q)).trim();
-          return a ? `<p><strong>${esc(q.text)}</strong><br>${esc(a).split("\n").join("<br>")}</p>` : "";
-        }).join("");
-        await this.actor.update({ "system.details.biography.value": `${this.actor.system.details.biography?.value ?? ""}<h3>Questions</h3>${qa}` });
-      }
-      await log(this.actor, `Build applied by ${game.user.name}.`);
-      this.applied = true;
+    const inPlay = this.isApplied;
+    const hp0 = inPlay ? { value: this.actor.system.attributes.hp.value, max: this.actor.system.attributes.hp.max } : null;
+    if ( inPlay ) { equipment = false; await snapshot(this.actor, "Before rebuilding from the builder"); }
+    await writeDraft(this.actor, d);
+    await apply(this.actor, d, this.#ctx(), { keepInventory: inPlay });
+    await addOriginLanguages(this.actor, d);
+    await writeOpenChoices(this.actor, d);
+    // Spells and starting equipment go on after the class and origin are in place.
+    // Spells a feature already put on the sheet (a Savant's picks, a lineage cantrip) aren't added twice.
+    const have = new Set(this.actor.items.filter(i => i.type === "spell").map(i => i.name));
+    const spellData = (await spellItems(d, casters(this.actor, d.rules))).filter(sd => !have.has(sd.name));
+    const equip = equipment ? await equipmentData(this.equip ?? [], d) : { items: [], currency: {} };
+    const add = [...spellData, ...equip.items];
+    if ( add.length ) await this.actor.createEmbeddedDocuments("Item", add);
+    const cur = this.actor.system.currency ?? {};
+    const coin = {};
+    for ( const [k, v] of Object.entries(equip.currency) ) coin[`system.currency.${k}`] = (cur[k] ?? 0) + v;
+    if ( Object.keys(coin).length ) await this.actor.update(coin);
+    if ( hp0 ) {
+      const max = this.actor.system.attributes.hp.max;
+      await this.actor.update({ "system.attributes.hp.value": Math.clamp(hp0.value + (max - hp0.max), 0, max) });
     }
+    await this.#writeDetails();
+    await this.#markApplied();
+    await log(this.actor, `Build ${inPlay ? "rebuilt" : "applied"} by ${game.user.name}.`);
+    this.applied = true;
   }
 }
 
