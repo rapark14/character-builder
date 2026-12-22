@@ -176,6 +176,14 @@
 /* ---------- choices ---------- */
 .cb-choice { border-radius: var(--cb-radius); border: 1px solid var(--cb-line); background: var(--cb-panel); padding: 12px 14px; margin-bottom: 10px; border-left: 4px solid var(--cb-ok); }
 .cb-choice.todo { border-left-color: var(--cb-todo); }
+.cb-choice.skipped { border-left-color: var(--cb-line); }
+.character-builder .cb-skip { font-size: 0.8rem; color: var(--cb-dim); white-space: nowrap; flex: none; }
+.character-builder .cb-skip:hover { color: var(--cb-gold-text); }
+.cb-skip-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.cb-skipped-note { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cb-skipped-note .cb-hint { margin: 0; }
+.cb-skipped-note .cb-btn { width: auto; flex: none; }
+.cb-checklist li.skipped i { color: var(--cb-dim); }
 .cb-choice-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .cb-choice-head strong { font-size: 1.02em; color: var(--cb-text); }
 .cb-from { color: var(--cb-dim); font-size: 0.8em; flex: 1; }

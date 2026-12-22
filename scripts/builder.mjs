@@ -62,7 +62,7 @@ export function writeDraft(actor, draft) {
 export function emptyDraft(actor) {
   return {
     v: 1, rules: setting("allowedRules") === "2014" ? "2014" : "2024",
-    species: null, background: null, classes: [], choices: {},
+    species: null, background: null, classes: [], choices: {}, skipped: [],
     abilities: { method: firstAllowedMethod() }, base: {}, hp: { method: setting("hpMethod") === "choice" ? "avg" : (setting("hpMethod") ?? "avg") },
     details: { name: actor?.name ?? "", img: actor?.img ?? "" }
   };
@@ -191,7 +191,7 @@ export class CharacterBuilder extends ApplicationV2 {
           const e = R.randomOf(this.lists[tab === "species" ? "species" : "backgrounds"] ?? []);
           if ( e ) { d[tab] = e.uuid; said.push(`Picked ${e.name}`); }
         }
-        if ( reroll ) for ( const c of this.#tabChoices(tab) ) delete d.choices[c.key];
+        if ( reroll ) for ( const c of this.#tabChoices(tab) ) { delete d.choices[c.key]; this.#setSkipped(c.key, false); }
         // Choices, in rounds: what one answer opens is answered next time round.
         let filled = 0;
         for ( let pass = 0; pass < 8; pass++ ) {
@@ -199,7 +199,7 @@ export class CharacterBuilder extends ApplicationV2 {
           let changed = false;
           for ( const c of this.#tabChoices(tab) ) {
             if ( !R.canFill(c) || keys.has(c.key) ) continue;
-            if ( !reroll && this.#remaining(c) === 0 ) continue;
+            if ( !reroll && this.#todo(c) === 0 ) continue;
             if ( R.fillChoice(d.choices, c, { reroll }) ) { changed = true; filled++; }
             keys.add(c.key);
           }
@@ -212,7 +212,7 @@ export class CharacterBuilder extends ApplicationV2 {
           const n = this.#randomSpells(tab, reroll);
           if ( n ) said.push(`picked ${n} spell${n === 1 ? "" : "s"}`);
         }
-        const manual = this.#tabChoices(tab).filter(c => !R.canFill(c) && c.kind !== "unsupported" && this.#remaining(c) > 0).length;
+        const manual = this.#tabChoices(tab).filter(c => !R.canFill(c) && c.kind !== "unsupported" && this.#todo(c) > 0).length;
         if ( manual ) said.push(`${manual} choice${manual === 1 ? "" : "s"} need${manual === 1 ? "s" : ""} writing in by hand`);
       }
     } catch(err) {
@@ -235,6 +235,8 @@ export class CharacterBuilder extends ApplicationV2 {
     const keep = tab === "levelup" ? new Set(this.actor.items.filter(i => i.type === "spell").map(i => i._stats?.compendiumSource).filter(Boolean)) : new Set();
     let n = 0;
     for ( const c of list ) {
+      if ( reroll ) this.#setSkipped(this.#spellSkipKey(c), false);
+      else if ( this.#isSkipped(this.#spellSkipKey(c)) ) continue;
       const cur = d.spells?.[c.key] ?? {};
       const next = R.randomSpells(c, cur, l => optionsFor(this.spellIdx ?? [], c, l), { reroll, skip, keep });
       for ( const kind of ["cantrips", "spells"] ) n += (next[kind] ?? []).filter(u => !(cur[kind] ?? []).includes(u)).length;
@@ -694,7 +696,37 @@ export class CharacterBuilder extends ApplicationV2 {
   /* ---------- badges ---------- */
 
   #openCount(tab) {
-    return (this.result?.choices ?? []).filter(c => c.tab === tab && this.#remaining(c) > 0).length;
+    return (this.result?.choices ?? []).filter(c => c.tab === tab && this.#todo(c) > 0).length;
+  }
+
+  /* ---------- skipped decisions ---------- */
+
+  // Saved in the draft as a list of keys, so they are still skipped when the builder is opened again: a choice's own key,
+  // "equip|class" / "equip|background", or a caster at its class level (so gaining a level asks about spells again).
+
+  #isSkipped(key) { return (this.draft.skipped ?? []).includes(key); }
+
+  #setSkipped(key, on) {
+    const rest = (this.draft.skipped ?? []).filter(k => k !== key);
+    this.draft.skipped = on ? [...rest, key] : rest;
+  }
+
+  #spellSkipKey(c) { return `spells|${c.key}|${c.level}`; }
+
+  /** Picks a choice still needs from the player: none once it's skipped. */
+  #todo(c) { return this.#isSkipped(c.key) ? 0 : this.#remaining(c); }
+
+  /** Skipping belongs to the real build: not to plans, a retrain in progress or a GM watching. */
+  get #canSkip() { return !this.watch && !this.#planMode && !this.rt; }
+
+  #skipButton(key) {
+    return this.#canSkip ? `<button type="button" class="cb-link cb-skip" data-act="skip" data-key="${esc(key)}" data-tooltip="Leave this undecided. You can come back to it any time."><i class="fa-solid fa-forward"></i> Skip this decision</button>` : "";
+  }
+
+  /** What a skipped decision shows instead of its options. */
+  #skippedNote(key, text) {
+    return `<div class="cb-skipped-note"><span class="cb-hint">${text}</span>
+      ${this.#canSkip ? `<button type="button" class="cui-btn cb-btn cb-mini-btn" data-act="unskip" data-key="${esc(key)}"><i class="fa-solid fa-rotate-left"></i> Decide now</button>` : ""}</div>`;
   }
 
   #remaining(c) {
@@ -730,7 +762,7 @@ export class CharacterBuilder extends ApplicationV2 {
       ${hpAllowed !== "choice" && hpAllowed !== k ? "disabled" : ""}>${label}</button>`).join("");
     return `<section class="cb-section">
       <h3>Welcome</h3>
-      <p class="cb-lead">Build your character one tab at a time. Red badges show what still needs a choice. Everything saves as you go, and nothing touches your character sheet until you press <strong>Apply</strong> on the Finish tab.</p>
+      <p class="cb-lead">Build your character one tab at a time. Red badges show what still needs a choice; <strong>Skip this decision</strong> leaves one for later (or for good). Everything saves as you go, and nothing touches your character sheet until you press <strong>Apply</strong> on the Finish tab.</p>
     </section>
     <section class="cb-section">
       <h3>Rule set</h3>
@@ -878,7 +910,7 @@ export class CharacterBuilder extends ApplicationV2 {
         ${rolled ? `<strong>${rolled}</strong>` : `<button type="button" class="cui-btn cb-btn" data-act="roll-hp" data-key="${k}" data-die="${hp.die}"><i class="fa-solid fa-dice"></i> Roll</button>`}</div>`);
     }
     for ( const e of entries ) parts.push(await this.#entry(e));
-    const open = entries.filter(e => e.kind !== "grant" && this.#remaining(e) > 0).length;
+    const open = entries.filter(e => e.kind !== "grant" && (this.#planMode ? this.#remaining(e) : this.#todo(e)) > 0).length;
     return `<section class="cb-section cb-level-block">
       <h3><span class="cb-level-num">${charLevel ?? level}</span> ${charLevel ? `<span class="cb-dimtext">Level ${charLevel}</span> ` : ""}${className ? `${esc(className)} ` : ""}${charLevel ? level : `Level ${level}`}${open ? `<b class="cb-badge">${open}</b>` : ""}</h3>
       ${parts.join("") || `<p class="cb-hint">Nothing new at this level.</p>`}
@@ -1222,7 +1254,7 @@ export class CharacterBuilder extends ApplicationV2 {
   #luOpen() {
     const r = this.lu?.result;
     if ( !r ) return 0;
-    const choices = r.choices.filter(c => this.#remaining(c) > 0).length;
+    const choices = r.choices.filter(c => this.#todo(c) > 0).length;
     const spells = (this.lu.casters ?? []).reduce((n, c) => n + this.#spellsOpen(c), 0);
     return choices + spells;
   }
@@ -1621,7 +1653,7 @@ export class CharacterBuilder extends ApplicationV2 {
       }
       next[kind] = have;
     }
-    if ( changed ) d.spells = { ...(d.spells ?? {}), [c.key]: next };
+    if ( changed ) { d.spells = { ...(d.spells ?? {}), [c.key]: next }; this.#setSkipped(this.#spellSkipKey(c), false); }
     return changed;
   }
 
@@ -1632,6 +1664,7 @@ export class CharacterBuilder extends ApplicationV2 {
     for ( const { key, value } of this.#planPicksFor(r) ) {
       if ( JSON.stringify(this.draft.choices[key] ?? null) === JSON.stringify(value) ) continue;
       this.draft.choices[key] = foundry.utils.deepClone(value);
+      this.#setSkipped(key, false);
       changed = true;
     }
     for ( const c of this.lu?.casters ?? [] ) changed = this.#fillSpellsFromPlan(c) || changed;
@@ -1799,6 +1832,9 @@ export class CharacterBuilder extends ApplicationV2 {
 
   async #choice(c) {
     const left = this.#remaining(c);
+    if ( left && !this.#planMode && !this.rt && this.#isSkipped(c.key) ) return `<div class="cb-choice skipped">
+      <div class="cb-choice-head"><strong>${esc(c.title)}</strong><span class="cb-from">${esc(c.itemName)}</span><span class="cb-status warn">Skipped</span></div>
+      ${this.#skippedNote(c.key, "You skipped this decision.")}</div>`;
     const planned = this.#planned(c);
     const status = c.kind === "unsupported" ? `<span class="cb-status warn">Not supported yet</span>`
       : left ? `<span class="cb-status todo">Choose ${left}</span>` : `<span class="cb-status done"><i class="fa-solid fa-check"></i></span>`;
@@ -1812,7 +1848,7 @@ export class CharacterBuilder extends ApplicationV2 {
     else if ( c.kind === "open" ) body = await this.#openChoice(c);
     else body = `<p class="cb-hint">This step (${esc(c.type)}) can't be chosen in the builder yet. It will be skipped.</p>`;
     return `<div class="cb-choice ${left ? "todo" : "done"}">
-      <div class="cb-choice-head"><strong>${esc(c.title)}</strong><span class="cb-from">${esc(c.itemName)}</span>${this.randomized?.keys?.has(c.key) ? `<span class="cb-rand-tag"><i class="fa-solid fa-dice"></i> Random</span>` : ""}${status}</div>
+      <div class="cb-choice-head"><strong>${esc(c.title)}</strong><span class="cb-from">${esc(c.itemName)}</span>${this.randomized?.keys?.has(c.key) ? `<span class="cb-rand-tag"><i class="fa-solid fa-dice"></i> Random</span>` : ""}${left ? this.#skipButton(c.key) : ""}${status}</div>
       ${c.hint ? `<p class="cb-hint">${esc(c.hint)}</p>` : ""}
       ${await this.#planNote(c)}
       ${body}
@@ -2055,6 +2091,7 @@ export class CharacterBuilder extends ApplicationV2 {
   /* ---------- spells ---------- */
 
   #spellsOpen(c) {
+    if ( this.#isSkipped(this.#spellSkipKey(c)) ) return 0;
     const p = this.#src.spells?.[c.key] ?? {};
     const want = (c.cantrips || 0) + (c.spellbook ?? c.spells ?? 0);
     const have = Math.min(c.cantrips || 0, p.cantrips?.length ?? 0) + Math.min(c.spellbook ?? c.spells ?? 0, p.spells?.length ?? 0);
@@ -2077,6 +2114,12 @@ export class CharacterBuilder extends ApplicationV2 {
 
   #casterBlock(c) {
     const p = this.#src.spells?.[c.key] ?? {};
+    const skipKey = this.#spellSkipKey(c);
+    if ( this.#isSkipped(skipKey) ) {
+      const n = (p.cantrips?.length ?? 0) + (p.spells?.length ?? 0);
+      return `<section class="cb-section cb-skipped"><h3>${esc(c.name)} spells <span class="cb-status warn">Skipped</span></h3>
+        ${this.#skippedNote(skipKey, `You skipped choosing these spells.${n ? ` The ${n} already picked ${n > 1 ? "are" : "is"} kept.` : ""}`)}</section>`;
+    }
     // At level up, the active plan's spells for this caster stand out (and sort first).
     const planSp = this.#luPlannedSpells(c);
     const plannedSet = new Set([...planSp.now, ...planSp.earlier.map(x => x.uuid)]);
@@ -2131,7 +2174,7 @@ export class CharacterBuilder extends ApplicationV2 {
       <p class="cb-hint">Spellcasting ability: ${abilityLabel(c.ability)}. ${c.maxLevel ? `You can learn spells up to level ${c.maxLevel}.` : "No spell slots yet."} ${isBook ? "Your spellbook gains 2 spells each level. You prepare some of them each day, after a long rest." : ""}</p>
       ${c.secrets ? `<p class="cb-hint"><i class="fa-solid fa-wand-sparkles"></i> Magical Secrets gives ${c.secrets} more spells known from any class's list; choose them on the Class tab. They count toward your ${c.spells + c.secrets} spells known.</p>` : ""}
       ${swapRule(c) ? `<p class="cb-hint"><i class="fa-solid fa-arrow-right-arrow-left"></i> ${esc(swapRule(c).text)}</p>` : ""}
-      <div class="cb-inline-row">${counters}</div>
+      <div class="cb-inline-row">${counters}${this.#spellsOpen(c) ? this.#skipButton(skipKey) : ""}</div>
       ${this.grantedNote?.[c.key]?.length ? `<p class="cb-warn"><i class="fa-solid fa-circle-info"></i> ${esc(this.grantedNote[c.key].join(", "))} ${this.grantedNote[c.key].length > 1 ? "are" : "is"} now granted by a feature, so ${this.grantedNote[c.key].length > 1 ? "they were" : "it was"} taken off your picks. Choose ${this.grantedNote[c.key].length > 1 ? "others" : "another"}.</p>` : ""}
       ${isBook ? this.#preparedBlock(c, p) : ""}
       ${this.#planSpellNote(c, p, planSp)}
@@ -2205,6 +2248,7 @@ export class CharacterBuilder extends ApplicationV2 {
   /* ---------- equipment ---------- */
 
   #equipOpen(s) {
+    if ( this.#isSkipped(`equip|${s.key}`) ) return 0;
     const pick = this.draft.equipment?.[s.key] ?? {};
     if ( pick.mode === "gold" ) return 0;
     if ( !s.entries.length ) return 0;
@@ -2218,6 +2262,10 @@ export class CharacterBuilder extends ApplicationV2 {
   }
 
   async #equipBlock(s) {
+    const skipKey = `equip|${s.key}`;
+    if ( this.#isSkipped(skipKey) ) return `<section class="cb-section cb-skipped"><h3>${esc(s.label)} <span class="cb-status warn">Skipped</span></h3>
+      ${this.#skippedNote(skipKey, this.isApplied ? "You skipped this starting equipment. This character is already in play, so add gear and gold on the character sheet."
+        : "You skipped this starting equipment. No items or gold from here are added to the character.")}</section>`;
     const pick = this.draft.equipment?.[s.key] ?? {};
     const gold = pick.mode === "gold";
     const hasItems = s.entries.length > 0;
@@ -2233,7 +2281,7 @@ export class CharacterBuilder extends ApplicationV2 {
         : `<button type="button" class="cui-btn cb-btn cb-primary" data-act="roll-wealth" data-key="${s.key}" data-formula="${esc(s.wealth.replace(/×|x/g, "*"))}"><i class="fa-solid fa-dice"></i> Roll ${esc(s.wealth)} GP</button>`;
     } else if ( hasItems ) body = await this.#equipEntries(s.key, s.entries, pick);
     else body = `<p class="cb-hint">No starting equipment listed.</p>`;
-    return `<section class="cb-section"><h3>${esc(s.label)}</h3>${modes}${body}</section>`;
+    return `<section class="cb-section"><h3 class="cb-skip-head"><span>${esc(s.label)}</span>${hasItems || s.wealth ? this.#skipButton(skipKey) : ""}</h3>${modes}${body}</section>`;
   }
 
   async #equipEntries(key, entries, pick) {
@@ -2311,10 +2359,18 @@ export class CharacterBuilder extends ApplicationV2 {
       ["background", "Background chosen", !!d.background],
       ["abilities", "Ability scores set", evaluate(d.abilities).complete],
       ["description", "Name set", !!d.details?.name],
-      ["spells", "Spells chosen", !this.#badge("spells")],
-      ["equipment", "Starting equipment chosen", !this.#badge("equipment")]
+      ["spells", (this.casters ?? []).some(c => this.#isSkipped(this.#spellSkipKey(c))) ? "Spells chosen or skipped" : "Spells chosen", !this.#badge("spells")],
+      ["equipment", (this.equip ?? []).some(s => this.#isSkipped(`equip|${s.key}`)) ? "Starting equipment chosen or skipped" : "Starting equipment chosen", !this.#badge("equipment")]
     ];
-    const open = (this.result?.choices ?? []).filter(c => this.#remaining(c) > 0);
+    const open = (this.result?.choices ?? []).filter(c => this.#todo(c) > 0);
+    // Skipped decisions don't hold the build up, but they stay listed (a GM approving it sees them too).
+    const skipped = [
+      ...(this.result?.choices ?? []).filter(c => this.#remaining(c) > 0 && this.#isSkipped(c.key))
+        .map(c => ({ tab: c.tab, label: `${c.itemName}: ${c.title}${c.level ? ` (level ${c.level})` : ""}` })),
+      ...(this.casters ?? []).filter(c => this.#isSkipped(this.#spellSkipKey(c))).map(c => ({ tab: "spells", label: `${c.name} spells` })),
+      ...(this.equip ?? []).filter(s => this.#isSkipped(`equip|${s.key}`)).map(s => ({ tab: "equipment", label: `${s.label}: starting equipment` }))
+    ];
+    const skippedList = skipped.map(s => `<li class="skipped"><i class="fa-solid fa-forward"></i><button type="button" class="cb-link" data-act="tab" data-tab="${s.tab}">${esc(s.label)}</button> <span class="cb-dimtext">skipped</span></li>`).join("");
     const list = checks.map(([tab, label, ok]) => `<li class="${ok ? "ok" : "todo"}"><i class="fa-solid ${ok ? "fa-circle-check" : "fa-circle-exclamation"}"></i>
       <button type="button" class="cb-link" data-act="tab" data-tab="${tab}">${label}</button></li>`).join("");
     const openList = open.map(c => `<li class="todo"><i class="fa-solid fa-circle-exclamation"></i><button type="button" class="cb-link" data-act="tab" data-tab="${c.tab}">${esc(c.itemName)}: ${esc(c.title)}${c.level ? ` (level ${c.level})` : ""}</button></li>`).join("");
@@ -2335,7 +2391,7 @@ export class CharacterBuilder extends ApplicationV2 {
         <button type="button" class="cui-btn cb-btn cb-primary cb-big" data-act="apply" ${ready || game.user.isGM ? "" : "disabled"}><i class="fa-solid fa-wand-magic-sparkles"></i> Apply to character</button>
         ${!ready ? `<span class="cb-hint">${game.user.isGM ? "Some choices are still open; as GM you can apply anyway." : "Finish the open items first."}</span>` : status === "approved" ? `<span class="cb-hint">Approved by your GM.</span>` : ""}
       </div>`;
-    return `<section class="cb-section"><h3>Ready check</h3><ul class="cb-checklist">${list}${openList}</ul>${warn}
+    return `<section class="cb-section"><h3>Ready check</h3><ul class="cb-checklist">${list}${openList}${skippedList}</ul>${warn}
       ${action}
       ${this.applied ? `<p class="cb-status done cb-block"><i class="fa-solid fa-check"></i> Applied. <button type="button" class="cb-link" data-act="sheet">Open the character sheet</button></p>` : ""}
     </section>`;
@@ -2391,6 +2447,11 @@ export class CharacterBuilder extends ApplicationV2 {
         await this.#loadLists();
         return this.#recompute();
       }
+      case "skip": case "unskip":
+        if ( !this.#canSkip ) return;
+        this.#setSkipped(el.dataset.key, act === "skip");
+        this.#save();
+        return this.#queueRender();
       case "rand-fill": return this.#randomize("fill");
       case "rand-all": return this.#randomize("all");
       case "rand-undo": return this.#randomUndo();
@@ -2402,7 +2463,7 @@ export class CharacterBuilder extends ApplicationV2 {
         if ( d.rules === el.dataset.value ) return;
         if ( (d.classes.length || d.species || d.background) && !(await DialogV2.confirm({ classes: ["cui-app", "cui-dialog"], window: { title: "Change rule set?" },
           content: "<p>Changing the rule set clears your class, species, background and their choices.</p>" })) ) return;
-        Object.assign(d, { rules: el.dataset.value, classes: [], species: null, background: null, choices: {} });
+        Object.assign(d, { rules: el.dataset.value, classes: [], species: null, background: null, choices: {}, skipped: [] });
         return this.#changed({ lists: true });
       }
       case "hp-method": d.hp.method = el.dataset.value; return this.#changed();

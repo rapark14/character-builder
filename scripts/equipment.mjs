@@ -81,6 +81,7 @@ export async function equipmentData(srcs, draft) {
   const items = [];
   const currency = {};
   for ( const s of srcs ) {
+    if ( draft.skipped?.includes(`equip|${s.key}`) ) continue;   // "Skip this decision": nothing from this source
     const pick = draft.equipment?.[s.key] ?? {};
     if ( pick.mode === "gold" ) {
       const gp = Number(pick.gold ?? s.wealth);
