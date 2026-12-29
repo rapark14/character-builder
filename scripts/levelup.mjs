@@ -92,6 +92,19 @@ export async function grantLevels(actors, count = 1) {
   return { granted, capped };
 }
 
+/** Take back one granted level the character hasn't used yet (GM only). The sheet isn't touched: a level already
+ *  taken is undone from its snapshot on the Level Up tab. Returns the levels still waiting. */
+export async function takeBackLevel(actor) {
+  if ( !game.user.isGM ) return;
+  const waiting = actor.getFlag(MODULE_ID, "levelGrants") ?? 0;
+  if ( waiting < 1 ) { ui.notifications.info(`${actor.name} has no granted levels waiting.`); return 0; }
+  const left = waiting - 1;
+  await actor.setFlag(MODULE_ID, "levelGrants", left);
+  await log(actor, "GM took back a granted level.");
+  ui.notifications.info(`Took back a level from ${actor.name}${left ? ` (${left} still waiting)` : ""}.`);
+  return left;
+}
+
 /* ---------- history ---------- */
 
 const HISTORY_MAX = 12;

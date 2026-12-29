@@ -9,7 +9,7 @@ import { rulesAllowed, BooksWindow, bookCatalog, CROSS_TYPES } from "./books.mjs
 import { isCustom } from "./origins.mjs";
 import { describeTrait, describeDamage, itemTooltip, bindDescriptions } from "./describe.mjs";
 import { previewLevelUp, applyLevelUp, writeOpenChoices } from "./engine.mjs";
-import { multiclassBlock, prereqFor, canLevel, snapshot, restore, log, levelCard, grantLevels } from "./levelup.mjs";
+import { multiclassBlock, prereqFor, canLevel, snapshot, restore, log, levelCard, grantLevels, takeBackLevel } from "./levelup.mjs";
 import { broadcast, liveState, statusOf, STATUS_LABEL, playersOf, SOCKET } from "./live.mjs";
 import { sources as equipSources, resolve as resolveEquip, categoryOptions, equipmentData } from "./equipment.mjs";
 import { summarize, column } from "./overview.mjs";
@@ -1464,6 +1464,7 @@ export class CharacterBuilder extends ApplicationV2 {
     const gmTools = gm ? `<section class="cb-section"><h3>GM tools</h3>
       <div class="cb-pills">
         ${(setting("levelUpTrigger") ?? "xp") === "gm" ? `<button type="button" class="cui-btn cb-btn" data-act="lu-grant"><i class="fa-solid fa-gift"></i> Grant a level (${a.getFlag(MODULE_ID, "levelGrants") ?? 0} waiting)</button>` : ""}
+        ${setting("levelUpTrigger") === "gm" && a.getFlag(MODULE_ID, "levelGrants") > 0 ? `<button type="button" class="cui-btn cb-btn" data-act="lu-takeback" data-tooltip="Removes one granted level that hasn't been used yet. The sheet doesn't change."><i class="fa-solid fa-arrow-turn-down"></i> Take back a level</button>` : ""}
         ${history.length ? `<button type="button" class="cui-btn cb-btn" data-act="lu-restore" data-index="${history.length - 1}"><i class="fa-solid fa-rotate-left"></i> Undo "${esc(history.at(-1).label)}"</button>` : ""}
       </div>
       ${history.length ? `<ul class="cb-history">${history.map((h, i) => `<li><span>${new Date(h.at).toLocaleString()}</span><strong>${esc(h.label)}</strong><em>level ${h.level}</em>
@@ -2526,6 +2527,10 @@ export class CharacterBuilder extends ApplicationV2 {
       case "lu-confirm": return this.#confirmLevel();
       case "lu-grant": {
         await grantLevels([this.actor]);
+        return this.#queueRender();
+      }
+      case "lu-takeback": {
+        await takeBackLevel(this.actor);
         return this.#queueRender();
       }
       case "lu-restore": {

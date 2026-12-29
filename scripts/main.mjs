@@ -1,7 +1,7 @@
 import { QUESTION_SETS } from "./questions.mjs";
 import { SpeciesWindow, migrateAllowedSpecies } from "./species-window.mjs";
 import { MODULE_ID, esc, setting } from "./util.mjs";
-import { grantLevels, grantRoom } from "./levelup.mjs";
+import { grantLevels, grantRoom, takeBackLevel } from "./levelup.mjs";
 import { convertCharacter, needsConversion } from "./convert.mjs";
 import { CharacterBuilder, emptyDraft, refreshContent } from "./builder.mjs";
 import { METHODS } from "./abilities.mjs";
@@ -91,7 +91,7 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", () => {
   game.modules.get(MODULE_ID).api = { open: (actor, tab) => CharacterBuilder.open(actor, tab), watch: actor => CharacterBuilder.open(actor, null, { watch: true }),
-    monitor: () => BuilderMonitor.open(), grant: actor => grantDialog(actor), grantLevels, grantPartyLevels: () => grantPartyDialog(), convertCharacter, books: () => BooksWindow.open(), createCharacter, refreshContent, linkResources, prepare: actor => PrepareWindow.open(actor), repairPreparation, progression: () => ProgressionWindow.open() };
+    monitor: () => BuilderMonitor.open(), grant: actor => grantDialog(actor), grantLevels, grantPartyLevels: () => grantPartyDialog(), takeBackLevel, convertCharacter, books: () => BooksWindow.open(), createCharacter, refreshContent, linkResources, prepare: actor => PrepareWindow.open(actor), repairPreparation, progression: () => ProgressionWindow.open() };
   game.socket.on(SOCKET, onSocket);
   migrateAllowedSpecies().catch(err => console.error(`${MODULE_ID} | species migration`, err));
   if ( game.user === game.users.activeGM ) ensureCustomOrigins().catch(err => console.error(`${MODULE_ID} | custom origins`, err));
@@ -222,6 +222,9 @@ Hooks.on("getActorContextOptions", (app, options) => {
   options.push({ name: "Grant a Level", icon: '<i class="fa-solid fa-arrow-up-right-dots"></i>',
     condition: li => { const a = game.actors.get(li.dataset.entryId ?? li.dataset.documentId); return game.user.isGM && gmGrants() && a?.type === "character"; },
     callback: li => grantLevels([game.actors.get(li.dataset.entryId ?? li.dataset.documentId)]) });
+  options.push({ name: "Take Back a Level", icon: '<i class="fa-solid fa-arrow-turn-down"></i>',
+    condition: li => { const a = game.actors.get(li.dataset.entryId ?? li.dataset.documentId); return game.user.isGM && gmGrants() && a?.type === "character" && a.getFlag(MODULE_ID, "levelGrants") > 0; },
+    callback: li => takeBackLevel(game.actors.get(li.dataset.entryId ?? li.dataset.documentId)) });
   options.push({ name: "Grant (GM)", icon: '<i class="fa-solid fa-gift"></i>',
     condition: li => game.user.isGM && game.actors.get(li.dataset.entryId ?? li.dataset.documentId)?.type === "character",
     callback: li => grantDialog(game.actors.get(li.dataset.entryId ?? li.dataset.documentId)) });
