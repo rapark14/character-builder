@@ -238,7 +238,10 @@ async function resolveStep(flow, draft, ctx) {
             meta: [sp.level ? `Level ${sp.level}` : "Cantrip", CONFIG.DND5E.spellSchools[sp.school]?.label,
               [...lists.filter(l => sp.classes.has(l))].map(l => l.split("-").map(w => w.capitalize()).join(" ")).join(", ")].filter(Boolean).join(" · ") }));
       } else if ( !pool.length && (cfg.type === "feat") && ctx.featOptions ) {
-        options = (await ctx.featOptions(cfg.restriction?.subtype)).filter(f => !taken.has(f.uuid))
+        // Feats above the character's level are left out: dnd5e drops them again after they're picked.
+        const upTo = Math.max(1, level, ctx.currentClass?.level ?? 0);
+        options = (await ctx.featOptions(cfg.restriction?.subtype, cfg.restriction?.type))
+          .filter(f => !taken.has(f.uuid) && !((f.system?.prerequisites?.level ?? 0) > upTo))
           .map(f => ({ value: f.uuid, label: f.name, img: f.img, uuid: f.uuid, book: f.book }));
       } else {
         // Options with a level prerequisite (Eldritch Invocations, Fighting Style upgrades) only from that level:

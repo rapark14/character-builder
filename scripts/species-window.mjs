@@ -4,6 +4,7 @@
 
 import { MODULE_ID, esc } from "./util.mjs";
 import { contentIndex } from "./content.mjs";
+import { isCustom } from "./origins.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
 
@@ -11,7 +12,7 @@ const { ApplicationV2 } = foundry.applications.api;
 export async function speciesCatalog() {
   const by = new Map();
   for ( const e of await contentIndex() ) {
-    if ( e.type !== "race" ) continue;
+    if ( e.type !== "race" || isCustom(e) ) continue;   // the custom species has its own setting
     const key = e.name.trim().toLowerCase();
     const s = by.get(key) ?? by.set(key, { key, name: e.name.trim(), books: new Set(), rules: new Set(), img: e.img }).get(key);
     s.books.add(e.book); s.rules.add(e.rules);

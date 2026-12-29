@@ -361,8 +361,9 @@ export class CharacterBuilder extends ApplicationV2 {
     const [classes, species, backgrounds, feats] = await Promise.all([options("class", r), options("race", r), options("background", r), generalFeats(r)]);
     // The GM's excluded species (Module Settings -> Species), by name across books.
     const excluded = new Set((setting("excludedSpecies") ?? []).map(n => String(n).toLowerCase()));
-    const speciesOk = species.filter(sp => !excluded.has(sp.name.trim().toLowerCase()));
-    // The custom background only when the GM allows it, listed first.
+    const speciesOk = species.filter(sp => !isCustom(sp) && !excluded.has(sp.name.trim().toLowerCase()));
+    // The custom species and background only when the GM allows them, listed first.
+    if ( setting("customSpecies") ) speciesOk.unshift(...species.filter(isCustom));
     const bgs = setting("customBackground") ? [...backgrounds.filter(isCustom), ...backgrounds.filter(b => !isCustom(b))] : backgrounds.filter(b => !isCustom(b));
     this.lists = { classes, species: speciesOk, backgrounds: bgs, feats, rules: r };
     this.subclassCache = new Map();
@@ -379,8 +380,10 @@ export class CharacterBuilder extends ApplicationV2 {
       rulesOk: doc => rulesAllowed(doc.type === "race" ? "race" : doc.type === "subclass" ? "subclass" : doc.type === "spell" ? "spell" : doc.type === "feat" ? "feat" : "other", rulesOfDoc(doc), rules),
       rulesOkEntry: e => rulesAllowed("spell", e.rules, rules),
       spellIndex: async () => byRules(await spellIndex(), rules),
-      // Item choices with no fixed pool (e.g. a custom background's origin feat).
-      featOptions: async subtype => (await options("feat", rules)).filter(f => !subtype || f.system?.type?.subtype === subtype),
+      // Item choices with no fixed pool (e.g. a custom background's origin feat). Class and species features are feat
+      // items too, so a step that asks for a kind (type "feat") gets only that kind.
+      featOptions: async (subtype, type) => (await options("feat", rules)).filter(f => (!subtype || f.system?.type?.subtype === subtype)
+        && (!type || f.system?.type?.value === type)),
       featsFor: () => (all.feats ?? []).map(f => ({ value: f.uuid, label: f.name, img: f.img, book: f.book })),
       subclassesFor: ident => (this.subclassCache.get(ident) ?? []).map(s => ({ value: s.uuid, label: s.name, img: s.img, book: s.book,
         blurb: blurb(s.system?.description?.value) }))
@@ -640,7 +643,8 @@ export class CharacterBuilder extends ApplicationV2 {
     const name = d.details?.name || this.actor.name;
     const img = d.details?.img || this.actor.img;
     const f = this.flash ?? {};
-    const species = a?.system.details.race?.name;
+    const spItem = a?.system.details.race;
+    const species = spItem && isCustom(spItem) && d.details?.speciesName?.trim() ? d.details.speciesName.trim() : spItem?.name;
     const bgItem = a?.system.details.background;
     const bg = bgItem && isCustom(bgItem) && d.details?.backgroundName?.trim() ? d.details.backgroundName.trim() : bgItem?.name;
     const classes = a ? Object.values(a.classes ?? {}).map(c => `${c.name} ${c.system.levels}${c.subclass ? ` (${c.subclass.name})` : ""}`).join(" / ") : "";
@@ -1988,6 +1992,8 @@ export class CharacterBuilder extends ApplicationV2 {
     let hero = await this.#hero(uuid, { change });
     if ( tab === "background" && isCustom(await loadItem(uuid)) ) hero += `<label class="cb-field cb-custom-name"><span>Name your background</span>
       <input type="text" data-act="bg-name" value="${esc(this.draft.details.backgroundName ?? "")}" placeholder="e.g. Deckhand of the Stormdagger fleet" data-focus-key="bg-name"></label>`;
+    if ( tab === "species" && isCustom(await loadItem(uuid)) ) hero += `<label class="cb-field cb-custom-name"><span>Name your species</span>
+      <input type="text" data-act="species-name" value="${esc(this.draft.details.speciesName ?? "")}" placeholder="e.g. Tidekin" data-focus-key="species-name"></label>`;
     const entries = (this.result?.timeline ?? []).filter(e => e.tab === tab);
     const now = [], later = [];
     for ( const e of entries ) (e.level > 1 ? later : now).push(e);
@@ -2758,6 +2764,7 @@ export class CharacterBuilder extends ApplicationV2 {
     if ( act === "asi-feat-mode" ) { d.choices[el.dataset.key] = el.checked ? { type: "feat", uuid: null } : { type: "asi", assignments: {} }; return this.#changed(); }
     if ( act === "open-text" ) { d.choices[el.dataset.key] = el.value.split(",").map(x => x.trim()).filter(Boolean); return this.#changed(); }
     if ( act === "bg-name" ) { d.details.backgroundName = el.value; return this.#save(); }
+    if ( act === "species-name" ) { d.details.speciesName = el.value; return this.#save(); }
     if ( act === "spell-filter" ) {
       const cur = { ...(this.spellFilter[el.dataset.key] ?? {}) };
       cur[el.dataset.field] = el.type === "checkbox" ? el.checked : el.value;
@@ -2991,6 +2998,8 @@ export class CharacterBuilder extends ApplicationV2 {
     const d = this.draft, det = d.details ?? {};
     const bgItem = this.actor.items.find(i => i.type === "background");
     if ( bgItem && isCustom(bgItem) && det.backgroundName?.trim() && bgItem.name !== det.backgroundName.trim() ) await bgItem.update({ name: det.backgroundName.trim() });
+    const spItem = this.actor.items.find(i => i.type === "race");
+    if ( spItem && isCustom(spItem) && det.speciesName?.trim() && spItem.name !== det.speciesName.trim() ) await spItem.update({ name: det.speciesName.trim() });
     const update = { name: det.name || this.actor.name };
     if ( det.img ) { update.img = det.img; update["prototypeToken.texture.src"] = det.img; }
     for ( const k of ["alignment", "gender", "age", "height", "weight", "eyes", "hair", "appearance", "trait", "ideal", "bond", "flaw"] ) {
