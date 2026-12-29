@@ -1,0 +1,529 @@
+[
+ {
+  "name": "Carver Guild 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "GHPG.class.monster-hunter",
+    "levels": 20
+   }
+  ],
+  "seed": 0,
+  "subclass": "GHPG.subclass.monster-hunter-carver"
+ },
+ {
+  "name": "Devourer Guild 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "GHPG.class.monster-hunter",
+    "levels": 20
+   }
+  ],
+  "seed": 1,
+  "subclass": "GHPG.subclass.monster-hunter-devourer"
+ },
+ {
+  "name": "Occultist Guild 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "GHPG.class.monster-hunter",
+    "levels": 20
+   }
+  ],
+  "seed": 2,
+  "subclass": "GHPG.subclass.monster-hunter-occultist"
+ },
+ {
+  "name": "Trapper Guild 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "GHPG.class.monster-hunter",
+    "levels": 20
+   }
+  ],
+  "seed": 3,
+  "subclass": "GHPG.subclass.monster-hunter-trapper-guild"
+ },
+ {
+  "name": "Path of the Fractured 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.barbarian",
+    "levels": 20
+   }
+  ],
+  "seed": 4,
+  "subclass": "GHPG.subclass.barbarian-fractured"
+ },
+ {
+  "name": "Path of the Primal Spirit 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.barbarian",
+    "levels": 20
+   }
+  ],
+  "seed": 5,
+  "subclass": "GHPG.subclass.barbarian-primal-spirit"
+ },
+ {
+  "name": "Path of the Wrathful Dead 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.barbarian",
+    "levels": 20
+   }
+  ],
+  "seed": 6,
+  "subclass": "GHPG.subclass.barbarian-wrathful-dead"
+ },
+ {
+  "name": "College of Adventurers 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.bard",
+    "levels": 20
+   }
+  ],
+  "seed": 7,
+  "subclass": "GHPG.subclass.bard-adventurers"
+ },
+ {
+  "name": "College of Fools 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.bard",
+    "levels": 20
+   }
+  ],
+  "seed": 8,
+  "subclass": "GHPG.subclass.bard-fools"
+ },
+ {
+  "name": "College of Requiems 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.bard",
+    "levels": 20
+   }
+  ],
+  "seed": 9,
+  "subclass": "GHPG.subclass.bard-requiems"
+ },
+ {
+  "name": "Eldritch Domain 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.cleric",
+    "levels": 20
+   }
+  ],
+  "seed": 10,
+  "subclass": "GHPG.subclass.cleric-eldritch"
+ },
+ {
+  "name": "Inquisition Domain 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.cleric",
+    "levels": 20
+   }
+  ],
+  "seed": 11,
+  "subclass": "GHPG.subclass.cleric-inquisition"
+ },
+ {
+  "name": "Purification Domain 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.cleric",
+    "levels": 20
+   }
+  ],
+  "seed": 12,
+  "subclass": "GHPG.subclass.cleric-purification"
+ },
+ {
+  "name": "Circle of Blood 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.druid",
+    "levels": 20
+   }
+  ],
+  "seed": 13,
+  "subclass": "GHPG.subclass.druid-blood"
+ },
+ {
+  "name": "Circle of Entropy 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.druid",
+    "levels": 20
+   }
+  ],
+  "seed": 14,
+  "subclass": "GHPG.subclass.druid-entropy"
+ },
+ {
+  "name": "Circle of Mutation 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.druid",
+    "levels": 20
+   }
+  ],
+  "seed": 15,
+  "subclass": "GHPG.subclass.druid-mutation"
+ },
+ {
+  "name": "Bulwark Warrior 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.fighter",
+    "levels": 20
+   }
+  ],
+  "seed": 16,
+  "subclass": "GHPG.subclass.fighter-bulwark-warrior"
+ },
+ {
+  "name": "Living Crucible 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.fighter",
+    "levels": 20
+   }
+  ],
+  "seed": 17,
+  "subclass": "GHPG.subclass.fighter-living-crucible"
+ },
+ {
+  "name": "Nightwatcher 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.fighter",
+    "levels": 20
+   }
+  ],
+  "seed": 18,
+  "subclass": "GHPG.subclass.fighter-nightwatcher"
+ },
+ {
+  "name": "Warrior of the Leaden Crown 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.monk",
+    "levels": 20
+   }
+  ],
+  "seed": 19,
+  "subclass": "GHPG.subclass.monk-leaden-crown"
+ },
+ {
+  "name": "Warrior of Pride 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.monk",
+    "levels": 20
+   }
+  ],
+  "seed": 20,
+  "subclass": "GHPG.subclass.monk-pride"
+ },
+ {
+  "name": "Warrior of Regret 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.monk",
+    "levels": 20
+   }
+  ],
+  "seed": 21,
+  "subclass": "GHPG.subclass.monk-regret"
+ },
+ {
+  "name": "Oath of Pestilence 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.paladin",
+    "levels": 20
+   }
+  ],
+  "seed": 22,
+  "subclass": "GHPG.subclass.paladin-pestilence"
+ },
+ {
+  "name": "Oath of Slaughter 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.paladin",
+    "levels": 20
+   }
+  ],
+  "seed": 23,
+  "subclass": "GHPG.subclass.paladin-slaughter"
+ },
+ {
+  "name": "Oath of Zeal 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.paladin",
+    "levels": 20
+   }
+  ],
+  "seed": 24,
+  "subclass": "GHPG.subclass.paladin-zeal"
+ },
+ {
+  "name": "Green Reaper 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.ranger",
+    "levels": 20
+   }
+  ],
+  "seed": 25,
+  "subclass": "GHPG.subclass.ranger-green-reaper"
+ },
+ {
+  "name": "Primordial Archer 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.ranger",
+    "levels": 20
+   }
+  ],
+  "seed": 26,
+  "subclass": "GHPG.subclass.ranger-primordial-archer"
+ },
+ {
+  "name": "Vermin Lord 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.ranger",
+    "levels": 20
+   }
+  ],
+  "seed": 27,
+  "subclass": "GHPG.subclass.ranger-vermin-lord"
+ },
+ {
+  "name": "Highway Rider 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.rogue",
+    "levels": 20
+   }
+  ],
+  "seed": 28,
+  "subclass": "GHPG.subclass.rogue-highway-rider"
+ },
+ {
+  "name": "Misfortune Bringer 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.rogue",
+    "levels": 20
+   }
+  ],
+  "seed": 29,
+  "subclass": "GHPG.subclass.rogue-misfortune-bringer"
+ },
+ {
+  "name": "Sanguine Thief 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.rogue",
+    "levels": 20
+   }
+  ],
+  "seed": 30,
+  "subclass": "GHPG.subclass.rogue-sanguine-thief"
+ },
+ {
+  "name": "Apocalypse Sorcery 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.sorcerer",
+    "levels": 20
+   }
+  ],
+  "seed": 31,
+  "subclass": "GHPG.subclass.sorcerer-apocalypse"
+ },
+ {
+  "name": "Haunted Sorcery 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.sorcerer",
+    "levels": 20
+   }
+  ],
+  "seed": 32,
+  "subclass": "GHPG.subclass.sorcerer-haunted"
+ },
+ {
+  "name": "Wretched Bloodline Sorcery 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.sorcerer",
+    "levels": 20
+   }
+  ],
+  "seed": 33,
+  "subclass": "GHPG.subclass.sorcerer-wretched-bloodline"
+ },
+ {
+  "name": "The Coven 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.warlock",
+    "levels": 20
+   }
+  ],
+  "seed": 34,
+  "subclass": "GHPG.subclass.warlock-coven"
+ },
+ {
+  "name": "The First Vampire Patron 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.warlock",
+    "levels": 20
+   }
+  ],
+  "seed": 35,
+  "subclass": "GHPG.subclass.warlock-first-vampire"
+ },
+ {
+  "name": "The Parasite Patron 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.warlock",
+    "levels": 20
+   }
+  ],
+  "seed": 36,
+  "subclass": "GHPG.subclass.warlock-parasite-patron"
+ },
+ {
+  "name": "Daemonologist 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.wizard",
+    "levels": 20
+   }
+  ],
+  "seed": 37,
+  "subclass": "GHPG.subclass.wizard-daemonologist"
+ },
+ {
+  "name": "Plague Doctor 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.wizard",
+    "levels": 20
+   }
+  ],
+  "seed": 38,
+  "subclass": "GHPG.subclass.wizard-plague-doctor"
+ },
+ {
+  "name": "Sangromancer 20",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "PHB24.class.wizard",
+    "levels": 20
+   }
+  ],
+  "seed": 39,
+  "subclass": "GHPG.subclass.wizard-sangromancer"
+ },
+ {
+  "name": "Monster Hunter 1",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "GHPG.class.monster-hunter",
+    "levels": 1
+   }
+  ],
+  "seed": 0
+ },
+ {
+  "name": "Monster Hunter 3",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "GHPG.class.monster-hunter",
+    "levels": 3
+   }
+  ],
+  "seed": 1,
+  "subclass": "GHPG.subclass.monster-hunter-devourer"
+ },
+ {
+  "name": "Monster Hunter 5",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "GHPG.class.monster-hunter",
+    "levels": 5
+   }
+  ],
+  "seed": 2,
+  "subclass": "GHPG.subclass.monster-hunter-occultist"
+ },
+ {
+  "name": "Monster Hunter 11",
+  "rules": "2024",
+  "classes": [
+   {
+    "id": "GHPG.class.monster-hunter",
+    "levels": 11
+   }
+  ],
+  "seed": 3,
+  "subclass": "GHPG.subclass.monster-hunter-trapper-guild"
+ }
+]

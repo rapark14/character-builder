@@ -91,7 +91,7 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", () => {
   game.modules.get(MODULE_ID).api = { open: (actor, tab) => CharacterBuilder.open(actor, tab), watch: actor => CharacterBuilder.open(actor, null, { watch: true }),
-    monitor: () => BuilderMonitor.open(), grant: actor => grantDialog(actor), grantLevels, grantPartyLevels: () => grantPartyDialog(), takeBackLevel, convertCharacter, books: () => BooksWindow.open(), createCharacter, refreshContent, linkResources, prepare: actor => PrepareWindow.open(actor), repairPreparation, progression: () => ProgressionWindow.open() };
+    monitor: () => BuilderMonitor.open(), grant: actor => grantDialog(actor), grantLevels, grantPartyLevels: () => grantPartyDialog(), takeBackLevel, convertCharacter, books: () => BooksWindow.open(), createCharacter, refreshContent, linkResources, prepare: actor => PrepareWindow.open(actor), dailyCasters, repairPreparation, progression: () => ProgressionWindow.open() };
   game.socket.on(SOCKET, onSocket);
   migrateAllowedSpecies().catch(err => console.error(`${MODULE_ID} | species migration`, err));
   if ( game.user === game.users.activeGM ) ensureCustomOrigins().catch(err => console.error(`${MODULE_ID} | custom origins`, err));

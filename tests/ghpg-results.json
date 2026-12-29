@@ -1,0 +1,1662 @@
+[
+ {
+  "name": "Occultist Guild 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 184,
+   "ac": 17,
+   "prof": 6,
+   "classes": "Monster Hunter 20",
+   "subclasses": "Occultist Guild",
+   "species": "Dhampir",
+   "background": "Agent of the Ninth Quill",
+   "feats": "Arcane Infiltrator, Defense",
+   "abilities": {
+    "str": 19,
+    "dex": 19,
+    "con": 17,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 70,
+   "spells": 20,
+   "slots": "4/3/3/1",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 184,
+   "monster-hunterSpells": "3c 13s 13p / 13 max L4"
+  },
+  "t": {
+   "open": 3.3,
+   "filled": 18.1,
+   "rounds": 6,
+   "applied": 27.1,
+   "checked": 28.1
+  }
+ },
+ {
+  "name": "Trapper Guild 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 184,
+   "ac": 16,
+   "prof": 6,
+   "classes": "Monster Hunter 20",
+   "subclasses": "Trapper Guild",
+   "species": "Dracthyr",
+   "background": "Archaeologist",
+   "feats": "Skilled, Druidic Warrior",
+   "abilities": {
+    "str": 19,
+    "dex": 19,
+    "con": 17,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 57,
+   "spells": 2,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 184
+  },
+  "t": {
+   "open": 4.1,
+   "filled": 22.1,
+   "rounds": 6,
+   "applied": 30.6,
+   "checked": 31.5
+  }
+ },
+ {
+  "name": "Path of the Fractured 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 225,
+   "ac": 17,
+   "prof": 6,
+   "classes": "Barbarian 20",
+   "subclasses": "Path of the Fractured",
+   "species": "Draenei (Draenei)",
+   "background": "Artisan",
+   "feats": "Crafter",
+   "abilities": {
+    "str": 19,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 46,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 225
+  },
+  "t": {
+   "open": 5.8,
+   "filled": 22.2,
+   "rounds": 6,
+   "applied": 31.6,
+   "checked": 32.5
+  }
+ },
+ {
+  "name": "Path of the Primal Spirit 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 225,
+   "ac": 17,
+   "prof": 6,
+   "classes": "Barbarian 20",
+   "subclasses": "Path of the Primal Spirit",
+   "species": "Draenei (Krokul)",
+   "background": "Bejeweled Conclave Spy",
+   "feats": "Arcane Eloquence",
+   "abilities": {
+    "str": 19,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 50,
+   "spells": 4,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 225
+  },
+  "t": {
+   "open": 4.1,
+   "filled": 21.4,
+   "rounds": 6,
+   "applied": 29.3,
+   "checked": 30.2
+  }
+ },
+ {
+  "name": "Path of the Wrathful Dead 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 225,
+   "ac": 17,
+   "prof": 6,
+   "classes": "Barbarian 20",
+   "subclasses": "Path of the Wrathful Dead",
+   "species": "Draenei (Lightforged)",
+   "background": "Carouser",
+   "feats": "Tireless Reveler",
+   "abilities": {
+    "str": 19,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 55,
+   "spells": 4,
+   "slots": "",
+   "pact": "",
+   "hitDie": 12,
+   "expectedHp": 225
+  },
+  "t": {
+   "open": 4,
+   "filled": 20.8,
+   "rounds": 6,
+   "applied": 28.8,
+   "checked": 29.8
+  }
+ },
+ {
+  "name": "College of Adventurers 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 14,
+   "prof": 6,
+   "classes": "Bard 20",
+   "subclasses": "College of Adventurers",
+   "species": "Aasimar",
+   "background": "Charlatan",
+   "feats": "Skilled",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 73,
+   "spells": 30,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "bardSpells": "4c 22s 22p / 22 max L9"
+  },
+  "t": {
+   "open": 3.7,
+   "filled": 21.7,
+   "rounds": 6,
+   "applied": 31.9,
+   "checked": 32.9
+  }
+ },
+ {
+  "name": "College of Fools 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 14,
+   "prof": 6,
+   "classes": "Bard 20",
+   "subclasses": "College of Fools",
+   "species": "Changeling",
+   "background": "Chondathan Freebooter",
+   "feats": "Skilled",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 74,
+   "spells": 29,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "bardSpells": "4c 22s 22p / 22 max L9"
+  },
+  "t": {
+   "open": 3.7,
+   "filled": 19.7,
+   "rounds": 6,
+   "applied": 27.7,
+   "checked": 28.6
+  }
+ },
+ {
+  "name": "College of Requiems 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 14,
+   "prof": 6,
+   "classes": "Bard 20",
+   "subclasses": "College of Requiems",
+   "species": "Dhampir",
+   "background": "Cosmic Dawn Experiment",
+   "feats": "Transmuted Anatomy",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 68,
+   "spells": 29,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "bardSpells": "4c 22s 22p / 22 max L9"
+  },
+  "t": {
+   "open": 3.5,
+   "filled": 18.7,
+   "rounds": 6,
+   "applied": 25.6,
+   "checked": 26.5
+  }
+ },
+ {
+  "name": "Eldritch Domain 20",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Cleric: 6 cantrips (5 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 17,
+   "prof": 6,
+   "classes": "Cleric 20",
+   "subclasses": "Eldritch Domain",
+   "species": "Dracthyr",
+   "background": "Covenant of the Grave Recruit",
+   "feats": "Arcane Undertaker",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 77,
+   "spells": 39,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "clericSpells": "6c 22s 22p / 22 max L9"
+  },
+  "t": {
+   "open": 3.7,
+   "filled": 23.8,
+   "rounds": 6,
+   "applied": 32.6,
+   "checked": 33.6
+  }
+ },
+ {
+  "name": "Inquisition Domain 20",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Cleric: 6 cantrips (5 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 17,
+   "prof": 6,
+   "classes": "Cleric 20",
+   "subclasses": "Inquisition Domain",
+   "species": "Draenei (Draenei)",
+   "background": "Criminal",
+   "feats": "Alert",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 75,
+   "spells": 37,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "clericSpells": "6c 22s 22p / 22 max L9"
+  },
+  "t": {
+   "open": 3.4,
+   "filled": 20.8,
+   "rounds": 6,
+   "applied": 35.2,
+   "checked": 37.3
+  }
+ },
+ {
+  "name": "Purification Domain 20",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Cleric: 6 cantrips (5 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 17,
+   "prof": 6,
+   "classes": "Cleric 20",
+   "subclasses": "Purification Domain",
+   "species": "Draenei (Krokul)",
+   "background": "Crucible Storm Chaser",
+   "feats": "Arcane Overload",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 77,
+   "spells": 40,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "clericSpells": "6c 22s 22p / 22 max L9"
+  },
+  "t": {
+   "open": 7.1,
+   "filled": 48.2,
+   "rounds": 6,
+   "applied": 67.8,
+   "checked": 69.8
+  }
+ },
+ {
+  "name": "Circle of Blood 20",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Druid: 5 cantrips (4 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 16,
+   "prof": 6,
+   "classes": "Druid 20",
+   "subclasses": "Circle of Blood",
+   "species": "Draenei (Lightforged)",
+   "background": "Custom Background",
+   "feats": "Familiar Friend",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 75,
+   "spells": 38,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "druidSpells": "5c 22s 22p / 22 max L9"
+  },
+  "t": {
+   "open": 8.6,
+   "filled": 58.1,
+   "rounds": 6,
+   "applied": 81.9,
+   "checked": 83.8
+  }
+ },
+ {
+  "name": "Circle of Entropy 20",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Druid: 5 cantrips (4 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 16,
+   "prof": 6,
+   "classes": "Druid 20",
+   "subclasses": "Circle of Entropy",
+   "species": "Aasimar",
+   "background": "Dead Magic Dweller",
+   "feats": "Healer",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 78,
+   "spells": 28,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "druidSpells": "5c 22s 22p / 22 max L9"
+  },
+  "t": {
+   "open": 7.3,
+   "filled": 36.7,
+   "rounds": 6,
+   "applied": 50.6,
+   "checked": 52.8
+  }
+ },
+ {
+  "name": "Circle of Mutation 20",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "Druid: 5 cantrips (4 picks plus feature cantrips)"
+  ],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 16,
+   "prof": 6,
+   "classes": "Druid 20",
+   "subclasses": "Circle of Mutation",
+   "species": "Changeling",
+   "background": "Dragon Cultist",
+   "feats": "Cult of the Dragon Initiate",
+   "abilities": {
+    "str": 12,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 72,
+   "spells": 27,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "druidSpells": "5c 22s 22p / 22 max L9"
+  },
+  "t": {
+   "open": 8,
+   "filled": 38.8,
+   "rounds": 6,
+   "applied": 54.5,
+   "checked": 56.8
+  }
+ },
+ {
+  "name": "Bulwark Warrior 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 204,
+   "ac": 16,
+   "prof": 6,
+   "classes": "Fighter 20",
+   "subclasses": "Bulwark Warrior",
+   "species": "Dhampir",
+   "background": "Emerald Enclave Caretaker",
+   "feats": "Emerald Enclave Fledgling, Blind Fighting",
+   "abilities": {
+    "str": 19,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 14,
+    "cha": 10
+   },
+   "items": 54,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 204
+  },
+  "t": {
+   "open": 7.3,
+   "filled": 45.7,
+   "rounds": 8,
+   "applied": 60,
+   "checked": 61.8
+  }
+ },
+ {
+  "name": "Living Crucible 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 204,
+   "ac": 17,
+   "prof": 6,
+   "classes": "Fighter 20",
+   "subclasses": "Living Crucible",
+   "species": "Dracthyr",
+   "background": "Entertainer",
+   "feats": "Musician, Defense",
+   "abilities": {
+    "str": 19,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 14,
+    "cha": 10
+   },
+   "items": 61,
+   "spells": 0,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 204
+  },
+  "t": {
+   "open": 8.7,
+   "filled": 63.1,
+   "rounds": 8,
+   "applied": 87.2,
+   "checked": 92
+  }
+ },
+ {
+  "name": "Nightwatcher 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 204,
+   "ac": 16,
+   "prof": 6,
+   "classes": "Fighter 20",
+   "subclasses": "Nightwatcher",
+   "species": "Draenei (Draenei)",
+   "background": "Familiar Trainer",
+   "feats": "Familiar Friend, Druidic Warrior",
+   "abilities": {
+    "str": 19,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 14,
+    "cha": 10
+   },
+   "items": 57,
+   "spells": 4,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 204
+  },
+  "t": {
+   "open": 9.3,
+   "filled": 53.5,
+   "rounds": 8,
+   "applied": 71.3,
+   "checked": 73.7
+  }
+ },
+ {
+  "name": "Warrior of the Leaden Crown 20",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "HP 203 vs 163 from class and Con alone"
+  ],
+  "summary": {
+   "level": 20,
+   "hp": 203,
+   "ac": 18,
+   "prof": 6,
+   "classes": "Monk 20",
+   "subclasses": "Warrior of the Leaden Crown",
+   "species": "Draenei (Krokul)",
+   "background": "Farmer",
+   "feats": "Tough",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 17,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 61,
+   "spells": 11,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 163
+  },
+  "t": {
+   "open": 9,
+   "filled": 53,
+   "rounds": 6,
+   "applied": 75.6,
+   "checked": 77.7
+  }
+ },
+ {
+  "name": "Warrior of Pride 20",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "HP 203 vs 163 from class and Con alone"
+  ],
+  "summary": {
+   "level": 20,
+   "hp": 203,
+   "ac": 18,
+   "prof": 6,
+   "classes": "Monk 20",
+   "subclasses": "Warrior of Pride",
+   "species": "Draenei (Lightforged)",
+   "background": "Flaming Fist Mercenary",
+   "feats": "Tough",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 17,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 52,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 163
+  },
+  "t": {
+   "open": 7.2,
+   "filled": 47.6,
+   "rounds": 6,
+   "applied": 66,
+   "checked": 68.4
+  }
+ },
+ {
+  "name": "Warrior of Regret 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 163,
+   "ac": 18,
+   "prof": 6,
+   "classes": "Monk 20",
+   "subclasses": "Warrior of Regret",
+   "species": "Aasimar",
+   "background": "Genie Touched",
+   "feats": "",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 17,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 51,
+   "spells": 1,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 163
+  },
+  "t": {
+   "open": 8.1,
+   "filled": 54,
+   "rounds": 6,
+   "applied": 71.1,
+   "checked": 74.4
+  }
+ },
+ {
+  "name": "Oath of Pestilence 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 184,
+   "ac": 18,
+   "prof": 6,
+   "classes": "Paladin 20",
+   "subclasses": "Oath of Pestilence",
+   "species": "Changeling",
+   "background": "Guard",
+   "feats": "Alert, Thrown Weapon Fighting",
+   "abilities": {
+    "str": 19,
+    "dex": 12,
+    "con": 17,
+    "int": 8,
+    "wis": 10,
+    "cha": 19
+   },
+   "items": 73,
+   "spells": 25,
+   "slots": "4/3/3/3/2",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 184,
+   "paladinSpells": "0c 15s 15p / 15 max L5"
+  },
+  "t": {
+   "open": 4.1,
+   "filled": 22.3,
+   "rounds": 6,
+   "applied": 31.7,
+   "checked": 32.7
+  }
+ },
+ {
+  "name": "Oath of Slaughter 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 184,
+   "ac": 18,
+   "prof": 6,
+   "classes": "Paladin 20",
+   "subclasses": "Oath of Slaughter",
+   "species": "Dhampir",
+   "background": "Guide",
+   "feats": "Magic Initiate, Two-Weapon Fighting",
+   "abilities": {
+    "str": 19,
+    "dex": 12,
+    "con": 17,
+    "int": 8,
+    "wis": 10,
+    "cha": 19
+   },
+   "items": 76,
+   "spells": 28,
+   "slots": "4/3/3/3/2",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 184,
+   "paladinSpells": "0c 15s 15p / 15 max L5"
+  },
+  "t": {
+   "open": 3,
+   "filled": 25.6,
+   "rounds": 6,
+   "applied": 34.7,
+   "checked": 35.7
+  }
+ },
+ {
+  "name": "Oath of Zeal 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 184,
+   "ac": 18,
+   "prof": 6,
+   "classes": "Paladin 20",
+   "subclasses": "Oath of Zeal",
+   "species": "Dracthyr",
+   "background": "Harper",
+   "feats": "Harper Agent, Unarmed Fighting",
+   "abilities": {
+    "str": 19,
+    "dex": 12,
+    "con": 17,
+    "int": 8,
+    "wis": 10,
+    "cha": 19
+   },
+   "items": 74,
+   "spells": 26,
+   "slots": "4/3/3/3/2",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 184,
+   "paladinSpells": "0c 15s 15p / 15 max L5"
+  },
+  "t": {
+   "open": 3.2,
+   "filled": 19.9,
+   "rounds": 6,
+   "applied": 28.5,
+   "checked": 29.5
+  }
+ },
+ {
+  "name": "Green Reaper 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 184,
+   "ac": 16,
+   "prof": 6,
+   "classes": "Ranger 20",
+   "subclasses": "Green Reaper",
+   "species": "Draenei (Draenei)",
+   "background": "Haunted One",
+   "feats": "Survivor, Void Warrior",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 17,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 83,
+   "spells": 25,
+   "slots": "4/3/3/3/2",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 184,
+   "rangerSpells": "0c 15s 15p / 15 max L5"
+  },
+  "t": {
+   "open": 4.8,
+   "filled": 28.1,
+   "rounds": 6,
+   "applied": 39.1,
+   "checked": 40.1
+  }
+ },
+ {
+  "name": "Primordial Archer 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 184,
+   "ac": 16,
+   "prof": 6,
+   "classes": "Ranger 20",
+   "subclasses": "Primordial Archer",
+   "species": "Draenei (Krokul)",
+   "background": "Hermit",
+   "feats": "Healer, Arcane Warrior",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 17,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 78,
+   "spells": 24,
+   "slots": "4/3/3/3/2",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 184,
+   "rangerSpells": "0c 15s 15p / 15 max L5"
+  },
+  "t": {
+   "open": 3.6,
+   "filled": 31.2,
+   "rounds": 6,
+   "applied": 42,
+   "checked": 42.9
+  }
+ },
+ {
+  "name": "Vermin Lord 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 184,
+   "ac": 16,
+   "prof": 6,
+   "classes": "Ranger 20",
+   "subclasses": "Vermin Lord",
+   "species": "Draenei (Lightforged)",
+   "background": "Horizon Weaver Initiate",
+   "feats": "Portal Jumper, Archery",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 17,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 76,
+   "spells": 22,
+   "slots": "4/3/3/3/2",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 184,
+   "rangerSpells": "0c 15s 15p / 15 max L5"
+  },
+  "t": {
+   "open": 4,
+   "filled": 38,
+   "rounds": 6,
+   "applied": 58.7,
+   "checked": 61.4
+  }
+ },
+ {
+  "name": "Highway Rider 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 15,
+   "prof": 6,
+   "classes": "Rogue 20",
+   "subclasses": "Highway Rider",
+   "species": "Aasimar",
+   "background": "House Agent",
+   "feats": "Lucky",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 54,
+   "spells": 2,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 183
+  },
+  "t": {
+   "open": 8.9,
+   "filled": 48,
+   "rounds": 7,
+   "applied": 64.6,
+   "checked": 66.5
+  }
+ },
+ {
+  "name": "Misfortune Bringer 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 15,
+   "prof": 6,
+   "classes": "Rogue 20",
+   "subclasses": "Misfortune Bringer",
+   "species": "Changeling",
+   "background": "House Cannith Heir",
+   "feats": "Mark of Making",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 67,
+   "spells": 12,
+   "slots": "",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 183
+  },
+  "t": {
+   "open": 11.3,
+   "filled": 64.4,
+   "rounds": 7,
+   "applied": 85.6,
+   "checked": 87.8
+  }
+ },
+ {
+  "name": "Sanguine Thief 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 15,
+   "prof": 6,
+   "classes": "Rogue 20",
+   "subclasses": "Sanguine Thief",
+   "species": "Dhampir",
+   "background": "House Deneith Heir",
+   "feats": "Mark of Sentinel",
+   "abilities": {
+    "str": 12,
+    "dex": 19,
+    "con": 19,
+    "int": 8,
+    "wis": 19,
+    "cha": 10
+   },
+   "items": 84,
+   "spells": 27,
+   "slots": "4/3/3/1",
+   "pact": "",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "rogueSpells": "4c 13s 13p / 13 max L4"
+  },
+  "t": {
+   "open": 10.1,
+   "filled": 57.9,
+   "rounds": 7,
+   "applied": 68,
+   "checked": 68.9
+  }
+ },
+ {
+  "name": "Apocalypse Sorcery 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 162,
+   "ac": 13,
+   "prof": 6,
+   "classes": "Sorcerer 20",
+   "subclasses": "Apocalypse Sorcery",
+   "species": "Dracthyr",
+   "background": "House Ghallanda Heir",
+   "feats": "Mark of Hospitality",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 101,
+   "spells": 50,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 162,
+   "sorcererSpells": "6c 22s 22p / 22 max L9"
+  },
+  "t": {
+   "open": 4.3,
+   "filled": 35.5,
+   "rounds": 6,
+   "applied": 48.2,
+   "checked": 49.2
+  }
+ },
+ {
+  "name": "Haunted Sorcery 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 162,
+   "ac": 13,
+   "prof": 6,
+   "classes": "Sorcerer 20",
+   "subclasses": "Haunted Sorcery",
+   "species": "Draenei (Draenei)",
+   "background": "House Jorasco Heir",
+   "feats": "Mark of Healing",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 101,
+   "spells": 53,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 162,
+   "sorcererSpells": "6c 22s 22p / 22 max L9"
+  },
+  "t": {
+   "open": 5,
+   "filled": 37.3,
+   "rounds": 6,
+   "applied": 51,
+   "checked": 51.9
+  }
+ },
+ {
+  "name": "Wretched Bloodline Sorcery 20",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "HP 182 vs 162 from class and Con alone"
+  ],
+  "summary": {
+   "level": 20,
+   "hp": 182,
+   "ac": 13,
+   "prof": 6,
+   "classes": "Sorcerer 20",
+   "subclasses": "Wretched Bloodline Sorcery",
+   "species": "Draenei (Krokul)",
+   "background": "House Kundarak Heir",
+   "feats": "Mark of Warding",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 91,
+   "spells": 44,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 162,
+   "sorcererSpells": "6c 22s 22p / 22 max L9"
+  },
+  "t": {
+   "open": 4.8,
+   "filled": 33.8,
+   "rounds": 6,
+   "applied": 46.2,
+   "checked": 47.2
+  }
+ },
+ {
+  "name": "The Coven 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 14,
+   "prof": 6,
+   "classes": "Warlock 20",
+   "subclasses": "The Coven",
+   "species": "Draenei (Lightforged)",
+   "background": "House Lyrandar Heir",
+   "feats": "Mark of Storm",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 103,
+   "spells": 53,
+   "slots": "",
+   "pact": "4x L5",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "warlockSpells": "4c 15s 15p / 15 max L5"
+  },
+  "t": {
+   "open": 5.5,
+   "filled": 63.7,
+   "rounds": 6,
+   "applied": 86.4,
+   "checked": 87.4
+  }
+ },
+ {
+  "name": "The First Vampire Patron 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 14,
+   "prof": 6,
+   "classes": "Warlock 20",
+   "subclasses": "The First Vampire Patron",
+   "species": "Aasimar",
+   "background": "House Medani Heir",
+   "feats": "Mark of Detection, Portal Jumper",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 105,
+   "spells": 52,
+   "slots": "",
+   "pact": "4x L5",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "warlockSpells": "4c 15s 15p / 15 max L5"
+  },
+  "t": {
+   "open": 5.1,
+   "filled": 58.3,
+   "rounds": 6,
+   "applied": 79.2,
+   "checked": 80.2
+  }
+ },
+ {
+  "name": "The Parasite Patron 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 183,
+   "ac": 14,
+   "prof": 6,
+   "classes": "Warlock 20",
+   "subclasses": "The Parasite Patron",
+   "species": "Changeling",
+   "background": "House Orien Heir",
+   "feats": "Mark of Passage, Arcane Undertaker",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 8,
+    "wis": 12,
+    "cha": 19
+   },
+   "items": 91,
+   "spells": 40,
+   "slots": "",
+   "pact": "4x L5",
+   "hitDie": 8,
+   "expectedHp": 183,
+   "warlockSpells": "4c 15s 15p / 15 max L5"
+  },
+  "t": {
+   "open": 5,
+   "filled": 44.2,
+   "rounds": 6,
+   "applied": 60.7,
+   "checked": 61.6
+  }
+ },
+ {
+  "name": "Daemonologist 20",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 20,
+   "hp": 162,
+   "ac": 13,
+   "prof": 6,
+   "classes": "Wizard 20",
+   "subclasses": "Daemonologist",
+   "species": "Dhampir",
+   "background": "House Phiarlan Heir",
+   "feats": "Mark of Shadow, Arcane Eloquence",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 19,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 113,
+   "spells": 74,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 162,
+   "wizardSpells": "5c 53s 25p / 25 book 44 max L9"
+  },
+  "t": {
+   "open": 3.5,
+   "filled": 31.2,
+   "rounds": 6,
+   "applied": 42.5,
+   "checked": 43.5
+  }
+ },
+ {
+  "name": "Plague Doctor 20",
+  "ok": false,
+  "problems": [
+   "not ready: Plague Doctor: Potion Craft (level 3)"
+  ],
+  "notes": [
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks",
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks",
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks",
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks",
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks",
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks",
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks",
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks",
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks",
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks",
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks",
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks",
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks",
+   "Plague Doctor: Potion Craft has only 2 options for 3 picks"
+  ],
+  "summary": {
+   "level": 20,
+   "hp": 162,
+   "ac": 13,
+   "prof": 6,
+   "classes": "Wizard 20",
+   "subclasses": "Plague Doctor",
+   "species": "Dracthyr",
+   "background": "House Sivis Heir",
+   "feats": "Mark of Scribing",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 19,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 101,
+   "spells": 61,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 162,
+   "wizardSpells": "5c 44s 25p / 25 book 44 max L9"
+  },
+  "t": {
+   "open": 3.4,
+   "filled": 51.1,
+   "rounds": 15,
+   "applied": 60.4,
+   "checked": 61.4
+  }
+ },
+ {
+  "name": "Sangromancer 20",
+  "ok": true,
+  "problems": [],
+  "notes": [
+   "HP 182 vs 162 from class and Con alone"
+  ],
+  "summary": {
+   "level": 20,
+   "hp": 182,
+   "ac": 13,
+   "prof": 6,
+   "classes": "Wizard 20",
+   "subclasses": "Sangromancer",
+   "species": "Draenei (Draenei)",
+   "background": "House Tharashk Heir",
+   "feats": "Mark of Finding",
+   "abilities": {
+    "str": 10,
+    "dex": 17,
+    "con": 19,
+    "int": 19,
+    "wis": 12,
+    "cha": 8
+   },
+   "items": 99,
+   "spells": 61,
+   "slots": "4/3/3/3/3/2/2/1/1",
+   "pact": "",
+   "hitDie": 6,
+   "expectedHp": 162,
+   "wizardSpells": "5c 44s 25p / 25 book 44 max L9"
+  },
+  "t": {
+   "open": 3.9,
+   "filled": 22.7,
+   "rounds": 6,
+   "applied": 30.7,
+   "checked": 31.6
+  }
+ },
+ {
+  "name": "Monster Hunter 1",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 1,
+   "hp": 11,
+   "ac": 16,
+   "prof": 2,
+   "classes": "Monster Hunter 1",
+   "subclasses": "",
+   "species": "Aasimar",
+   "background": "Aberrant Heir",
+   "feats": "Aberrant Dragonmark",
+   "abilities": {
+    "str": 17,
+    "dex": 15,
+    "con": 13,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 31,
+   "spells": 3,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 11
+  },
+  "t": {
+   "open": 3.4,
+   "filled": 6.2,
+   "rounds": 2,
+   "applied": 10.8,
+   "checked": 11.7
+  }
+ },
+ {
+  "name": "Monster Hunter 3",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 3,
+   "hp": 25,
+   "ac": 14,
+   "prof": 2,
+   "classes": "Monster Hunter 3",
+   "subclasses": "Devourer Guild",
+   "species": "Changeling",
+   "background": "Acolyte",
+   "feats": "Magic Initiate, Blind Fighting",
+   "abilities": {
+    "str": 17,
+    "dex": 15,
+    "con": 13,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 38,
+   "spells": 3,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 25
+  },
+  "t": {
+   "open": 3.2,
+   "filled": 6.7,
+   "rounds": 2,
+   "applied": 12.1,
+   "checked": 13
+  }
+ },
+ {
+  "name": "Monster Hunter 5",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 5,
+   "hp": 39,
+   "ac": 17,
+   "prof": 3,
+   "classes": "Monster Hunter 5",
+   "subclasses": "Occultist Guild",
+   "species": "Dhampir",
+   "background": "Agent of the Ninth Quill",
+   "feats": "Arcane Infiltrator, Defense",
+   "abilities": {
+    "str": 19,
+    "dex": 15,
+    "con": 13,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 46,
+   "spells": 7,
+   "slots": "3",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 39,
+   "monster-hunterSpells": "2c 4s 4p / 4 max L1"
+  },
+  "t": {
+   "open": 2.8,
+   "filled": 6.5,
+   "rounds": 2,
+   "applied": 10.5,
+   "checked": 11.4
+  }
+ },
+ {
+  "name": "Monster Hunter 11",
+  "ok": true,
+  "problems": [],
+  "notes": [],
+  "summary": {
+   "level": 11,
+   "hp": 81,
+   "ac": 15,
+   "prof": 4,
+   "classes": "Monster Hunter 11",
+   "subclasses": "Trapper Guild",
+   "species": "Dracthyr",
+   "background": "Archaeologist",
+   "feats": "Skilled, Druidic Warrior",
+   "abilities": {
+    "str": 19,
+    "dex": 17,
+    "con": 13,
+    "int": 8,
+    "wis": 12,
+    "cha": 10
+   },
+   "items": 49,
+   "spells": 2,
+   "slots": "",
+   "pact": "",
+   "hitDie": 10,
+   "expectedHp": 81
+  },
+  "t": {
+   "open": 4,
+   "filled": 11.5,
+   "rounds": 3,
+   "applied": 17.6,
+   "checked": 18.5
+  }
+ }
+]

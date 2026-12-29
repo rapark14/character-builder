@@ -33,6 +33,7 @@ for ( const b of builds ) {
   b.classes = b.classes.map(c => ({ ...c, uuid: U(c.uuid ?? c.id) }));
   if ( b.species ) b.species = U(b.species);
   if ( b.background ) b.background = U(b.background);
+  if ( b.subclass ) b.subclass = U(b.subclass);
 }
 
 const pickN = (opts, n, seed, skip = new Set()) => {
@@ -140,7 +141,7 @@ for ( const b of builds ) {
           let leftPts = c.points - Object.values(asg).reduce((x, y) => x + y, 0);
           for ( const a of ab ) { if ( leftPts <= 0 ) break; if ( asg[a] || (sc[a] ?? 10) >= 20 ) continue; asg[a] = 1; leftPts--; }
           dr.choices[c.key] = { type: "asi", assignments: asg };
-        } else if ( c.kind === "subclass" ) dr.choices[c.key] = c.options[(b.subclassSeed ?? seed) % c.options.length]?.value ?? null;
+        } else if ( c.kind === "subclass" ) dr.choices[c.key] = c.options.find(o => b.subclass && o.value === b.subclass)?.value ?? c.options[(b.subclassSeed ?? seed) % c.options.length]?.value ?? null;
         else if ( ["size", "ability"].includes(c.kind) ) dr.choices[c.key] = c.options[0]?.value;
         else if ( c.kind === "open" ) dr.choices[c.key] = c.options.length ? pickN(c.options, c.count, s) : Array.from({ length: c.count }, (_, i) => `Matrix choice ${i + 1}`);
         else {
