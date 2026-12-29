@@ -168,11 +168,18 @@ async function resolveStep(flow, draft, ctx) {
         picked = [`dr:${dragon.type}`];
         base.hint = `Set by your dragon (${dragon.name}).`;
       }
+      // Fewer options left than picks (the character already has some of a feature's fixed proficiencies): take them all.
+      // With several lists, what's left on one list can't stand in for another, so only the number of picks is capped.
+      const count = Math.min(choiceCount, options.length);
+      if ( !options.length || ((adv.configuration.choices.length === 1) && (options.length <= choiceCount) && !dragon) ) {
+        options.forEach(o => chosen.add(o.value));
+        return { data: { chosen: [...chosen] }, choice: null };
+      }
       const allowed = new Set(options.map(o => o.value));
-      const picks = (picked ?? []).filter(v => allowed.has(v)).slice(0, choiceCount);
+      const picks = (picked ?? []).filter(v => allowed.has(v)).slice(0, count);
       picks.forEach(p => chosen.add(p));
       return { data: { chosen: [...chosen] },
-        choice: { ...base, kind: "trait", mode: adv.configuration.mode, count: choiceCount, picked: picks, options,
+        choice: { ...base, kind: "trait", mode: adv.configuration.mode, count, picked: picks, options,
           grants: [...(auto?.chosen ?? [])].map(k => ({ value: k, label: dnd5e.documents.Trait.keyLabel(k) ?? k })) } };
     }
 

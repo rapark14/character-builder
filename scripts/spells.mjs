@@ -260,6 +260,7 @@ const SWAP = {
     warlock: ["Whenever you gain a Warlock level, you can replace one prepared spell.", "level"],
     "eldritch-knight": ["Whenever you gain a Fighter level, you can replace one prepared spell and one cantrip.", "level"],
     "arcane-trickster": ["Whenever you gain a Rogue level, you can replace one prepared spell and one cantrip (not Mage Hand).", "level"],
+    "monster-hunter": ["Whenever you gain a Monster Hunter level, you can replace one prepared spell and one cantrip.", "level"],
     cleric: ["After a long rest you can change your whole prepared list.", "rest"],
     druid: ["After a long rest you can change your whole prepared list.", "rest"],
     wizard: ["After a long rest you can change which spellbook spells are prepared, and swap one cantrip.", "rest"],
@@ -297,7 +298,7 @@ export function swapAllowance(caster) {
   const r = SWAP[rules][ident];
   return {
     spell: r?.[1] === "level",
-    cantrip: rules === 2024 && !!caster.cantrips && (CANTRIP_SWAP_2024.has(ident) || ["eldritch-knight", "arcane-trickster"].includes(ident)),
+    cantrip: rules === 2024 && !!caster.cantrips && (CANTRIP_SWAP_2024.has(ident) || ["eldritch-knight", "arcane-trickster", "monster-hunter"].includes(ident)),
   };
 }
 

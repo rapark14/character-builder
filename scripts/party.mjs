@@ -8,6 +8,7 @@ const CLASS_ROLES = {
   warrior: ["front-line", "damage"], deathknight: ["front-line", "control"], "death-knight": ["front-line", "control"],
   demonhunter: ["damage", "front-line"], "demon-hunter": ["damage", "front-line"],
   rogue: ["damage", "scout"], ranger: ["damage", "scout"], hunter: ["damage", "scout"], monk: ["damage", "scout"],
+  "monster-hunter": ["damage", "front-line"],
   wizard: ["control", "damage"], sorcerer: ["damage", "control"], warlock: ["damage", "face"], mage: ["damage", "control"],
   evoker: ["damage", "support"], artificer: ["support", "control"],
   cleric: ["support", "front-line"], priest: ["support", "control"], druid: ["support", "control"], shaman: ["support", "damage"],
